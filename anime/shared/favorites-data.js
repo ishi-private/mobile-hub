@@ -1062,9 +1062,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "6380": {
-    "url": "https://www.miruro.tv/watch/n0lxjawKFl_Ahk55_d2aGKM3mKc4mOT3/raccoon-dog-fox",
-    "label": "Miruro",
-    "color": "#0891b2"
+    "url": "https://anikoto.net/watch/raccoon-dog-fox-97d44/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11593": {
     "url": "https://anikoto.net/watch/young-ladies-don-t-play-fighting-games-2ff37/ep-1",
@@ -1372,9 +1372,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "27337": {
-    "url": "https://monoschinos.st/anime/keroro-gunso-sub-espanol",
-    "label": "MonosChinos",
-    "color": "#a21caf"
+    "url": "https://anikoto.net/watch/keroro-gunsou-1c327/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "27366": {
     "url": "https://anikoto.net/watch/buchigire-reijou-wa-houfuku-wo-chikaimashita-madousho-no-chikara-de-sokoku-wo-tataki-tsubushimasu/ep-1",
@@ -4642,9 +4642,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "28884": {
-    "url": "https://www.miruro.tv/watch/TjWBjwI8MJVfqHi-IpZhDccdCh2CAq1o/yu-sanchi-from-yu-hachi",
-    "label": "Miruro",
-    "color": "#0891b2"
+    "url": "https://anikoto.net/watch/yu-sanchi-from-yu-hachi-050e5/ep-3",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "28885": {
     "url": "https://anikoto.net/watch/the-lonely-snow-widow-and-the-cursed-ring-59692/ep-1",
@@ -4675,6 +4675,11 @@ window.WATCH_SITES = {
     "url": "https://anikoto.net/watch/aoki-denshou-welsh-shedar-626fd/ep-1",
     "label": "Anikoto",
     "color": "#0ea5e9"
+  },
+  "29096": {
+    "url": "https://www.miruro.tv/watch/AL4iFLcmfOKy1DsDMuRu7uq_h0QBy3wQ/sylvanian-families-freya-no-colorful-everyday",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "6229": {
     "url": "https://www.animegg.org/series/masamune-kun-no-revenge",
@@ -21321,6 +21326,11 @@ window.WATCH_SITES = {
     "label": "Miruro",
     "color": "#0891b2"
   },
+  "26641": {
+    "url": "https://www.miruro.tv/watch/YezaV26Lrq1QK2Ai_naVfyW01XWl-hV9/sekiro-no-defeat",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
   "26868": {
     "url": "https://www.miruro.tv/watch/AriKOnOTDWR09m9TLWWoFjAt9Yy7qGAn/rascal-does-not-dream-of-a-dear-friend",
     "label": "Miruro",
@@ -25570,6 +25580,181 @@ window.WATCH_SITES = {
     "url": "https://anikoto.net/watch/lupin-iii-ezf6r/ep-1",
     "label": "Anikoto",
     "color": "#0ea5e9"
+  },
+  "22750": {
+    "url": "https://www.miruro.tv/watch/35CH806ez8cu-avovIn6R9ut-BN0ZjSN/sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tensei-suru-2nd-season",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "23537": {
+    "url": "https://www.miruro.tv/watch/aqo4vV9mruowuQxcfQxWz72LTFnu3JaE/zombie-no-afureta-sekai-de-ore-dake-ga-osowarenai",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "25390": {
+    "url": "https://www.miruro.tv/watch/PfO-7dT2uIxrDKA_j0o-i4MYCowkAfvC/ramen-aka-neko-sono-ni",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "25551": {
+    "url": "https://www.miruro.tv/watch/tU_9ioKqE2KfRAuIFCViDpUPpUqxsEdy/himekishi-sama-no-himo",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "25610": {
+    "url": "https://www.miruro.tv/watch/_PcYHxixZo3OVaWFa9XXsPN2B27XHUyD/giant-ojosama",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "26790": {
+    "url": "https://www.miruro.tv/watch/3y0RV38Rdp3HuN9AaGsFCmM3H-WvHGfe/kaze-wo-tsugumono",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "26981": {
+    "url": "https://www.miruro.tv/watch/MUsIo_yt9x0Q-bf5wgmbSbJIyFNaPiGR/isshiki-san-wa-koi-wo-shiritai",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27140": {
+    "url": "https://www.miruro.tv/watch/1gkVCkq-El2NjLTRYA0GtSb315Fo2bP1/kakunaru-ue-wa",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27281": {
+    "url": "https://www.miruro.tv/watch/QS6i_dkAIwTtOissrpjRjy13p_b4xmw1/ore-to-yuu-nii",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27363": {
+    "url": "https://www.miruro.tv/watch/V9brLQ5SiixNTWR9eBa0ZMhoWgfJlTKc/jirai-nan-desu-ka-chihara-san",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27368": {
+    "url": "https://www.miruro.tv/watch/9kgE-TuUBPqr3hJb-KTvdfyPIQSK9E2K/historie",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27372": {
+    "url": "https://www.miruro.tv/watch/NeSpMGBPZSURblN0ddsZ9iykIrVV8EVr/boukensha-license-wo-hakudatsu-sareta-ossan-dakedo-manamusume-ga-dekita-no-de-nonbiri-jinsei-wo-ouka-suru",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27414": {
+    "url": "https://www.miruro.tv/watch/x3H0l-iA6cdxwrMKva3z8FelnkONLvoJ/komadori-mofmof-parade",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27688": {
+    "url": "https://www.miruro.tv/watch/lkxEOVVHxcjg9EDZF1NSrN4RxFuMkR5s/odebu-akujo-ni-tensei-shitara-naze-ka-last-boss-ouji-sama-ni-shuuchaku-sareteimasu",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27910": {
+    "url": "https://www.miruro.tv/watch/HhiuN4gEENzxj02X2UK2Wa3MSeBjq-RE/game-sekai-tensei-dankatsu-gamer-wa-dungeon-shuukatsu-no-susume-wo-hajime-kara-play-suru",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "27924": {
+    "url": "https://www.miruro.tv/watch/KRKNISEY0sQ3nzraj5ximOkhsS8quqxj/isekai-tensei-soudouki",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28025": {
+    "url": "https://www.miruro.tv/watch/VWlbfUBjrIMZ5MosCVa8Orc6a1aUQptE/isekai-de-cheat-skill-wo-te-ni-shita-ore-wa-genjitsu-sekai-wo-mo-musou-suru-level-up-wa-jinsei-wo-kaeta-2nd-season",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28240": {
+    "url": "https://www.miruro.tv/watch/beUxrMtY-mYlIJLQBVRq8bM9zO4reAws/majo-to-youhei",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28264": {
+    "url": "https://www.miruro.tv/watch/MI6gwIGm9rklQMyin17NNgajxkeAyrTt/biblia-koshodou-no-jiken-techou",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28265": {
+    "url": "https://www.miruro.tv/watch/-ZAivs8K0IoJh01WTRMDjkik5xF8bbTq/arafou-kenja-no-isekai-seikatsu-nikki",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28269": {
+    "url": "https://www.miruro.tv/watch/Z9UpcABpjwTwRPmN8wMD-OYVQLzN6EMt/megane-tokidoki-yankee-kun",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28331": {
+    "url": "https://www.miruro.tv/watch/MYRfW0vyEB8i0D-aJy936kcjwyko36tL/kuroiwa-medaka-ni-watashi-no-kawaii-ga-tsuujinai-2nd-season",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28562": {
+    "url": "https://www.miruro.tv/watch/FMIB9XSDTZpr_p8vHNWf9n6b_a0j5dq0/josemaru",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28581": {
+    "url": "https://www.miruro.tv/watch/MObiUjgbMnth0ivQoAGhTiCp4gemGqS4/majutsu-wo-kiwamete-tabi-ni-deta-tensei-elf-moteamashita-jumyou-de-ikeru-densetsu-to-naru",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28643": {
+    "url": "https://www.miruro.tv/watch/FsZtK8Xwb5d1lmcBqmI4GHtjWDieLbcH/gacha-wo-mawashite-nakama-wo-fuyasu-saikyou-no-bishoujo-gundan-wo-tsukuriagero",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28645": {
+    "url": "https://www.miruro.tv/watch/NZoj6l8AwCre5fGF7euXjelNoCw9H8Dx/sudachi-no-maoujou",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28777": {
+    "url": "https://www.miruro.tv/watch/PvljRSBujMIerlBV9GHl54Ls560mzwVZ/kizuguchi-to-houtai",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28845": {
+    "url": "https://www.miruro.tv/watch/FVSNXXrPUVVKhM-KAF7B2zov2hpHqaIB/shin-no-seijo-de-aru-watashi-wa-tsuihou-saremashita-dakara-kono-kuni-wa-mou-owari-desu",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28922": {
+    "url": "https://www.miruro.tv/watch/Njaw_fDqQsMwUPy1TaZ5MRwnmtNX2Wlm/akazukin-tabi-no-tochuu-de-shitai-to-deau",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "28931": {
+    "url": "https://www.miruro.tv/watch/r1ONfiIdbK-aeGYhuSQxmWTTUEJJqsxS/tenkaichi-nihon-saikyou-bugeisha-ketteisen",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "29089": {
+    "url": "https://www.miruro.tv/watch/Igz61-81Kiyi79nkHmJd2QCBl3arDqNY/haru-to-gen-70-sai-hajimete-kosodate",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "29115": {
+    "url": "https://www.miruro.tv/watch/r5W_x-mL1mJU_yQyDo8QX9tUbY9csxLr/meradeath-shinigami-to-boku-no-ijou-na-koi",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "29126": {
+    "url": "https://www.miruro.tv/watch/Ryh0Psy3KXyqCO1SN7e_qTi3VqGZa-Tz/houkago-no-idol-ni-wa-himitsu-ga-aru",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "29166": {
+    "url": "https://www.miruro.tv/watch/j990T97oIPUzYlvHVjeburQATwpX1I7H/houkago-kitaku-biyori",
+    "label": "Miruro",
+    "color": "#0891b2"
+  },
+  "29205": {
+    "url": "https://www.miruro.tv/watch/vezYjdTkGEeJIPYbk_OMcW8bbKkl5ol5/shiawase-kanako-no-koroshiya-seikatsu",
+    "label": "Miruro",
+    "color": "#0891b2"
   }
 };
 window.SHORT_TITLES = {
