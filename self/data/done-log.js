@@ -1,6 +1,14 @@
 // 自動生成ファイル - scrape/01_scan_reports.py で更新（手編集しないこと）（公開用: パス情報除去済み）
-// 最終スキャン: 2026-12-02 09:44:40 / 件数: 83
+// 最終スキャン: 2026-12-09 19:25:23 / 件数: 84
 window.DONE_LOG = [
+  {
+    "date": "2026-12-04",
+    "themeKey": "minecraft",
+    "theme": "Minecraft",
+    "title": "2026-12-04 エンドラ討伐ボット（Mineflayer）",
+    "status": "完了",
+    "summary": "Claudeが操作するボットで、Java版1.21.8のサバイバルワールドを歩き、エンダードラゴン討伐まで攻略する。"
+  },
   {
     "date": "2026-11-11",
     "themeKey": "tools",

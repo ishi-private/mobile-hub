@@ -109,7 +109,10 @@
                      gap: 8px; min-width: 0; }
   .fav-title { flex: 1; min-width: 0; font-size: 0.95rem; color: #e2e2e2;
                 overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fav-link-wrap { flex-shrink: 0; }
+  .fav-link-wrap { flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
+  .site-more { padding: 4px 7px; border: 1px solid #3a3a4a; border-radius: 5px; background: #1c1c26;
+               color: #aab; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+  .site-more:hover { background: #2a2a38; color: #fff; }
   .site-btn { padding: 5px 11px; border: none; border-radius: 5px; font-size: 0.76rem;
                font-weight: 600; cursor: pointer; color: #fff; text-decoration: none;
                white-space: nowrap; transition: opacity 0.15s; display: inline-block; }
@@ -173,8 +176,8 @@
 </div>
 
 <script src="../anime-db/data/anime_guide_data.js?v=20261114"></script>
-<script src="../anime-db/data/anime_guide_sites.js?v=20261202"></script>
-<script src="../shared/favorites-data.js?v=20261202"></script>
+<script src="../anime-db/data/anime_guide_sites.js?v=20261209"></script>
+<script src="../shared/favorites-data.js?v=20261209"></script>
 <script src="../shared/favorites-local-sync.js"></script>
 <script src="../shared/favorites.js?v=20260924"></script>
 <script src="../shared/anime-notes.js"></script>
@@ -570,6 +573,21 @@ function makeRow(item) {
     a.style.background = site.color;
     a.textContent = "▶ " + site.label;
     linkWrap.appendChild(a);
+    // 他サイトのリンクがあれば「+N」で一覧を開けるようにする（右クリックメニューと同じ中身）
+    if (allSites.length > 1) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "site-more";
+      more.textContent = "+" + (allSites.length - 1);
+      more.title = "他のサイト: " + allSites.slice(1).map(function (s) { return s.label; }).join(" / ");
+      more.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const r = more.getBoundingClientRect();
+        showCtxMenu(r.left, r.bottom + 4, item.id);
+      });
+      linkWrap.appendChild(more);
+    }
   } else {
     linkWrap.innerHTML = '<span class="no-link-note">視聴リンク未登録</span>';
   }
@@ -753,11 +771,21 @@ function renderList(query) {
 }
 
 // ── 右クリックのコンテキストメニュー（同一作品に複数サイトのリンクがある場合、全て選んで開ける） ──
+// 2026-12-09: anime_guide_sites.js は `const ANIME_GUIDE_SITES = …` なので window.ANIME_GUIDE_SITES は常に undefined。
+// 以前はそのせいで全作品が WATCH_SITES の1件にフォールバックし、他サイトのリンクが一切出ていなかった → typeof で判定する。
+// 並び順は anime-db/server.py の _SITE_PRIORITY と同じ（確認済み優先）。先頭がメインボタンになる
+const SITE_PRIORITY = ["Anikoto", "Miruro", "AnimeHeaven", "GogoAnime", "AniWatch.tv",
+                       "AnimeGG", "MonosChinos", "AnimePahe", "AnimeNoSub"];
 function getAllSitesForId(id) {
-  const fromGuide = (window.ANIME_GUIDE_SITES || {})[String(id)];
-  if (fromGuide && fromGuide.length) return fromGuide;
+  const guideAll = typeof ANIME_GUIDE_SITES !== "undefined" ? ANIME_GUIDE_SITES : (window.ANIME_GUIDE_SITES || {});
+  const list = (guideAll[String(id)] || []).slice();
   const single = WATCH_SITES[id];
-  return single ? [single] : [];
+  if (single && single.url && !list.some(function (s) { return s.url === single.url; })) list.push(single);
+  function rank(s) {
+    const i = SITE_PRIORITY.indexOf(s.label);
+    return (s.confirmed === false ? 100 : 0) + (i < 0 ? 50 : i);
+  }
+  return list.sort(function (a, b) { return rank(a) - rank(b); });
 }
 
 const ctxMenu = document.createElement("div");

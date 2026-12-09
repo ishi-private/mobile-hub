@@ -3827,9 +3827,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "13966": {
-    "url": "https://www.animegg.org/series/yuru-camp-movie",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/yuru-camp-movie-sbsmm/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "22332": {
     "url": "https://anikoto.net/watch/365-days-to-the-wedding-oxxn9/ep-1",
@@ -4102,9 +4102,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "23196": {
-    "url": "https://www.animegg.org/series/rising-impact",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/rising-impact-dameg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "23204": {
     "url": "https://anikoto.net/watch/puniru-is-a-kawaii-slime-tmusi/ep-1",
@@ -4352,9 +4352,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "24112": {
-    "url": "https://www.animegg.org/series/terminator-0",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/terminator-zero-zckke/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "24161": {
     "url": "https://gogoanime.by/cardfight-vanguard-divinez-season-2-episode-1-english-subbed/",
@@ -4687,9 +4687,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "6941": {
-    "url": "https://www.animegg.org/series/sasaki-to-miyano",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sasaki-to-miyano-fj8ew/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7267": {
     "url": "https://animeheaven.me/anime.php?9cvsw",
@@ -4752,9 +4752,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12337": {
-    "url": "https://www.animegg.org/series/ao-no-orchestra",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-blue-orchestra-irrju/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12388": {
     "url": "https://anikoto.net/watch/campfire-cooking-in-another-world-with-my-absurd-skill-bsbm2/ep-1",
@@ -4767,9 +4767,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "12411": {
-    "url": "https://www.animegg.org/series/make-my-day",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/make-my-day-lhjfg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12429": {
     "url": "https://anikoto.net/watch/onimai-i-m-now-your-sister-bb1bs/ep-1",
@@ -4827,9 +4827,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "13674": {
-    "url": "https://www.animegg.org/series/tiger-bunny-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/jYkIrys1KpZdVMZqm4eBZssVSn6pEun3/tiger-bunny-2",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "13738": {
     "url": "https://anikoto.net/watch/malevolent-spirits-mononogatari-vpnse/ep-1",
@@ -4837,9 +4837,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13768": {
-    "url": "https://www.animegg.org/series/skip-to-loafer",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/skip-and-loafer-pedof/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13944": {
     "url": "https://anikoto.net/watch/migi-dali-mywwl/ep-1",
@@ -4852,9 +4852,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14051": {
-    "url": "https://www.animegg.org/series/tokyo-revengers-seiya-kessen-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/tokyo-revengers-christmas-showdown-7g6kf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14087": {
     "url": "https://www.animegg.org/series/kyuuketsuki-sugu-shinu",
@@ -4872,9 +4872,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14255": {
-    "url": "https://www.animegg.org/series/kimi-wa-houkago-insomnia",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/insomniacs-after-school-iuivi/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14312": {
     "url": "https://anikoto.net/watch/handyman-saitou-in-another-world-c0gje/ep-1",
@@ -4902,14 +4902,14 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "14510": {
-    "url": "https://www.animegg.org/series/kimetsu-no-yaiba-katanakaji-no-sato-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/demon-slayer-kimetsu-no-yaiba-swordsmith-village-arc-ditks/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14560": {
-    "url": "https://www.animegg.org/series/gokushufudou-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-way-of-the-househusband-season-2-e9xvj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14730": {
     "url": "https://animeheaven.me/anime.php?mk501",
@@ -4947,9 +4947,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14931": {
-    "url": "https://www.animegg.org/series/lv1-maou-to-one-room-yuusha",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/level-1-demon-lord-and-one-room-hero-rcidm/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14936": {
     "url": "https://anikoto.net/watch/farming-life-in-another-world-y1mdc/ep-1",
@@ -4972,19 +4972,19 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15073": {
-    "url": "https://www.animegg.org/series/isekai-wa-smartphone-to-tomo-ni-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/in-another-world-with-my-smartphone-2-miszv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15081": {
-    "url": "https://www.animegg.org/series/toutotsu-ni-egypt-shin-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/suddenly-egyptian-gods-season-2-aepxg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15091": {
-    "url": "https://www.animegg.org/series/ultraman-final",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ultraman-final-bbvvw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15144": {
     "url": "https://anikoto.net/watch/dr-stone-new-world-uvvrn/ep-1",
@@ -5007,9 +5007,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15207": {
-    "url": "https://www.animegg.org/series/level-1-dakedo-unique-skill-de-saikyou-desu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/my-unique-skill-makes-me-op-even-at-level-1-k1mex/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15252": {
     "url": "https://anikoto.net/watch/the-seven-deadly-sins-four-knights-of-the-apocalypse-zomt3/ep-1",
@@ -5022,14 +5022,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15350": {
-    "url": "https://www.animegg.org/series/shinigami-bocchan-to-kuro-maid-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-duke-of-death-and-his-maid-season-2-k5q5f/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15409": {
-    "url": "https://www.animegg.org/series/itai-no-wa-iya-nano-de-bougyoryoku-ni-kyokufuri-shitai-to-omoimasu-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/-LdL3qZN7e2vlsdQ-pwmvR5x2zkS8vSo/itai-no-wa-iya-nano-de-bougyoryoku-ni-kyokufuri-shitai-to-omoimasu-2",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "15411": {
     "url": "https://anikoto.net/watch/kuma-kuma-kuma-bear-punch-swg8r/ep-1",
@@ -5072,9 +5072,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "15807": {
-    "url": "https://www.animegg.org/series/shuumatsu-no-valkyrie-ii",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/1qLBIMfJS3I-ND9HDTRiUHDhvBLN0kco/record-of-ragnarok-ii",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "15922": {
     "url": "https://anikoto.net/watch/yohane-the-parhelion-sunshine-in-the-mirror-wpvpl/ep-1",
@@ -5172,9 +5172,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16671": {
-    "url": "https://www.animegg.org/series/hyouken-no-majutsushi-ga-sekai-wo-suberu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-iceblade-sorcerer-shall-rule-the-world-ph8l5/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16778": {
     "url": "https://anikoto.net/watch/tsurune-the-linking-shot-yfnvy/ep-1",
@@ -5212,9 +5212,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "17223": {
-    "url": "https://www.animegg.org/series/megami-no-caf-terrace",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-cafe-terrace-and-its-goddesses-fbw5z/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "17302": {
     "url": "https://anikoto.net/watch/our-dating-story-the-experienced-you-and-the-inexperienced-me-kimizero-mipcj/ep-1",
@@ -5262,9 +5262,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "17557": {
-    "url": "https://www.animegg.org/series/onimusha",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/onimusha-t280s/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "17558": {
     "url": "https://anikoto.net/watch/my-daemon-pntcu/ep-1",
@@ -5332,9 +5332,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "18151": {
-    "url": "https://www.animegg.org/series/lupin-zero",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/lupin-zero-uada3/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "18174": {
     "url": "https://anikoto.net/watch/noble-farmer-zytfg/ep-1",
@@ -5402,9 +5402,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "18901": {
-    "url": "https://www.animegg.org/series/hirogaru-sky-precure",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/hirogaru-sky-precure-igpzm/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "18902": {
     "url": "https://anikoto.net/watch/i-m-giving-the-disgraced-noble-lady-i-rescued-a-crash-course-in-naughtiness-gjzje/ep-1",
@@ -5417,14 +5417,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "18904": {
-    "url": "https://www.animegg.org/series/kanojo-mo-kanojo-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/girlfriend-girlfriend-season-2-nwowc/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "18963": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-willdress-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-will-dress-season-2-smwpb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "19007": {
     "url": "https://anikoto.net/watch/the-gene-of-ai-miiyq/ep-1",
@@ -5472,9 +5472,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "19340": {
-    "url": "https://www.animegg.org/series/yoru-wa-neko-to-issho-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/nights-with-a-cat-weami/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "19407": {
     "url": "https://anikoto.net/watch/the-girl-i-like-forgot-her-glasses-g4ke7/ep-1",
@@ -5487,9 +5487,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "19456": {
-    "url": "https://www.animegg.org/series/rokudou-no-onna-tachi",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/rokudo-s-bad-girls-1cw0f/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "19501": {
     "url": "https://animeheaven.me/anime.php?fq09w",
@@ -5517,9 +5517,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "19789": {
-    "url": "https://www.animegg.org/series/tensei-shitara-slime-datta-ken-coleus-no-yume",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/that-time-i-got-reincarnated-as-a-slime-visions-of-coleus-femun/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "19827": {
     "url": "https://anikoto.net/watch/my-daughter-left-the-nest-and-returned-an-s-rank-adventurer-dzm7h/ep-1",
@@ -5567,9 +5567,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "20141": {
-    "url": "https://www.animegg.org/series/kibou-no-chikara-otona-precure--23",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kibou-no-chikara-otona-precure-23-xqocd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "20240": {
     "url": "https://anikoto.net/watch/atelier-ryza-ever-darkness-the-secret-hideout-the-animation-3cwan/ep-1",
@@ -5577,14 +5577,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "20330": {
-    "url": "https://www.animegg.org/series/undead-girl-murder-farce",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/undead-murder-farce-mqqpv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "20373": {
-    "url": "https://www.animegg.org/series/captain-tsubasa-season-2-junior-youth-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/captain-tsubasa-season-2-junior-youth-hen-eyxum/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "20386": {
     "url": "https://anikoto.net/watch/horimiya-the-missing-pieces-joi77/ep-1",
@@ -5617,14 +5617,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "20442": {
-    "url": "https://www.animegg.org/series/gundam-build-metaverse",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gundam-build-metaverse-nedsh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "20444": {
-    "url": "https://www.animegg.org/series/shadowverse-flame-seven-shadows-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/shadowverse-flame-seven-shadows-hen-7mkwl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "20480": {
     "url": "https://anikoto.net/watch/the-quintessential-quintuplets-b0kol/ep-1",
@@ -5652,14 +5652,14 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "20997": {
-    "url": "https://www.animegg.org/series/dog-signal",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dog-signal-vszc2/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "21077": {
-    "url": "https://www.animegg.org/series/b-project-3rd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/b-project-netsuretsu-love-call-27sfl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "21080": {
     "url": "https://anikoto.net/watch/my-new-boss-is-goofy-r20ox/ep-1",
@@ -5667,9 +5667,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "21124": {
-    "url": "https://www.animegg.org/series/jujutsu-kaisen-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/jujutsu-kaisen-2nd-season-hk2c9/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "21168": {
     "url": "https://anikoto.net/watch/little-shark-s-outings-vkixd/ep-1",
@@ -5677,9 +5677,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "21403": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-willdress-season-3",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-will-dress-season-3-thfuf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "21464": {
     "url": "https://anikoto.net/watch/tonikawa-over-the-moon-for-you-high-school-days-9iipr/ep-1",
@@ -5687,14 +5687,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "22334": {
-    "url": "https://www.animegg.org/series/bokura-no-ameiro-protocol",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/protocol-rain-wpt2s/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "22351": {
-    "url": "https://www.animegg.org/series/rail-romanesque-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/maitetsu-2nd-season-9boe4/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "22448": {
     "url": "https://anikoto.net/watch/pause-let-me-check-the-walkthrough-first-rxikg/ep-1",
@@ -5707,9 +5707,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "22474": {
-    "url": "https://www.animegg.org/series/good-night-world",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/good-night-world-jiemk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "22656": {
     "url": "https://anikoto.net/watch/phoenix-eden17-2lqv8/ep-1",
@@ -5732,9 +5732,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "26658": {
-    "url": "https://www.animegg.org/series/the-email-protected-million-live",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-idolm-ster-million-live-uwcq5/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "26826": {
     "url": "https://www.miruro.tv/watch/odxAqwpDgMGFcNDI1BkyaFWOh5MN22vq/oshi-no-ko",
@@ -5752,9 +5752,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "28380": {
-    "url": "https://www.animegg.org/series/scott-pilgrim-takes-off",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/H2RdrpbLHnS6cWQlJS9vRVYmzgV6lJVn/scott-pilgrim-takes-off",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "1348": {
     "url": "https://www.animegg.org/series/yojouhan-shinwa-taikei",
@@ -5782,9 +5782,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6921": {
-    "url": "https://www.animegg.org/series/vanitas-no-carte",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-case-study-of-vanitas-jczho/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7434": {
     "url": "https://animeheaven.me/anime.php?v8ebg",
@@ -5812,9 +5812,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9008": {
-    "url": "https://www.animegg.org/series/dolls--frontline",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dolls-frontline-cyslj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9145": {
     "url": "https://www.animegg.org/series/kishibe-rohan-wa-ugokanai",
@@ -5827,9 +5827,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "9834": {
-    "url": "https://www.animegg.org/series/futsal-boys",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/futsal-boys-4fwwz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "10139": {
     "url": "https://anikoto.net/watch/she-professed-herself-the-pupil-of-the-wise-man-udq17/ep-1",
@@ -5857,9 +5857,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11302": {
-    "url": "https://www.animegg.org/series/vampire-in-the-garden",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/vampire-in-the-garden-2hr5o/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11309": {
     "url": "https://animeheaven.me/anime.php?d5jlc",
@@ -5877,14 +5877,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11539": {
-    "url": "https://www.animegg.org/series/shuumatsu-no-valkyrie",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/BHE03evsOBem9vXOvjIYHy_8CpEwFaCW/record-of-ragnarok",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "11551": {
-    "url": "https://www.animegg.org/series/slow-loop",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/slow-loop-plnn1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11565": {
     "url": "https://anikoto.net/watch/shikimori-s-not-just-a-cutie-jsow0/ep-1",
@@ -5897,9 +5897,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11571": {
-    "url": "https://www.animegg.org/series/soredemo-ayumu-wa-yosetekuru",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/when-will-ayumu-make-his-move-qxpqg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11643": {
     "url": "https://anikoto.net/watch/shikkakumon-no-saikyou-kenja-24vqm/ep-1",
@@ -5917,9 +5917,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11646": {
-    "url": "https://www.animegg.org/series/shokei-shoujo-no-virgin-road",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-executioner-and-her-way-of-life-e76r8/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11648": {
     "url": "https://animeheaven.me/anime.php?1z7ij",
@@ -5937,9 +5937,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "11747": {
-    "url": "https://www.animegg.org/series/leadale-no-daichi-nite",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/world-of-leadale-1yxq8/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11758": {
     "url": "https://anikoto.net/watch/the-eminence-in-shadow-pqsq0/ep-1",
@@ -5962,9 +5962,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "11979": {
-    "url": "https://www.animegg.org/series/fuuto-tantei",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fuuto-pi-0qhyp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11981": {
     "url": "https://anikoto.net/watch/love-after-world-domination-clbic/ep-1",
@@ -5977,9 +5977,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12075": {
-    "url": "https://www.animegg.org/series/dance-dance-danseur",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dance-dance-danseur-y1jsj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12107": {
     "url": "https://anikoto.net/watch/don-t-hurt-me-my-healer-tao2c/ep-1",
@@ -5992,9 +5992,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12207": {
-    "url": "https://www.animegg.org/series/sono-bisque-doll-wa-koi-wo-suru",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/my-dress-up-darling-nw81r/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12224": {
     "url": "https://anikoto.net/watch/deaimon-yx5xs/ep-1",
@@ -6002,9 +6002,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12243": {
-    "url": "https://www.animegg.org/series/healer-girl",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/healer-girl-3mgiv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12375": {
     "url": "https://anikoto.net/watch/ao-ashi-rpb7p/ep-1",
@@ -6012,9 +6012,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12412": {
-    "url": "https://www.animegg.org/series/musekinin-kanchou-tylor-tokubetsu-hen---hitoribocchi-no-sensou",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/exception-m1dd9/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12430": {
     "url": "https://anikoto.net/watch/ms-corporate-slave-wants-to-be-healed-by-a-loli-spirit-shachisaretai-gqjtn/ep-1",
@@ -6032,9 +6032,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12610": {
-    "url": "https://www.animegg.org/series/shin-ikkitousen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/shin-ikkitousen-2idik/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12638": {
     "url": "https://anikoto.net/watch/kaijin-kaihatsu-bu-no-kuroitsu-san-rzkzr/ep-1",
@@ -6057,9 +6057,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12960": {
-    "url": "https://www.animegg.org/series/gensou-sangokushi-tengen-reishinki",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gensou-sangokushi-tengen-reishinki-uurwv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12966": {
     "url": "https://anikoto.net/watch/the-dawn-of-the-witch-o9lon/ep-1",
@@ -6077,9 +6077,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12982": {
-    "url": "https://www.animegg.org/series/eien-no-831",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/eien-no-831-evxcs/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12987": {
     "url": "https://www.animegg.org/series/meitantei-conan-vs-wooo",
@@ -6087,9 +6087,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "13114": {
-    "url": "https://www.animegg.org/series/love-all-play",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/love-all-play-dyp9a/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13300": {
     "url": "https://anikoto.net/watch/fanfare-of-adolescence-zg0qb/ep-1",
@@ -6102,9 +6102,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13311": {
-    "url": "https://www.animegg.org/series/kimetsu-no-yaiba-yuukaku-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/demon-slayer-entertainment-district-arc-bl5lk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13322": {
     "url": "https://www.animegg.org/series/hanma-baki-vs-kengan-ashura",
@@ -6127,9 +6127,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13395": {
-    "url": "https://www.animegg.org/series/black-rock-shooter-dawn-fall",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/black-rock-shooter-dawn-fall-bcqes/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13396": {
     "url": "https://anikoto.net/watch/management-of-novice-alchemist-mmpbf/ep-1",
@@ -6137,14 +6137,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13409": {
-    "url": "https://www.animegg.org/series/tensei-shitara-ken-deshita",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/reincarnated-as-a-sword-eojha/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13437": {
-    "url": "https://www.animegg.org/series/tribe-nine",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/tribe-nine-u23dh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13455": {
     "url": "https://anikoto.net/watch/detective-conan-the-culprit-hanzawa-qpiqc/ep-1",
@@ -6152,9 +6152,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13456": {
-    "url": "https://www.animegg.org/series/detective-conan-zero-no-tea-time",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-zero-no-tea-time-nqpfx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13465": {
     "url": "https://anikoto.net/watch/shenmue-the-animation-ye8qw/ep-1",
@@ -6172,9 +6172,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13529": {
-    "url": "https://www.animegg.org/series/yuusha-yamemasu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/i-m-quitting-heroing-fymr8/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13533": {
     "url": "https://animeheaven.me/anime.php?l3rbt",
@@ -6182,9 +6182,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "13535": {
-    "url": "https://www.animegg.org/series/ryman-s-club",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ryman-s-club-hg4ne/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13542": {
     "url": "https://www.miruro.tv/watch/DnCcYiOz4gAV4-HrmozVipAB8GA64ScJ/kaguya-sama-love-is-war-ultra-romantic-",
@@ -6232,9 +6232,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13682": {
-    "url": "https://www.animegg.org/series/koukaku-kidoutai-sac-2045-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/l7dRuvLcsJbfrx45HvTXOVm0Hjku5vPD/koukaku-kidoutai-sac2045-season-2",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "13692": {
     "url": "https://anikoto.net/watch/call-of-the-night-rwesu/ep-1",
@@ -6287,9 +6287,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13819": {
-    "url": "https://www.animegg.org/series/delicious-party-precure",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/delicious-partyprecure-h7tki/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13820": {
     "url": "https://anikoto.net/watch/arifureta-shokugyou-de-sekai-saikyou-2nd-season-bdspa/ep-1",
@@ -6332,9 +6332,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13919": {
-    "url": "https://www.animegg.org/series/princess-connect-redive-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/princess-connect-re-dive-season-2-b7hyf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13950": {
     "url": "https://anikoto.net/watch/magia-record-puella-magi-madoka-magica-side-story-final-season-aofpm/ep-1",
@@ -6342,9 +6342,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13961": {
-    "url": "https://www.animegg.org/series/koukyuu-no-karasu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/raven-of-the-inner-palace-okbbo/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14030": {
     "url": "https://anikoto.net/watch/yuu-gi-ou-go-rush-h8gbw/ep-1",
@@ -6382,9 +6382,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "14113": {
-    "url": "https://www.animegg.org/series/poputepipikku-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/pop-team-epic-2nd-season-uoj22/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14116": {
     "url": "https://www.animegg.org/series/kingdom-4th-season-chinese-name",
@@ -6392,9 +6392,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14117": {
-    "url": "https://www.animegg.org/series/tate-no-yuusha-no-nariagari-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-rising-of-the-shield-hero-2nd-season-f9ekf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14118": {
     "url": "https://www.animegg.org/series/build-divide-code-white",
@@ -6467,14 +6467,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14325": {
-    "url": "https://www.animegg.org/series/estab-life-great-escape",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/establishment-in-life-7yawl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14362": {
-    "url": "https://www.animegg.org/series/hoshi-no-samidare",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/lucifer-and-the-biscuit-hammer-x6kwv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14410": {
     "url": "https://www.animegg.org/series/motto-majime-ni-fumajime-kaiketsu-zorori-3rd-season",
@@ -6492,9 +6492,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14469": {
-    "url": "https://www.animegg.org/series/reiwa-no-di-gi-charat",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/reiwa-no-di-gi-charat-o5m1w/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14485": {
     "url": "https://www.animegg.org/series/jashin-chan-dropkick-x",
@@ -6532,9 +6532,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14635": {
-    "url": "https://www.animegg.org/series/cap-kakumei-bottleman-dx",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cap-revolution-bottleman-dx-2qlqw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14655": {
     "url": "https://www.miruro.tv/watch/g0AA5LIKdR80Aq3OfMVaWtNgQPmbl1nI/uzaki-chan-wa-asobitai",
@@ -6572,9 +6572,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "14833": {
-    "url": "https://www.animegg.org/series/mairimashita-iruma-kun-3rd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/welcome-to-demon-school-iruma-kun-season-3-c3hm0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14886": {
     "url": "https://anikoto.net/watch/shine-on-bakumatsu-bad-boys-dgn4h/ep-1",
@@ -6592,14 +6592,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14903": {
-    "url": "https://www.animegg.org/series/renai-flops",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/love-flops-ohyab/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14905": {
-    "url": "https://www.animegg.org/series/bakugan-evolutions-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/bakugan-evolutions-yfd6w/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14909": {
     "url": "https://anikoto.net/watch/engage-kiss-yfmc8/ep-1",
@@ -6632,9 +6632,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15128": {
-    "url": "https://www.animegg.org/series/cool-doji-danshi",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/play-it-cool-guys-nindc/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15156": {
     "url": "https://anikoto.net/watch/nights-with-a-cat-rgebm/ep-1",
@@ -6672,9 +6672,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15443": {
-    "url": "https://www.animegg.org/series/warau-arsnotoria-sun",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/smile-of-the-arsnotoria-the-animation-pfgzg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15516": {
     "url": "https://anikoto.net/watch/pui-pui-molcar-driving-school-qhgth/ep-1",
@@ -6722,9 +6722,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16642": {
-    "url": "https://www.animegg.org/series/duel-masters-win",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/duel-masters-win-ijjrq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16803": {
     "url": "https://animeheaven.me/anime.php?apdnk",
@@ -6832,9 +6832,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "8879": {
-    "url": "https://www.animegg.org/series/vlad-love",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/vlad-love-ffhz1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9089": {
     "url": "https://anikoto.net/watch/bottom-tier-character-tomozaki-j7no5/ep-1",
@@ -6867,9 +6867,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9211": {
-    "url": "https://www.animegg.org/series/skate-leading-stars",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/skate-leadingstars-2xqk2/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9260": {
     "url": "https://anikoto.net/watch/ssss-dynazenon-l8slp/ep-1",
@@ -6877,9 +6877,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9282": {
-    "url": "https://www.animegg.org/series/bokutachi-no-remake",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/remake-our-life-zk19a/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9291": {
     "url": "https://anikoto.net/watch/higehiro-after-being-rejected-i-shaved-and-took-in-a-high-school-runaway-12gni/ep-1",
@@ -6887,19 +6887,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9294": {
-    "url": "https://www.animegg.org/series/ex-arm",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ex-arm-2hyei/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9305": {
-    "url": "https://www.animegg.org/series/back-arrow",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/back-arrow-rgkiq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9318": {
-    "url": "https://www.animegg.org/series/fumetsu-no-anata-e",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/to-your-eternity-a6ngx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9331": {
     "url": "https://anikoto.net/watch/it-s-too-sick-to-call-this-love-koikimo-6q1lb/ep-1",
@@ -6912,9 +6912,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9446": {
-    "url": "https://www.animegg.org/series/yuukoku-no-moriarty",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/moriarty-the-patriot-xjl7w/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9447": {
     "url": "https://animeheaven.me/anime.php?dslq1",
@@ -6952,9 +6952,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "10134": {
-    "url": "https://www.animegg.org/series/cheat-kusushi-no-slow-life-isekai-ni-tsukurou-drugstore",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cheat-kusushi-no-slow-life-isekai-ni-tsukurou-drugstore-ogrde/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "10169": {
     "url": "https://anikoto.net/watch/lbx-girls-3ykg6/ep-1",
@@ -6962,9 +6962,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "10272": {
-    "url": "https://www.animegg.org/series/243-seiin-koukou-danshi-volley-bu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/2-43-seiin-high-school-boys-volleyball-team-jd49z/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "10324": {
     "url": "https://anikoto.net/watch/the-world-ends-with-you-the-animation-kbdki/ep-1",
@@ -6987,19 +6987,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "10361": {
-    "url": "https://www.animegg.org/series/gokushufudou",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/_SGhHypD1-qyR8V3kg1ESB5NwwiIJ8wt/gokushufudou",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "10422": {
-    "url": "https://www.animegg.org/series/yakunara-mug-cup-mo",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/let-s-make-a-mug-too-16jj0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "10487": {
-    "url": "https://www.animegg.org/series/peach-boy-riverside",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/peach-boy-riverside-5nwaf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "10499": {
     "url": "https://www.animegg.org/series/dosukoi-sushi-zumou",
@@ -7017,9 +7017,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "10721": {
-    "url": "https://www.animegg.org/series/battle-athletess-daiundoukai-restart",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/battle-athletes-victory-restart-nt5dc/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "10754": {
     "url": "https://anikoto.net/watch/good-bye-cramer-dwjmy/ep-1",
@@ -7042,9 +7042,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "10971": {
-    "url": "https://www.animegg.org/series/idoly-pride",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/idoly-pride-da4nh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11114": {
     "url": "https://www.animegg.org/series/sk",
@@ -7057,9 +7057,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "11200": {
-    "url": "https://www.animegg.org/series/idolls",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/idolls-khtq9/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11208": {
     "url": "https://animeheaven.me/anime.php?h012r",
@@ -7097,9 +7097,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11319": {
-    "url": "https://www.animegg.org/series/night-head-2041",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/night-head-2041-vyd1d/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11320": {
     "url": "https://anikoto.net/watch/cestvs-the-roman-fighter-igbzk/ep-1",
@@ -7112,9 +7112,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11354": {
-    "url": "https://www.animegg.org/series/deatte-5-byou-de-battle",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/Gy1XsR-zsf9Dqqo9KiHbCVNIZ3Lnnhj3/deatte-5-byou-de-battle",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "11359": {
     "url": "https://anikoto.net/watch/pretty-boy-detective-club-kpxmp/ep-1",
@@ -7152,9 +7152,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11470": {
-    "url": "https://www.animegg.org/series/abciee-shuugyou-nikki",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/abciee-working-diary-lwygc/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11499": {
     "url": "https://www.animegg.org/series/love-live-superstar",
@@ -7167,9 +7167,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "11540": {
-    "url": "https://www.animegg.org/series/platinum-end",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/platinum-end-qcxnl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11541": {
     "url": "https://anikoto.net/watch/taisho-otome-fairy-tale-hnaen/ep-1",
@@ -7182,9 +7182,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11549": {
-    "url": "https://www.animegg.org/series/yasuke",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/yasuke-2c641/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11553": {
     "url": "https://anikoto.net/watch/the-saint-s-magic-power-is-omnipotent-sgtdd/ep-1",
@@ -7257,9 +7257,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11642": {
-    "url": "https://www.animegg.org/series/meikyuu-black-company",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-dungeon-of-black-company-mwukq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11650": {
     "url": "https://anikoto.net/watch/the-duke-of-death-and-his-maid-bnbp2/ep-1",
@@ -7267,9 +7267,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11677": {
-    "url": "https://www.animegg.org/series/seven-knights-revolution-eiyuu-no-keishousha",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/seven-knights-revolution-the-hero-s-successor-rwae4/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11702": {
     "url": "https://anikoto.net/watch/joran-the-princess-of-snow-and-blood-gbktw/ep-1",
@@ -7287,14 +7287,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11779": {
-    "url": "https://www.animegg.org/series/re-main",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/re-main-cvin0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11805": {
-    "url": "https://www.animegg.org/series/mazica-party",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mazica-party-2twbq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11831": {
     "url": "https://anikoto.net/watch/muteking-the-dancing-hero-ovfox/ep-1",
@@ -7302,9 +7302,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11833": {
-    "url": "https://www.animegg.org/series/tsuki-to-laika-to-nosferatu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/irina-the-vampire-cosmonaut-p7bmx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11836": {
     "url": "https://www.miruro.tv/watch/Ei1jXl5yfIm8yIhtH3KcRxaFMiqjzZ5j/mieruko-chan",
@@ -7317,9 +7317,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11879": {
-    "url": "https://www.animegg.org/series/d-cide-traumerei-the-animation",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/h05948G-yZZE9xu39n_XrOHzxljXx1Wr/dcide-traumerei-the-animation",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "11904": {
     "url": "https://anikoto.net/watch/takt-op-destiny-j2mrw/ep-1",
@@ -7327,9 +7327,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11906": {
-    "url": "https://www.animegg.org/series/visual-prison",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/visual-prison-3bsin/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11972": {
     "url": "https://anikoto.net/watch/obey-me-ewoqj/ep-1",
@@ -7342,9 +7342,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12036": {
-    "url": "https://www.animegg.org/series/tesla-note",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/MVOCmuvBiux_BN2s2eHo9wqcNpo86oBi/tesla-note",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "12105": {
     "url": "https://monoschinos.st/anime/yoru-no-kuni-sub-espanol",
@@ -7357,9 +7357,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12170": {
-    "url": "https://www.animegg.org/series/build-divide-code-black",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/build-divide-code-black-sckpe/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12231": {
     "url": "https://www.animegg.org/series/tian-guan-ci-fu",
@@ -7407,9 +7407,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12459": {
-    "url": "https://www.animegg.org/series/super-crooks",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/Qe3fGgT-q_FZAe_CBKyODbzvRKCvgofx/super-crooks",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "12482": {
     "url": "https://anikoto.net/watch/waccha-primagi-hisrp/ep-1",
@@ -7432,14 +7432,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12954": {
-    "url": "https://www.animegg.org/series/deji-meets-girl",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/deji-meets-girl-fkgwz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12958": {
-    "url": "https://www.animegg.org/series/digimon-ghost-game",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/digimon-ghost-game-52uoi/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13199": {
     "url": "https://anikoto.net/watch/do-your-best-douki-chan-senpai-is-mine-cl03f/ep-1",
@@ -7447,9 +7447,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13414": {
-    "url": "https://www.animegg.org/series/kimetsu-no-yaiba-mugen-ressha-hen-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-demon-slayer-kimetsu-no-yaiba-mugen-train-arc-tv-jsqtn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13433": {
     "url": "https://anikoto.net/watch/arcane-513de/ep-1",
@@ -7482,9 +7482,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14145": {
-    "url": "https://www.animegg.org/series/beastars-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/beastars-2nd-season-p2qw8/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14164": {
     "url": "https://animeheaven.me/anime.php?pwka2",
@@ -7507,14 +7507,14 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14470": {
-    "url": "https://www.animegg.org/series/tensei-shitara-slime-datta-ken-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/that-time-i-got-reincarnated-as-a-slime-season-2-mjgou/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14801": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-overdress-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-overdress-season-2-xjcdn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14832": {
     "url": "https://www.animegg.org/series/mairimashita-iruma-kun-2nd-season",
@@ -7527,9 +7527,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "14908": {
-    "url": "https://www.animegg.org/series/mewkledreamy-mix",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mewkledreamy-mix-vlthf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14912": {
     "url": "https://www.animegg.org/series/yokai-watch",
@@ -7557,19 +7557,19 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15146": {
-    "url": "https://www.animegg.org/series/100-man-no-inochi-no-ue-ni-ore-wa-tatteiru-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/i-m-standing-on-1-000-000-lives-s5ckk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15149": {
-    "url": "https://www.animegg.org/series/world-trigger-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/world-trigger-2-ocl7k/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15150": {
-    "url": "https://www.animegg.org/series/world-trigger-3rd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/world-trigger-3rd-season-8a6bz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15192": {
     "url": "https://anikoto.net/watch/the-seven-deadly-sins-judgement-of-fury-qmg43/ep-1",
@@ -7592,14 +7592,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15507": {
-    "url": "https://www.animegg.org/series/world-witches-hasshin-shimasu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/world-witches-hasshin-shimasu-pywg7/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15590": {
-    "url": "https://www.animegg.org/series/nomad-megalo-box-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/megalo-box-2-eyq18/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15651": {
     "url": "https://www.animegg.org/series/isekai-shokudou",
@@ -7652,9 +7652,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15956": {
-    "url": "https://www.animegg.org/series/getter-robo-arc",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/getter-robo-arc-0fmi6/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16258": {
     "url": "https://anikoto.net/watch/etotama-2-3sidt/ep-1",
@@ -7662,9 +7662,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16290": {
-    "url": "https://www.animegg.org/series/bakugan-geogan-rising-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/bakugan-geogan-rising-k9ay3/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16296": {
     "url": "https://www.miruro.tv/watch/HUhdjj3DII2nj0nSWFlodj_vCrU7IjcK/b-the-beginning-succession",
@@ -7682,14 +7682,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16459": {
-    "url": "https://www.animegg.org/series/majutsushi-orphen-hagure-tabi-kimluck-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sorcerous-stabber-orphen-battle-of-kimluck-8eznw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16515": {
-    "url": "https://www.animegg.org/series/project-scard-praeter-no-kizu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/scar-on-the-praeter-n8vtl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16580": {
     "url": "https://anikoto.net/watch/gintama-the-semi-final-ulkdl/ep-1",
@@ -7702,9 +7702,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "750": {
-    "url": "https://www.animegg.org/series/mugen-no-juunin-immortal",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/blade-of-the-immortal-ona-jo4ff/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4086": {
     "url": "https://anikoto.net/watch/mashin-eiyuuden-wataru-shichikon-no-ryuujinmaru-b03jp/ep-1",
@@ -7747,9 +7747,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "6914": {
-    "url": "https://www.animegg.org/series/magatsu-wahrheit-zuerst",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/magatsu-wahrheit-9zkwk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6984": {
     "url": "https://animeheaven.me/anime.php?ikyd6",
@@ -7792,9 +7792,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7892": {
-    "url": "https://www.animegg.org/series/koisuru-asteroid",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/asteroid-in-love-kjsqr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7905": {
     "url": "https://gogoanime.by/xin-yichang-shengwu-jianwen-lu-xu-episode-1-english-subbed/",
@@ -7802,9 +7802,9 @@ window.WATCH_SITES = {
     "color": "#3c8be0"
   },
   "7916": {
-    "url": "https://www.animegg.org/series/gleipnir",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gleipnir-yvlov/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7942": {
     "url": "https://anikoto.net/watch/drifting-dragons-p0xkf/ep-1",
@@ -7852,14 +7852,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "8851": {
-    "url": "https://www.animegg.org/series/listeners",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/listeners-xywv2/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "8881": {
-    "url": "https://www.animegg.org/series/ishuzoku-reviewers",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/interspecies-reviewers-gmh60/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "8883": {
     "url": "https://anikoto.net/watch/nekopara-kvlvv/ep-1",
@@ -7867,9 +7867,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "8886": {
-    "url": "https://www.animegg.org/series/koi-to-producer-evol-love",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mr-love-queen-s-choice-nf7l6/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "8909": {
     "url": "https://animeheaven.me/anime.php?q8dhe",
@@ -7882,9 +7882,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "8913": {
-    "url": "https://www.animegg.org/series/gibiate",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gibiate-fztuy/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "8915": {
     "url": "https://www.miruro.tv/watch/UIQdHihRUk0JW17XzLuK-1vMocxy3ugq/science-fell-in-love-so-i-tried-to-prove-it",
@@ -7907,9 +7907,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "8984": {
-    "url": "https://www.animegg.org/series/tamayomi",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/tamayomi-the-baseball-girls-twkiw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "8990": {
     "url": "https://anikoto.net/watch/the-case-files-of-jeweler-richard-satqs/ep-1",
@@ -7917,14 +7917,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9014": {
-    "url": "https://www.animegg.org/series/mewkledreamy",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mewkledreamy-gcpox/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9016": {
-    "url": "https://www.animegg.org/series/ikebukuro-west-gate-park",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ikebukuro-west-gate-park-ue1fh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9023": {
     "url": "https://anikoto.net/watch/gal-dino-vlwdh/ep-1",
@@ -7932,9 +7932,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9046": {
-    "url": "https://www.animegg.org/series/runway-de-waratte",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/smile-down-the-runway-htniq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9050": {
     "url": "https://anikoto.net/watch/oda-cinnamon-nobunaga-uq3bb/ep-1",
@@ -7957,9 +7957,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9077": {
-    "url": "https://www.animegg.org/series/nihon-chinbotsu-2020",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/japan-sinks-2020-hjiht/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9087": {
     "url": "https://anikoto.net/watch/dorohedoro-om2ua/ep-1",
@@ -7972,9 +7972,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9090": {
-    "url": "https://www.animegg.org/series/assault-lily-bouquet",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/assault-lily-bouquet-ijto0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9107": {
     "url": "https://anikoto.net/watch/wandering-witch-the-journey-of-elaina-pn7aq/ep-1",
@@ -8022,14 +8022,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9190": {
-    "url": "https://www.animegg.org/series/rebirth",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/-WhwE3Qspbhx7-F-V1Cv5WhPHrnJJcmk/rebirth",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "9207": {
-    "url": "https://www.animegg.org/series/healin-good-precure",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/healin-good-pretty-cure-jkxf6/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9210": {
     "url": "https://anikoto.net/watch/shachibato-president-it-s-time-for-battle-0gjub/ep-1",
@@ -8042,24 +8042,24 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "9267": {
-    "url": "https://www.animegg.org/series/love-live-nijigasaki-gakuen-school-idol-doukoukai",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/love-live-nijigasaki-high-school-idol-club-mhhge/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9283": {
-    "url": "https://www.animegg.org/series/dragon-quest-dai-no-daibouken-2020",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dragon-quest-adventure-of-dai-2020-a6pqg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9286": {
-    "url": "https://www.animegg.org/series/yu-gi-oh-sevens",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/yugioh-sevens-jfria/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9288": {
-    "url": "https://www.animegg.org/series/hatena-illusion",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/hatena-illusion-x6ucf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9308": {
     "url": "https://anikoto.net/watch/hentatsu-tv-owfar/ep-1",
@@ -8072,9 +8072,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9321": {
-    "url": "https://www.animegg.org/series/tomica-kizuna-gattai-earth-granner",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/LemuuH_PykVqHnBSt3_mPHR5S492CfpQ/tomica-kizuna-gattai-earth-granner",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "9324": {
     "url": "https://anikoto.net/watch/sleepy-princess-in-the-demon-castle-hgkq5/ep-1",
@@ -8082,9 +8082,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9332": {
-    "url": "https://www.animegg.org/series/yesterday-wo-utatte",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sing-yesterday-for-me-4xgde/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9336": {
     "url": "https://anikoto.net/watch/the-millionaire-detective-balance-unlimited-tecaw/ep-1",
@@ -8122,9 +8122,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "9442": {
-    "url": "https://www.animegg.org/series/senyoku-no-sigrdrifa",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/warlords-of-sigrdrifa-jd4q1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9449": {
     "url": "https://anikoto.net/watch/tonikawa-over-the-moon-for-you-vwcs7/ep-1",
@@ -8137,9 +8137,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "9476": {
-    "url": "https://www.animegg.org/series/hakushon-daimaou-2020",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/hakushon-daimaou-2020-74e7o/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9480": {
     "url": "https://anikoto.net/watch/fushigi-dagashiya-zenitendou-w2wbq/ep-1",
@@ -8202,14 +8202,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "10280": {
-    "url": "https://www.animegg.org/series/ninja-collection",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ninja-collection-0sd5o/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "10302": {
-    "url": "https://www.animegg.org/series/rail-romanesque",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/rail-romanesque-a8e8e/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "10394": {
     "url": "https://www.miruro.tv/watch/Re40QkA5BQRrrHG3y_Vy8ZzInLx7M8Uf/dragons-dogma",
@@ -8257,9 +8257,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "11249": {
-    "url": "https://www.animegg.org/series/cap-kakumei-bottleman",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cap-kakumei-bottleman-mmgal/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12824": {
     "url": "https://anikoto.net/watch/koukaku-kidoutai-sac-2045-2evz8/ep-1",
@@ -8272,14 +8272,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13722": {
-    "url": "https://www.animegg.org/series/enen-no-shouboutai-ni-no-shou",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fire-force-season-2-t9olv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13882": {
-    "url": "https://www.animegg.org/series/golden-kamuy-3rd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/golden-kamuy-season-3-zmkxf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13885": {
     "url": "https://anikoto.net/watch/the-irregular-at-magic-high-school-visitor-arc-ojipk/ep-1",
@@ -8297,9 +8297,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "13965": {
-    "url": "https://www.animegg.org/series/heya-camp",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/room-camp-zaori/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13967": {
     "url": "https://www.animegg.org/series/ultraman-dub",
@@ -8332,9 +8332,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14444": {
-    "url": "https://www.animegg.org/series/dungeon-ni-deai-wo-motomeru-no-wa-machigatteiru-darou-ka-iii",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon-iii-i7ryu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14488": {
     "url": "https://anikoto.net/watch/dropkick-on-my-devil-dash-rigfv/ep-1",
@@ -8397,9 +8397,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15710": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-gaiden-if",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-gaiden-if-6hxwv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15764": {
     "url": "https://anikoto.net/watch/show-by-rock-mashumairesh-mmib7/ep-1",
@@ -8407,9 +8407,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15775": {
-    "url": "https://www.animegg.org/series/tsukiuta-the-animation-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/tsukiuta-the-animation-2-nrnrq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16233": {
     "url": "https://anikoto.net/watch/bang-dream-garupapico-oomori-pyxeh/ep-1",
@@ -8422,9 +8422,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16376": {
-    "url": "https://www.animegg.org/series/digimon-adventure",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/digimon-adventure-2020-kkg4r/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16432": {
     "url": "https://anikoto.net/watch/hypnosis-mic-division-rap-battle-rhyme-anima-bqex9/ep-1",
@@ -8462,9 +8462,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "16705": {
-    "url": "https://www.animegg.org/series/bakugan-armored-alliance-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/bakugan-armored-alliance-3gwgm/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16708": {
     "url": "https://www.miruro.tv/watch/M3Po8erN5n4rABI8DHVyQ50zjxxCiVim/get-up-get-live-geragera",
@@ -8487,9 +8487,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "18322": {
-    "url": "https://www.animegg.org/series/saint-seiya-knights-of-the-zodiac---battle-sanctuary-part-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://gogoanime.by/series/saint-seiya-knights-of-the-zodiac-battle-sanctuary-part-2/",
+    "label": "GogoAnime",
+    "color": "#3c8be0"
   },
   "24370": {
     "url": "https://anikoto.net/watch/rent-a-girlfriend-95n8o/ep-1",
@@ -8497,9 +8497,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "26647": {
-    "url": "https://www.animegg.org/series/princess-connect-redive",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/princess-connect-re-dive-yaqon/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1619": {
     "url": "https://anikoto.net/watch/ahiru-no-sora-zhgol/ep-1",
@@ -8507,14 +8507,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2549": {
-    "url": "https://www.animegg.org/series/meiji-tokyo-renka",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/meiji-tokyo-renka-x5nv7/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3508": {
-    "url": "https://www.animegg.org/series/phantasy-star-online-2-episode-oracle",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/phantasy-star-online-2-episode-oracle-vb9li/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5508": {
     "url": "https://anikoto.net/watch/afterlost-qquzo/ep-1",
@@ -8527,14 +8527,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5777": {
-    "url": "https://www.animegg.org/series/saint-seiya-saintia-shou",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/saint-seiya-saintia-shou-4xll4/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5872": {
-    "url": "https://www.animegg.org/series/restage-dream-days",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/re-stage-dream-days-4ry0e/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5939": {
     "url": "https://anikoto.net/watch/namuamidabutsu-utena-nvmwr/ep-1",
@@ -8542,9 +8542,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6119": {
-    "url": "https://www.animegg.org/series/assassins-pride",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/assassins-pride-cspb8/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6164": {
     "url": "https://anikoto.net/watch/actors-songs-connection-wyvg8/ep-1",
@@ -8567,9 +8567,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6988": {
-    "url": "https://www.animegg.org/series/stand-my-heroes-piece-of-truth",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/stand-my-heroes-piece-of-truth-yjrfs/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7079": {
     "url": "https://anikoto.net/watch/kemurikusa-tv-e1byx/ep-1",
@@ -8577,9 +8577,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7102": {
-    "url": "https://www.animegg.org/series/pastel-memories",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/pastel-memories-gxb5z/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7121": {
     "url": "https://anikoto.net/watch/sarazanmai-1llki/ep-1",
@@ -8587,9 +8587,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7127": {
-    "url": "https://www.animegg.org/series/carole-tuesday",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/k-5kKk1ustcI1IthNNSwqUXcVH0pigvE/carole-tuesday",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "7137": {
     "url": "https://www.miruro.tv/watch/1NLbdg_oxcF6sR4t_tU-Ox2sjM9IFyre/boogiepop-and-others",
@@ -8602,9 +8602,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7223": {
-    "url": "https://www.animegg.org/series/isekai-cheat-magician",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/isekai-cheat-magician-3ji9e/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7244": {
     "url": "https://anikoto.net/watch/magmel-of-the-sea-blue-iewql/ep-1",
@@ -8617,9 +8617,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7288": {
-    "url": "https://www.animegg.org/series/girly-air-force",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/girly-air-force-hmncx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7306": {
     "url": "https://anikoto.net/watch/wataten-an-angel-flew-down-to-me-plte7/ep-1",
@@ -8657,9 +8657,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7390": {
-    "url": "https://www.animegg.org/series/mix-meisei-story",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/lCMVl1Pg0PGVDKc4JV6QSy8Yz3aRhqxX/mix",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "7393": {
     "url": "https://anikoto.net/watch/grimms-notes-the-animation-nmqz2/ep-1",
@@ -8677,9 +8677,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7400": {
-    "url": "https://www.animegg.org/series/circlet-princess",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/circlet-princess-bfe6w/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7403": {
     "url": "https://www.miruro.tv/watch/id-pm1JGKq0v-nJ-inoIzvVbck5-XTqn/rinshi-ekodachan",
@@ -8722,19 +8722,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7489": {
-    "url": "https://www.animegg.org/series/dimension-high-school",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dimension-high-school-9okyt/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7492": {
-    "url": "https://www.animegg.org/series/shingeki-no-bahamut-manaria-friends",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mysteria-friends-o7lmd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7503": {
-    "url": "https://www.animegg.org/series/toaru-kagaku-no-accelerator-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/a-certain-scientific-accelerator-oozfl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7504": {
     "url": "https://anikoto.net/watch/oresuki-are-you-the-only-one-who-loves-me-ulan2/ep-1",
@@ -8782,14 +8782,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7562": {
-    "url": "https://www.animegg.org/series/robihachi",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/robihachi-vexmh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7566": {
-    "url": "https://www.animegg.org/series/bermuda-triangle-colorful-pastrale",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/bermuda-triangle-colorful-pastrale-0kosv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7709": {
     "url": "https://anikoto.net/watch/o-maidens-in-your-savage-season-nogkr/ep-1",
@@ -8832,19 +8832,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7743": {
-    "url": "https://www.animegg.org/series/star-twinkle-precure",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/startwinkle-precure-gtboz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7744": {
-    "url": "https://www.animegg.org/series/virtual-san-wa-miteiru",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/virtual-san-looking-1pjyk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7749": {
-    "url": "https://www.animegg.org/series/hulaing-babies",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/hulaing-babies-n1xkj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7752": {
     "url": "https://www.animegg.org/series/chou-kadou-girl-amazing-stranger",
@@ -8862,9 +8862,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7765": {
-    "url": "https://www.animegg.org/series/cop-craft",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cop-craft-gdxpu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7768": {
     "url": "https://www.miruro.tv/watch/XipXvRUHQ-wIW2c321SLcO7y8B4O8xyQ/im-from-japan",
@@ -8872,14 +8872,14 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "7782": {
-    "url": "https://www.animegg.org/series/dumbbell-nan-kilo-moteru",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/how-heavy-are-the-dumbbells-you-lift-rcns9/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7792": {
-    "url": "https://www.animegg.org/series/joshikausei",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/joshi-kausei-jwvng/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7802": {
     "url": "https://anikoto.net/watch/the-demon-girl-next-door-x8e12/ep-1",
@@ -8897,9 +8897,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7846": {
-    "url": "https://www.animegg.org/series/katsute-kami-datta-kemono-tachi-e",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/to-the-abandoned-sacred-beasts-oalu9/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7847": {
     "url": "https://anikoto.net/watch/beastars-zyxna/ep-1",
@@ -8927,9 +8927,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "7901": {
-    "url": "https://www.animegg.org/series/granbelm",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/granbelm-rl7ji/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7909": {
     "url": "https://anikoto.net/watch/are-you-lost-jyt1a/ep-1",
@@ -8942,9 +8942,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7940": {
-    "url": "https://www.animegg.org/series/try-knights",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/try-knights-jycif/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7955": {
     "url": "https://www.animegg.org/series/freezing",
@@ -8952,9 +8952,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "7958": {
-    "url": "https://www.animegg.org/series/no-guns-life",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/no-guns-life-e9kbb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7964": {
     "url": "https://anikoto.net/watch/keishichou-tokumubu-tokushu-kyouakuhan-taisakushitsu-dainanaka-tokunana-2qwsb/ep-1",
@@ -8967,9 +8967,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "8122": {
-    "url": "https://www.animegg.org/series/rifle-is-beautiful",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/chidori-rsc-thprs/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "8141": {
     "url": "https://anikoto.net/watch/after-school-dice-club-1brxb/ep-1",
@@ -8977,9 +8977,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "8147": {
-    "url": "https://www.animegg.org/series/val-x-love",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/val-x-love-vsayw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "8866": {
     "url": "https://anikoto.net/watch/hakata-mentai-pirikarako-chan-5u8va/ep-1",
@@ -9032,9 +9032,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "9027": {
-    "url": "https://www.animegg.org/series/zenonzard-the-animation",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/jsOl4JMAKJ6lCIAdcvnSsWHiPHUnoBbY/zenonzard-the-animation",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "9193": {
     "url": "https://www.animegg.org/series/obsolete",
@@ -9067,9 +9067,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14080": {
-    "url": "https://www.animegg.org/series/karakai-jouzu-no-takagi-san-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/teasing-master-takagi-san-2-v9qgo/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14132": {
     "url": "https://animeheaven.me/anime.php?yv61l",
@@ -9137,9 +9137,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15421": {
-    "url": "https://www.animegg.org/series/cinderella-girls-gekijou-climax-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cinderella-girls-gekijou-climax-season-5u5fr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15426": {
     "url": "https://www.animegg.org/series/aikatsu-friends-kagayaki-no-jewel",
@@ -9147,9 +9147,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15427": {
-    "url": "https://www.animegg.org/series/yatogame-chan-kansatsu-nikki",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/yatogame-chan-kansatsu-nikki-sdlqk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15431": {
     "url": "https://www.animegg.org/series/bakumatsu-crisis",
@@ -9172,9 +9172,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15506": {
-    "url": "https://www.animegg.org/series/strike-witches-501-butai-hasshin-shimasu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/strike-witches-501st-joint-fighter-wing-take-off-uo2xs/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15510": {
     "url": "https://anikoto.net/watch/tv-yarou-nanaana-wakuwaku-doukutsu-land-g3vxz/ep-1",
@@ -9182,9 +9182,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15537": {
-    "url": "https://www.animegg.org/series/ensemble-stars",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ensemble-stars-alg6l/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15551": {
     "url": "https://www.animegg.org/series/duel-masters",
@@ -9202,9 +9202,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15734": {
-    "url": "https://www.animegg.org/series/beyblade-burst-gachi",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/beyblade-burst-gachi-vw8kr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15761": {
     "url": "https://anikoto.net/watch/bananya-and-the-curious-bunch-zbf7h/ep-1",
@@ -9237,9 +9237,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16706": {
-    "url": "https://www.animegg.org/series/bakugan-battle-planet-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/bakugan-battle-planet-bcwzn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16709": {
     "url": "https://anikoto.net/watch/granblue-fantasy-the-animation-season2-smcx0/ep-1",
@@ -9277,9 +9277,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "27893": {
-    "url": "https://www.animegg.org/series/shoujo-conto-all-starlight",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/SdRJTho6jomHRG-EBXyXYKMFVaV1SjCJ/shoujoconto-all-starlight",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "2824": {
     "url": "https://anikoto.net/watch/conception-ktuxz/ep-1",
@@ -9362,9 +9362,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "6629": {
-    "url": "https://www.animegg.org/series/killing-bites",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/killing-bites-o5wuu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6632": {
     "url": "https://anikoto.net/watch/after-the-rain-brhyv/ep-1",
@@ -9372,9 +9372,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6647": {
-    "url": "https://www.animegg.org/series/mitsuboshi-colors",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mitsuboshi-colors-7iahn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6652": {
     "url": "https://anikoto.net/watch/devilman-crybaby-pqu4u/ep-1",
@@ -9397,9 +9397,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6679": {
-    "url": "https://www.animegg.org/series/gakuen-babysitters",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/school-babysitters-g00we/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6700": {
     "url": "https://anikoto.net/watch/revue-starlight-itrmd/ep-1",
@@ -9407,19 +9407,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6706": {
-    "url": "https://www.animegg.org/series/slow-start",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/slow-start-blo8f/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6711": {
-    "url": "https://www.animegg.org/series/toji-no-miko",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/katana-maidens-toji-no-miko-i8qwz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6746": {
-    "url": "https://www.animegg.org/series/comic-girls",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/comic-girls-ieixd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6762": {
     "url": "https://anikoto.net/watch/chio-s-school-road-ynqab/ep-1",
@@ -9432,14 +9432,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6765": {
-    "url": "https://www.animegg.org/series/sora-yori-mo-tooi-basho",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/a-place-further-than-the-universe-pwr8x/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6766": {
-    "url": "https://www.animegg.org/series/miira-no-kaikata",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/how-to-keep-a-mummy-2syte/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6769": {
     "url": "https://animeheaven.me/anime.php?vm2t9",
@@ -9457,14 +9457,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6780": {
-    "url": "https://www.animegg.org/series/devils-line",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/devils-line-ebzbd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6783": {
-    "url": "https://www.animegg.org/series/saredo-tsumibito-wa-ryuu-to-odoru",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dances-with-the-dragons-1slsc/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6784": {
     "url": "https://anikoto.net/watch/basilisk-the-ouka-ninja-scrolls-rd4ho/ep-1",
@@ -9482,9 +9482,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6790": {
-    "url": "https://www.animegg.org/series/harukana-receive",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/harukana-receive-9mw3a/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6791": {
     "url": "https://anikoto.net/watch/between-the-sky-and-sea-2hqkd/ep-1",
@@ -9497,9 +9497,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6796": {
-    "url": "https://www.animegg.org/series/alice-or-alice-siscon-niisan-to-futago-no-imouto",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/M4saQfdcEELxeTPtzJO274d6csBKO6dA/alice-or-alice",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "6813": {
     "url": "https://anikoto.net/watch/baki-2vwkx/ep-1",
@@ -9527,9 +9527,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6857": {
-    "url": "https://www.animegg.org/series/butlers-chitose-momotose-monogatari",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/butlers-chitose-momotose-monogatari-wqljk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6866": {
     "url": "https://anikoto.net/watch/skull-face-bookseller-honda-san-xjt85/ep-1",
@@ -9562,9 +9562,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "6900": {
-    "url": "https://www.animegg.org/series/kokkoku",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kokkoku-t4nc0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6902": {
     "url": "https://anikoto.net/watch/last-hope-alatl/ep-1",
@@ -9582,9 +9582,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6923": {
-    "url": "https://www.animegg.org/series/souten-no-ken-regenesis-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fist-of-the-blue-sky-regenesis-2nd-season-6ik6r/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6927": {
     "url": "https://anikoto.net/watch/isekai-izakaya-japanese-food-from-another-world-fscdh/ep-1",
@@ -9662,9 +9662,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6990": {
-    "url": "https://www.animegg.org/series/rokuhoudou-yotsuiro-biyori",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/yotsuiro-biyori-ru9fe/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6997": {
     "url": "https://www.miruro.tv/watch/7wPgBFzrcIYLPKcmgGQIvr4Jc0gchaJE/love-to-lie-angle",
@@ -9687,9 +9687,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7017": {
-    "url": "https://www.animegg.org/series/jian-wangchao",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sword-dynasty-djkbe/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7021": {
     "url": "https://anikoto.net/watch/hinomaru-sumo-xc9eu/ep-1",
@@ -9702,9 +9702,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7040": {
-    "url": "https://www.animegg.org/series/3d-kanojo-real-girl",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/real-girl-7i3jr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7043": {
     "url": "https://anikoto.net/watch/layton-mystery-tanteisha-katri-no-nazotoki-file-eyork/ep-1",
@@ -9747,9 +9747,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7061": {
-    "url": "https://www.animegg.org/series/gundam-build-divers",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gundam-build-divers-iwwch/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7063": {
     "url": "https://anikoto.net/watch/you-don-t-know-gunma-yet-ujizo/ep-1",
@@ -9762,14 +9762,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7065": {
-    "url": "https://www.animegg.org/series/last-period-owarinaki-rasen-no-monogatari",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/last-period-the-journey-to-the-end-of-the-despair-jzrff/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7070": {
-    "url": "https://www.animegg.org/series/major-2nd-tv",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/major-2nd-tv-vk1y7/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7071": {
     "url": "https://anikoto.net/watch/cutie-honey-universe-4byyh/ep-1",
@@ -9807,9 +9807,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7130": {
-    "url": "https://www.animegg.org/series/hyakuren-no-haou-to-seiyaku-no-valkyria",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-master-of-ragnarok-blesser-of-einherjar-kmojj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7136": {
     "url": "https://anikoto.net/watch/holmes-of-kyoto-kbdvu/ep-1",
@@ -9817,9 +9817,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7144": {
-    "url": "https://www.animegg.org/series/karakuri-circus",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/le-cirque-de-karakuri-arfuw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7145": {
     "url": "https://anikoto.net/watch/boarding-school-juliet-ql8zo/ep-1",
@@ -9827,9 +9827,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7154": {
-    "url": "https://www.animegg.org/series/double-decker-doug-kirill",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/double-decker-doug-kirill-e2nkm/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7156": {
     "url": "https://anikoto.net/watch/muhyo-roji-s-bureau-of-supernatural-investigation-nyjtq/ep-1",
@@ -9847,9 +9847,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7164": {
-    "url": "https://www.animegg.org/series/happy-sugar-life",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/happy-sugar-life-ztcua/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7168": {
     "url": "https://anikoto.net/watch/sirius-the-jaeger-qcr56/ep-1",
@@ -9857,9 +9857,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7169": {
-    "url": "https://www.animegg.org/series/planet-with",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/planet-with-beywf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7170": {
     "url": "https://anikoto.net/watch/bakumatsu-uhwzc/ep-1",
@@ -9907,9 +9907,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7227": {
-    "url": "https://www.animegg.org/series/shichisei-no-subaru",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/seven-senses-of-the-re-union-cylir/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7246": {
     "url": "https://anikoto.net/watch/my-sister-my-writer-dwxn5/ep-1",
@@ -9917,9 +9917,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7247": {
-    "url": "https://www.animegg.org/series/ulysses-jeanne-darc-to-renkin-no-kishi",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ulysses-jeanne-d-arc-and-the-alchemist-knight-fc96d/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7261": {
     "url": "https://anikoto.net/watch/aguu-genius-dolls-bsa6c/ep-1",
@@ -9962,9 +9962,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "7363": {
-    "url": "https://www.animegg.org/series/anima-yell",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/anima-yell-0kgqw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7378": {
     "url": "https://anikoto.net/watch/okoshiyasu-chitose-chan-spvp0/ep-1",
@@ -9992,9 +9992,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "7475": {
-    "url": "https://www.animegg.org/series/ken-en-ken-aoki-kagayaki",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/xuan-yuan-sword-luminary-s2yeg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "7482": {
     "url": "https://anikoto.net/watch/armor-shop-for-ladies-gentlemen-uockn/ep-1",
@@ -10002,9 +10002,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "9508": {
-    "url": "https://www.animegg.org/series/fategrand-order-himuro-no-tenchi---7-nin-no-saikyou-ijin-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fate-grand-order-x-himuro-s-world-seven-most-powerful-great-figures-chapter-34c9c/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12792": {
     "url": "https://www.animegg.org/series/amanchu-advance",
@@ -10032,9 +10032,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "13881": {
-    "url": "https://www.animegg.org/series/golden-kamuy-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/golden-kamuy-season-2-s09o8/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13958": {
     "url": "https://anikoto.net/watch/yowamushi-pedal-glory-line-2wvkt/ep-1",
@@ -10052,14 +10052,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14138": {
-    "url": "https://www.animegg.org/series/uchuu-senkan-yamato-2202-ai-no-senshi-tachi",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/star-blazers-space-battleship-yamato-2202-oa3eh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14155": {
-    "url": "https://www.animegg.org/series/gyakuten-saiban-sono-shinjitsu-igi-ari-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/DwP6apyJm_j2NRm0BqbMpvVARCWIu-lw/ace-attorney-season-2",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "14371": {
     "url": "https://www.animegg.org/series/idolish7",
@@ -10077,9 +10077,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14525": {
-    "url": "https://www.animegg.org/series/cardcaptor-sakura-clear-card-hen-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardcaptor-sakura-clear-card-4a4bh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14528": {
     "url": "https://www.animegg.org/series/kaijuu-girls-kuro-ultra-kaijuu-gijinka-keikaku",
@@ -10087,9 +10087,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14533": {
-    "url": "https://www.animegg.org/series/dagashi-kashi-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dagashi-kashi-2-jfp53/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14535": {
     "url": "https://anikoto.net/watch/hakyu-hoshin-engi-zclhq/ep-1",
@@ -10112,9 +10112,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14778": {
-    "url": "https://www.animegg.org/series/yama-no-susume-third-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/encouragement-of-climb-season-3-fdnit/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14822": {
     "url": "https://anikoto.net/watch/free-dive-to-the-future-pollx/ep-1",
@@ -10222,9 +10222,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16240": {
-    "url": "https://www.animegg.org/series/zoids-wild",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/VJ6G7bmmES_JTD7SFlXDQZzxmtKVYa3j/zoids-wild",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "16394": {
     "url": "https://anikoto.net/watch/beatless-final-stage-6exh5/ep-1",
@@ -10262,14 +10262,14 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "5421": {
-    "url": "https://www.animegg.org/series/frame-arms-girl",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/frame-arms-girl-tqots/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5487": {
-    "url": "https://www.animegg.org/series/6hp-six-hearts-princess",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/brdqNCOrpBCo7WzrETkQQdRwUXKCzfpk/6hpsix-hearts-princess",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "5639": {
     "url": "https://www.animegg.org/series/battle-girl-high-school-battle-girl-project",
@@ -10277,9 +10277,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "5714": {
-    "url": "https://www.animegg.org/series/schoolgirl-strikers-animation-channel",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/schoolgirl-strikers-animation-channel-ur7ig/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5868": {
     "url": "https://anikoto.net/watch/land-of-the-lustrous-otmqq/ep-1",
@@ -10287,9 +10287,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5901": {
-    "url": "https://www.animegg.org/series/the-snack-world-tv",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-snack-world-tv-a1dht/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5917": {
     "url": "https://anikoto.net/watch/love-tyrant-kjvg1/ep-1",
@@ -10302,9 +10302,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5937": {
-    "url": "https://www.animegg.org/series/clockwork-planet",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/clockwork-planet-x8irt/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5941": {
     "url": "https://anikoto.net/watch/nora-princess-and-stray-cat-p6lil/ep-1",
@@ -10327,14 +10327,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6049": {
-    "url": "https://www.animegg.org/series/hand-shakers",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/hand-shakers-oittj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6053": {
-    "url": "https://www.animegg.org/series/gin-no-guardian",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-silver-guardian-mh3oj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6058": {
     "url": "https://anikoto.net/watch/scum-s-wish-jgytl/ep-1",
@@ -10362,14 +10362,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6169": {
-    "url": "https://www.animegg.org/series/fate-grand-order-first-order",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/bv4xN8vfOHUvwswPGp7dMMHb1QxGvetr/fategrand-order-first-order",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "6180": {
-    "url": "https://www.animegg.org/series/atom-the-beginning",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/atom-the-beginning-gvkhq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6213": {
     "url": "https://anikoto.net/watch/piacevole-my-italian-cooking-fydyk/ep-1",
@@ -10377,9 +10377,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6216": {
-    "url": "https://www.animegg.org/series/busou-shoujo-machiavellianism",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/armed-girl-s-machiavellism-m62j0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6241": {
     "url": "https://www.animegg.org/series/kaijuu-girls-kuro-ultra-kaijuu-gijinka-keikaku",
@@ -10397,9 +10397,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "6318": {
-    "url": "https://www.animegg.org/series/id-0",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/id-0-o1emy/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6326": {
     "url": "https://anikoto.net/watch/seven-mortal-sins-z6zrn/ep-1",
@@ -10407,9 +10407,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6335": {
-    "url": "https://www.animegg.org/series/sengoku-night-blood",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sengoku-night-blood-ubxdn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6339": {
     "url": "https://anikoto.net/watch/idol-incidents-fo2su/ep-1",
@@ -10427,9 +10427,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6367": {
-    "url": "https://www.animegg.org/series/demi-chan-wa-kataritai",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/interviews-with-monster-girls-zagph/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6383": {
     "url": "https://www.animegg.org/series/kakuchou-shoujo-kei-trinary",
@@ -10442,9 +10442,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6433": {
-    "url": "https://www.animegg.org/series/gamers",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gamers-bs0ur/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6457": {
     "url": "https://anikoto.net/watch/seiren-dac6q/ep-1",
@@ -10452,9 +10452,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6460": {
-    "url": "https://www.animegg.org/series/alice-to-zouroku",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/alice-zoroku-5t5t2/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6463": {
     "url": "https://anikoto.net/watch/netsuzou-trap-ntr-yuxp7/ep-1",
@@ -10477,9 +10477,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6474": {
-    "url": "https://www.animegg.org/series/love-kome-we-love-rice",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/love-rice-56tr1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6476": {
     "url": "https://anikoto.net/watch/my-first-girlfriend-is-a-gal-vghdk/ep-1",
@@ -10502,14 +10502,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6482": {
-    "url": "https://www.animegg.org/series/kirakira-precure-a-la-mode",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kirakiraprecure-a-la-mode-oqo7j/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6486": {
-    "url": "https://www.animegg.org/series/little-witch-academia-tv",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/little-witch-academia-uog4h/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6500": {
     "url": "https://anikoto.net/watch/sakura-quest-csymm/ep-1",
@@ -10552,9 +10552,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6528": {
-    "url": "https://www.animegg.org/series/re-creators",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/re-creators-gmfys/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6529": {
     "url": "https://anikoto.net/watch/chronos-ruler-herlb/ep-1",
@@ -10567,14 +10567,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6536": {
-    "url": "https://www.animegg.org/series/shoukoku-no-altair",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/altair-a-record-of-battles-ffpci/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6544": {
-    "url": "https://www.animegg.org/series/blend-s",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/blend-s-s2ics/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6545": {
     "url": "https://anikoto.net/watch/rage-of-bahamut-virgin-soul-ywi2t/ep-1",
@@ -10592,9 +10592,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6555": {
-    "url": "https://www.animegg.org/series/ballroom-e-youkoso",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/welcome-to-the-ballroom-vhfap/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6556": {
     "url": "https://anikoto.net/watch/children-of-the-whales-vibbq/ep-1",
@@ -10602,14 +10602,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6560": {
-    "url": "https://www.animegg.org/series/mahoujin-guru-guru-2017",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/magical-circle-sdukg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6572": {
-    "url": "https://www.animegg.org/series/action-heroine-cheer-fruits",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/action-heroine-cheer-fruits-blufj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6576": {
     "url": "https://anikoto.net/watch/kado-the-right-answer-enbyk/ep-1",
@@ -10617,9 +10617,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6584": {
-    "url": "https://www.animegg.org/series/zero-kara-hajimeru-mahou-no-sho",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/grimoire-of-zero-zmums/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6586": {
     "url": "https://anikoto.net/watch/tsukigakirei-5guyz/ep-1",
@@ -10672,9 +10672,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "6655": {
-    "url": "https://www.animegg.org/series/isekai-wa-smartphone-to-tomo-ni",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/in-another-world-with-my-smartphone-njsyl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6656": {
     "url": "https://anikoto.net/watch/uq-holder-mmye9/ep-1",
@@ -10682,9 +10682,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6662": {
-    "url": "https://www.animegg.org/series/princess-principal",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/princess-principal-qu2ru/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6663": {
     "url": "https://anikoto.net/watch/elegant-yokai-apartment-life-uembv/ep-1",
@@ -10747,9 +10747,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6708": {
-    "url": "https://www.animegg.org/series/imouto-sae-ireba-ii",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/a-sister-s-all-you-need-f9jah/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6721": {
     "url": "https://www.animegg.org/series/enmusubi-no-youko-chan",
@@ -10812,9 +10812,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6823": {
-    "url": "https://www.animegg.org/series/two-car",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/twocar-pjtoj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6830": {
     "url": "https://anikoto.net/watch/my-matchmaking-partner-is-my-student-an-aggressive-troublemaker-p5od6/ep-1",
@@ -10822,9 +10822,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6838": {
-    "url": "https://www.animegg.org/series/garo-vanishing-line",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/garo-vanishing-line-tozx0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6844": {
     "url": "https://anikoto.net/watch/aiseki-mogol-girl-7fm6k/ep-1",
@@ -10902,9 +10902,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14313": {
-    "url": "https://www.animegg.org/series/rewrite-2nd-season",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/rewrite-moon-and-terra-anqtj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14314": {
     "url": "https://www.animegg.org/series/super-lovers-2",
@@ -10932,9 +10932,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14374": {
-    "url": "https://www.animegg.org/series/ao-no-exorcist-kyoto-fujouou-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/blue-exorcist-kyoto-saga-dwruk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14377": {
     "url": "https://anikoto.net/watch/descending-stories-showa-genroku-rakugo-shinju-5cfvr/ep-1",
@@ -10962,9 +10962,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14500": {
-    "url": "https://www.animegg.org/series/100-pascal-sensei",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/100-teacher-pascal-hhapx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14564": {
     "url": "https://anikoto.net/watch/granblue-fantasy-the-animation-cxvff/ep-1",
@@ -10997,9 +10997,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14576": {
-    "url": "https://www.animegg.org/series/idol-time-pripara",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/idol-time-pripara-9ckli/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14577": {
     "url": "https://www.animegg.org/series/shounen-ashibe-go-go-goma-chan",
@@ -11022,9 +11022,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14643": {
-    "url": "https://www.animegg.org/series/uchouten-kazoku-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-eccentric-family-2-3mvmn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14644": {
     "url": "https://anikoto.net/watch/forest-fairy-five-fairy-tale-qgy3f/ep-1",
@@ -11057,9 +11057,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15715": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-g-z",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-g-z-k0lxd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15720": {
     "url": "https://gogoanime.by/yami-shibai-15-episode-1-english-subbed/",
@@ -11077,9 +11077,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15770": {
-    "url": "https://www.animegg.org/series/musekinin-galaxy-tylor",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-irresponsible-galaxytylor-ekkz8/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15836": {
     "url": "https://animeheaven.me/anime.php?vxvh8",
@@ -11097,9 +11097,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "16398": {
-    "url": "https://www.animegg.org/series/fireball-humorous",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fireball-humorous-vl3js/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16400": {
     "url": "https://anikoto.net/watch/glamorous-heroes-g0fcu/ep-1",
@@ -11107,9 +11107,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16401": {
-    "url": "https://www.animegg.org/series/dream-festival-r",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/89nPY9OkeGDxvCww8A3h3nNz2a5e9rv-/dream-festival-r",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "16632": {
     "url": "https://anikoto.net/watch/sengokuchojyugiga-wqagb/ep-1",
@@ -11152,9 +11152,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "1789": {
-    "url": "https://www.animegg.org/series/scared-rider-xechs",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/scared-rider-xechs-dzv2o/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2368": {
     "url": "https://anikoto.net/watch/rewrite-rxsph/ep-1",
@@ -11162,9 +11162,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3555": {
-    "url": "https://www.animegg.org/series/ange-vierge",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ange-vierge-68qqf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4885": {
     "url": "https://anikoto.net/watch/bono-bono-3cx1p/ep-1",
@@ -11222,9 +11222,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5585": {
-    "url": "https://www.animegg.org/series/saijaku-muhai-no-bahamut",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/undefeated-bahamut-chronicle-chrj3/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5586": {
     "url": "https://www.animegg.org/series/hundred",
@@ -11232,9 +11232,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "5614": {
-    "url": "https://www.animegg.org/series/divine-gate",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/divine-gate-dzkae/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5615": {
     "url": "https://anikoto.net/watch/kumamiko-girl-meets-bear-yybnn/ep-1",
@@ -11262,29 +11262,29 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5666": {
-    "url": "https://www.animegg.org/series/classicaloid",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/classicaloid-4k7xv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5718": {
-    "url": "https://www.animegg.org/series/flying-witch",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/flying-witch-akuln/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5727": {
-    "url": "https://www.animegg.org/series/joker-game",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/joker-game-lxs6t/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5731": {
-    "url": "https://www.animegg.org/series/nijiiro-days",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/rainbow-days-nrcix/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5738": {
-    "url": "https://www.animegg.org/series/wagamama-high-spec",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/wagamama-high-spec-wrzsl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5753": {
     "url": "https://anikoto.net/watch/pan-de-peace-qjlfp/ep-1",
@@ -11297,19 +11297,19 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "5760": {
-    "url": "https://www.animegg.org/series/ao-no-kanata-no-four-rhythm",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/aokana-four-rhythm-across-the-blue-4kpec/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5766": {
-    "url": "https://www.animegg.org/series/sekkou-boys",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sekko-boys-hvvhg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5774": {
-    "url": "https://www.animegg.org/series/dream-festival",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dream-festival-7su5z/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5786": {
     "url": "https://anikoto.net/watch/all-out-1agpc/ep-1",
@@ -11317,9 +11317,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5791": {
-    "url": "https://www.animegg.org/series/schwarzesmarken",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/schwarzes-marken-mnypp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5792": {
     "url": "https://anikoto.net/watch/dagashi-kashi-estno/ep-1",
@@ -11347,9 +11347,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5815": {
-    "url": "https://www.animegg.org/series/kiznaiver",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kiznaiver-qyhls/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5823": {
     "url": "https://anikoto.net/watch/mahou-shoujo-nante-mouiidesukara-bihk0/ep-1",
@@ -11377,9 +11377,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5851": {
-    "url": "https://www.animegg.org/series/koukaku-no-pandora",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/pandora-in-the-crimson-shell-klxlo/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5852": {
     "url": "https://anikoto.net/watch/konosuba-god-s-blessing-on-this-wonderful-world-hqfwa/ep-1",
@@ -11402,9 +11402,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5874": {
-    "url": "https://www.animegg.org/series/magic-kyun-renaissance",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/magic-kyun-renaissance-iw6tt/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5875": {
     "url": "https://animeheaven.me/anime.php?act9x",
@@ -11417,9 +11417,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5880": {
-    "url": "https://www.animegg.org/series/luck-logic",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://aniwatchtv.ro/luck-logic-episode-12/",
+    "label": "AniWatch.tv",
+    "color": "#0d9488"
   },
   "5881": {
     "url": "https://anikoto.net/watch/jojo-s-bizarre-adventure-part-4-diamond-is-unbreakable-yyijp/ep-1",
@@ -11447,9 +11447,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5892": {
-    "url": "https://www.animegg.org/series/anne-happy",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/anne-happy-lqv6a/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5895": {
     "url": "https://www.animegg.org/series/mahoutsukai-precure",
@@ -11477,14 +11477,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5916": {
-    "url": "https://www.animegg.org/series/sansha-sanyou",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/three-leaves-three-colors-9392e/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5921": {
-    "url": "https://www.animegg.org/series/big-order-tv",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/big-order-tv-6eotj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5935": {
     "url": "https://anikoto.net/watch/berserk-2016-5rxmg/ep-1",
@@ -11492,9 +11492,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5946": {
-    "url": "https://www.animegg.org/series/mayoiga",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-lost-village-hiveo/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5950": {
     "url": "https://anikoto.net/watch/kanojo-to-kanojo-no-neko-everything-flows-muk1d/ep-1",
@@ -11502,9 +11502,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5952": {
-    "url": "https://www.animegg.org/series/love-live-sunshine",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/love-live-school-idol-project-sunshine-yiyao/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5953": {
     "url": "https://animeheaven.me/anime.php?yt2vb",
@@ -11527,19 +11527,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5969": {
-    "url": "https://www.animegg.org/series/seisen-cerberus-ryuukoku-no-fatalit-s",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cerberus-j08lo/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5972": {
-    "url": "https://www.animegg.org/series/onigiri",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/onigiri-kdue0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5974": {
-    "url": "https://www.animegg.org/series/endride",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/endride-2uwn6/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5981": {
     "url": "https://anikoto.net/watch/handa-kun-7hiyi/ep-1",
@@ -11557,9 +11557,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "5996": {
-    "url": "https://www.animegg.org/series/uchuu-patrol-luluco",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/space-patrol-luluco-ewjrb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5997": {
     "url": "https://anikoto.net/watch/poco-s-udon-world-nwtkl/ep-1",
@@ -11582,9 +11582,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6024": {
-    "url": "https://www.animegg.org/series/amaama-to-inazuma",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sweetness-lightning-aovun/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6042": {
     "url": "https://anikoto.net/watch/alderamin-on-the-sky-4fcwg/ep-1",
@@ -11607,9 +11607,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6061": {
-    "url": "https://www.animegg.org/series/occultic-nine",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/occultic-nine-tvsvs/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6062": {
     "url": "https://anikoto.net/watch/regalia-the-three-sacred-stars-popjw/ep-1",
@@ -11627,9 +11627,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6066": {
-    "url": "https://www.animegg.org/series/taboo-tattoo",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/taboo-tattoo-ewg05/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6067": {
     "url": "https://anikoto.net/watch/days-03vyi/ep-1",
@@ -11647,9 +11647,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6076": {
-    "url": "https://www.animegg.org/series/flip-flappers",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/flip-flappers-4xluv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6079": {
     "url": "https://www.miruro.tv/watch/n3-DiZRqpIjs3dpUAqHGZvZTFUcwbB5I/kamiwaza-wanda",
@@ -11662,14 +11662,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6083": {
-    "url": "https://www.animegg.org/series/time-bokan-24",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/time-bokan-24-v74q1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6087": {
-    "url": "https://www.animegg.org/series/ragnastrike-angels",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ragnastrike-angels-5lye9/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6091": {
     "url": "https://anikoto.net/watch/d-gray-man-hallow-mlq0x/ep-1",
@@ -11702,14 +11702,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6148": {
-    "url": "https://www.animegg.org/series/long-riders",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/long-riders-uvr35/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6157": {
-    "url": "https://www.animegg.org/series/digimon-universe-appli-monsters",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/digimon-universe-app-monsters-jlksi/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6171": {
     "url": "https://anikoto.net/watch/the-highschool-life-of-a-fudanshi-dlldl/ep-1",
@@ -11742,9 +11742,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6198": {
-    "url": "https://www.animegg.org/series/heybot",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/heybot-bloif/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6202": {
     "url": "https://anikoto.net/watch/kiss-him-not-me-8gjq9/ep-1",
@@ -11762,14 +11762,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6249": {
-    "url": "https://www.animegg.org/series/luger-code-1951",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/luger-code-1951-ixyaf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6251": {
-    "url": "https://www.animegg.org/series/brave-witches",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/brave-witches-yqic5/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6256": {
     "url": "https://anikoto.net/watch/vivid-strike-lxy5f/ep-1",
@@ -11777,9 +11777,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6260": {
-    "url": "https://www.animegg.org/series/idol-memories",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/idol-memories-c7jtm/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6275": {
     "url": "https://anikoto.net/watch/matoi-the-sacred-slayer-anf0d/ep-1",
@@ -11807,9 +11807,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6354": {
-    "url": "https://www.animegg.org/series/giarlish-number",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/girlish-number-9hcg0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6357": {
     "url": "https://anikoto.net/watch/the-glass-mask-year-3-class-d-aahcx/ep-1",
@@ -11842,9 +11842,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "6456": {
-    "url": "https://www.animegg.org/series/super-lovers",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/super-lovers-e3ip0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6622": {
     "url": "https://anikoto.net/watch/hybrid-x-heart-magias-academy-ataraxia-eiyti/ep-1",
@@ -11882,9 +11882,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14348": {
-    "url": "https://www.animegg.org/series/prince-of-stride-alternative",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/prince-of-stride-alternative-jjijx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14353": {
     "url": "https://www.animegg.org/series/rilu-rilu-fairilu-yousei-no-door",
@@ -11912,9 +11912,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14502": {
-    "url": "https://www.animegg.org/series/b-project-kodou-ambitious",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/b-project-kodou-ambitious-noldr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14658": {
     "url": "https://www.animegg.org/series/beyblade-burst-god",
@@ -11942,9 +11942,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14722": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-g-stride-gate-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-g-stride-gate-qvscy/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15161": {
     "url": "https://anikoto.net/watch/haikyu-3rd-season-sllbz/ep-1",
@@ -11962,9 +11962,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15563": {
-    "url": "https://www.animegg.org/series/gundam-build-fighters-try-island-wars",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gundam-build-fighters-try-island-wars-zecrr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15595": {
     "url": "https://anikoto.net/watch/lostorage-incited-wixoss-sux2w/ep-1",
@@ -11982,9 +11982,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15713": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-g-next-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-g-next-5z9gj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15758": {
     "url": "https://anikoto.net/watch/the-heroic-legend-of-arslan-dust-storm-dance-oiovb/ep-1",
@@ -12007,9 +12007,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15777": {
-    "url": "https://www.animegg.org/series/fatekaleid-liner-prisma-illya-3rei",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fate-kaleid-liner-prismaillya-3rei-kwlxt/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15781": {
     "url": "https://anikoto.net/watch/cute-high-earth-defense-club-love-love-cfv2t/ep-1",
@@ -12047,9 +12047,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16403": {
-    "url": "https://www.animegg.org/series/monster-hunter-stories-ride-on",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/monster-hunter-stories-ride-on-xsdlr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16469": {
     "url": "https://anikoto.net/watch/bbk-brnk-the-gentle-giants-of-the-galaxy-39jqn/ep-1",
@@ -12067,9 +12067,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16534": {
-    "url": "https://www.animegg.org/series/ao-oni-the-animation",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/aooni-the-blue-monster-48wl7/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16620": {
     "url": "https://anikoto.net/watch/mahou-shoujo-nante-mouiidesukara-second-season-0ihel/ep-1",
@@ -12082,9 +12082,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16831": {
-    "url": "https://www.animegg.org/series/ketsuekigata-kun-4",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ketsuekigata-kun-4-ubbl2/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1220": {
     "url": "https://anikoto.net/watch/sengoku-musou-ccyht/ep-1",
@@ -12092,14 +12092,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2625": {
-    "url": "https://www.animegg.org/series/gunslinger-stratos-the-animation",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gunslinger-stratos-the-animation-9sdjo/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3975": {
-    "url": "https://www.animegg.org/series/kantai-collection-kancolle",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kancolle-kantai-collection-54lk4/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4693": {
     "url": "https://anikoto.net/watch/assassination-classroom-un7xo/ep-1",
@@ -12112,9 +12112,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4727": {
-    "url": "https://www.animegg.org/series/jojo-no-kimyou-na-bouken-stardust-crusaders---egypt-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/dtUlfpak4YD8DBgCBuUBs2aIn8pbOIni/jojo-no-kimyou-na-bouken-stardust-crusaders-egypt-hen",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "4737": {
     "url": "https://anikoto.net/watch/mikagura-school-suite-jmulg/ep-1",
@@ -12122,9 +12122,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4758": {
-    "url": "https://www.animegg.org/series/ninja-slayer-from-animation",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ninja-slayer-from-animation-yqdgs/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4788": {
     "url": "https://anikoto.net/watch/fate-stay-night-unlimited-blade-works-2nd-season-lh5cd/ep-1",
@@ -12132,9 +12132,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4886": {
-    "url": "https://www.animegg.org/series/shinmai-maou-no-testament",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-testament-of-sister-new-devil-ekqde/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4902": {
     "url": "https://anikoto.net/watch/maria-the-virgin-witch-k5zol/ep-1",
@@ -12152,9 +12152,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "4992": {
-    "url": "https://www.animegg.org/series/lance-n-masques",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/lance-n-masques-kz4v9/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5043": {
     "url": "https://anikoto.net/watch/show-by-rock-kdnzs/ep-1",
@@ -12162,9 +12162,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5064": {
-    "url": "https://www.animegg.org/series/koufuku-graffiti",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gourmet-girl-graffiti-gwrxf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5089": {
     "url": "https://anikoto.net/watch/yamada-kun-and-the-seven-witches-zbnm1/ep-1",
@@ -12172,19 +12172,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5118": {
-    "url": "https://www.animegg.org/series/military",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/military-qmig9/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5124": {
-    "url": "https://www.animegg.org/series/seiken-tsukai-no-world-break",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/world-break-aria-of-curse-for-a-holy-swordsman-wwmai/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5160": {
-    "url": "https://www.animegg.org/series/rolling-girls",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-rolling-girls-3rtlv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5164": {
     "url": "https://anikoto.net/watch/yurikuma-arashi-00uy6/ep-1",
@@ -12207,14 +12207,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5224": {
-    "url": "https://www.animegg.org/series/doamaiger-d",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/aKHBadtY3u3xpUVF2ApHRcshfxuo0NU5/doamayger-d",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "5240": {
-    "url": "https://www.animegg.org/series/heavy-object",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/heavy-object-mmldv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5254": {
     "url": "https://anikoto.net/watch/shimoneta-a-boring-world-where-the-concept-of-dirty-jokes-doesn-t-exist-pb2qg/ep-1",
@@ -12242,9 +12242,9 @@ window.WATCH_SITES = {
     "color": "#3c8be0"
   },
   "5278": {
-    "url": "https://www.animegg.org/series/etotama",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/etotama-yvj54/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5287": {
     "url": "https://anikoto.net/watch/my-love-story-yxnvb/ep-1",
@@ -12272,9 +12272,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "5323": {
-    "url": "https://www.animegg.org/series/triage-x",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/triage-x-kou4z/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5339": {
     "url": "https://anikoto.net/watch/re-kan-1rbs6/ep-1",
@@ -12302,9 +12302,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "5376": {
-    "url": "https://www.animegg.org/series/go-princess-precure",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/go-princess-precure-pnjwn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5386": {
     "url": "https://anikoto.net/watch/yatterman-night-bnf9i/ep-1",
@@ -12312,9 +12312,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5391": {
-    "url": "https://www.animegg.org/series/urawa-no-usagi-chan",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/urawa-no-usagi-chan-ulocu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5399": {
     "url": "https://anikoto.net/watch/my-wife-is-the-student-council-president-stjcg/ep-1",
@@ -12347,9 +12347,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "5441": {
-    "url": "https://www.animegg.org/series/vampire-holmes",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/XSU15Xo-7ht2DsKmXc8EHDyIU6_vi2T4/vampire-holmes",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "5445": {
     "url": "https://www.miruro.tv/watch/ZgKQeHdGJk0-lUcICx42f6NvMrmqPC3I/sushi-and-beyond",
@@ -12362,9 +12362,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5455": {
-    "url": "https://www.animegg.org/series/million-doll",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/million-doll-33jvx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5467": {
     "url": "https://anikoto.net/watch/chaos-dragon-fc1de/ep-1",
@@ -12392,14 +12392,14 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "5494": {
-    "url": "https://www.animegg.org/series/rakudai-kishi-no-cavalry",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/chivalry-of-a-failed-knight-x7zgz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5499": {
-    "url": "https://www.animegg.org/series/monster-musume-no-iru-nichijou",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/monster-musume-everyday-life-with-monster-girls-acetz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5504": {
     "url": "https://animeheaven.me/anime.php?7ij1y",
@@ -12417,9 +12417,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5515": {
-    "url": "https://www.animegg.org/series/classroom-crisis",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/classroomcrisis-7ulbl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5516": {
     "url": "https://anikoto.net/watch/rokka-braves-of-the-six-flowers-dwvo7/ep-1",
@@ -12432,14 +12432,14 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "5518": {
-    "url": "https://www.animegg.org/series/aquarion-logos",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/aquarion-logos-dof1t/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5520": {
-    "url": "https://www.animegg.org/series/aoharu-x-kikanjuu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/aoharu-x-machinegun-gyfo6/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5524": {
     "url": "https://anikoto.net/watch/wakakozake-t2et5/ep-1",
@@ -12477,9 +12477,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5610": {
-    "url": "https://www.animegg.org/series/bikini-warriors-ova",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/bikini-warriors-ksrpv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5617": {
     "url": "https://anikoto.net/watch/antimagic-academy-35th-test-platoon-trjye/ep-1",
@@ -12507,9 +12507,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5709": {
-    "url": "https://www.animegg.org/series/comet-lucifer",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/comet-lucifer-edoxl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5717": {
     "url": "https://anikoto.net/watch/attack-on-titan-junior-high-fct6w/ep-1",
@@ -12527,14 +12527,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5724": {
-    "url": "https://www.animegg.org/series/garo-guren-no-tsuki",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/garo-crimson-moon-jfcxu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5726": {
-    "url": "https://www.animegg.org/series/young-black-jack",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/young-black-jack-wsrqv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5755": {
     "url": "https://anikoto.net/watch/kowabon-rp6lb/ep-1",
@@ -12637,9 +12637,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14735": {
-    "url": "https://www.animegg.org/series/jewelpet-magical-change",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/jewelpet-magical-change-mqso1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14736": {
     "url": "https://animeheaven.me/anime.php?p2vz6",
@@ -12757,9 +12757,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15826": {
-    "url": "https://www.animegg.org/series/miss-monochrome-the-animation-3",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/miss-monochrome-the-animation-3-ainow/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15827": {
     "url": "https://anikoto.net/watch/wooser-s-hand-to-mouth-life-phantasmagoric-arc-aqbd1/ep-1",
@@ -12767,9 +12767,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15834": {
-    "url": "https://www.animegg.org/series/junjou-romantica-3",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/junjo-romantica-3-btdbf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15843": {
     "url": "https://anikoto.net/watch/diabolik-lovers-ii-more-blood-bjod7/ep-1",
@@ -12892,9 +12892,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "3060": {
-    "url": "https://www.animegg.org/series/seikoku-no-dragonar",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dragonar-academy-kcrp0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3093": {
     "url": "https://www.animegg.org/series/x-maiden",
@@ -12902,9 +12902,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "3128": {
-    "url": "https://www.animegg.org/series/girlfriend-kari",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/girl-friend-beta-mme0b/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3468": {
     "url": "https://anikoto.net/watch/no-rin-ne6lf/ep-1",
@@ -12917,9 +12917,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3540": {
-    "url": "https://www.animegg.org/series/blade-soul",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/Yfo9dPJAdZDDRdaA4HbJRyHbJrVshr_S/blade-soul",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "3551": {
     "url": "https://anikoto.net/watch/nisekoi-false-love-knrdg/ep-1",
@@ -12937,9 +12937,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3586": {
-    "url": "https://www.animegg.org/series/akuma-no-riddle",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/riddle-story-of-devil-34ejg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3588": {
     "url": "https://anikoto.net/watch/the-pilot-s-love-song-l2dgh/ep-1",
@@ -12957,14 +12957,14 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "3954": {
-    "url": "https://www.animegg.org/series/seirei-tsukai-no-blade-dance",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/blade-dance-of-the-elementalers-xdg6m/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3955": {
-    "url": "https://www.animegg.org/series/madan-no-ou-to-vanadis",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/lord-marksman-and-vanadis-rgvrn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3962": {
     "url": "https://www.animegg.org/series/yokai-watch",
@@ -12972,14 +12972,14 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "3965": {
-    "url": "https://www.animegg.org/series/neppuu-kairiku-bushi-road",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/neppuu-kairiku-bushi-road-9ibor/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3978": {
-    "url": "https://www.animegg.org/series/d-frag",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/d-frag-lvx2g/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3987": {
     "url": "https://anikoto.net/watch/oneechan-ga-kita-wnkec/ep-1",
@@ -12987,9 +12987,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3989": {
-    "url": "https://www.animegg.org/series/space-dandy",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/space-dandy-atsk0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4009": {
     "url": "https://anikoto.net/watch/tonari-no-seki-kun-the-master-of-killing-time-f3ogw/ep-1",
@@ -13017,9 +13017,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4035": {
-    "url": "https://www.animegg.org/series/future-card-buddyfight",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/future-card-buddyfight-ccevk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4040": {
     "url": "https://anikoto.net/watch/the-irregular-at-magic-high-school-eund3/ep-1",
@@ -13027,9 +13027,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4042": {
-    "url": "https://www.animegg.org/series/nobunga-the-fool",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/nobunaga-the-fool-3ze0z/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4043": {
     "url": "https://anikoto.net/watch/re-hamatora-season-2-ko4h3/ep-1",
@@ -13062,9 +13062,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4089": {
-    "url": "https://www.animegg.org/series/baby-steps",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/baby-steps-pe1pl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4113": {
     "url": "https://anikoto.net/watch/pupipo-0p0fu/ep-1",
@@ -13092,24 +13092,24 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4140": {
-    "url": "https://www.animegg.org/series/buddy-complex",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/buddy-complex-ndh1r/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4147": {
-    "url": "https://www.animegg.org/series/brynhildr-in-the-darkness",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/brynhildr-in-the-darkness-810ei/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4699": {
-    "url": "https://www.animegg.org/series/nananas-buried-treasure",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/nanana-s-buried-treasure-liihi/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4716": {
-    "url": "https://www.animegg.org/series/captain-earth",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/captain-earth-5sxnd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4718": {
     "url": "https://anikoto.net/watch/laughing-under-the-clouds-upqoe/ep-1",
@@ -13127,14 +13127,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4730": {
-    "url": "https://www.animegg.org/series/black-bullet",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/black-bullet-pf9j2/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4733": {
-    "url": "https://www.animegg.org/series/kanojo-ga-flag-wo-oraretara",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/if-her-flag-breaks-g04ky/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4736": {
     "url": "https://anikoto.net/watch/rage-of-bahamut-genesis-4k4qm/ep-1",
@@ -13147,9 +13147,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4744": {
-    "url": "https://www.animegg.org/series/ao-haru-ride",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/blue-spring-ride-ao-haru-ride-gmotg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4747": {
     "url": "https://anikoto.net/watch/a-good-librarian-like-a-good-shepherd-n3tx4/ep-1",
@@ -13217,9 +13217,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4796": {
-    "url": "https://www.animegg.org/series/mekakucity-actors",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mekakucity-actors-t8opp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4814": {
     "url": "https://animeheaven.me/anime.php?x8tqr",
@@ -13257,9 +13257,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4854": {
-    "url": "https://www.animegg.org/series/oreca-battle",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/oreca-battle-6fgrr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4855": {
     "url": "https://www.animegg.org/series/tenkai-knights",
@@ -13267,19 +13267,19 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "4856": {
-    "url": "https://www.animegg.org/series/dragon-collection",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dragon-collection-treqh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4859": {
-    "url": "https://www.animegg.org/series/glasslip",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/glasslip-yg1la/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4867": {
-    "url": "https://www.animegg.org/series/m3-sono-kuroki-hagane",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/m3-sono-kuroki-hagane-wiklp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4868": {
     "url": "https://anikoto.net/watch/pripara-v63fs/ep-1",
@@ -13292,9 +13292,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4873": {
-    "url": "https://www.animegg.org/series/shounen-hollywood-holly-stage-for-49",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/M3GMrCxkGlvrFCICN65m9RJZkPc-TQ9z/shonen-hollywood-holly-stage-for-49-",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "4878": {
     "url": "https://www.animegg.org/series/kantoku-fuyuki-todoki",
@@ -13322,9 +13322,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "4904": {
-    "url": "https://www.animegg.org/series/garo-honoo-no-kokuin",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/garo-the-animation-92c6v/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4906": {
     "url": "https://anikoto.net/watch/your-lie-in-april-ebauk/ep-1",
@@ -13352,14 +13352,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4922": {
-    "url": "https://www.animegg.org/series/francesca-girls-be-ambitious",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/LfWjUfbuZJpKxtdQ7Uka-EHhQUse5LuE/francesca",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "4926": {
-    "url": "https://www.animegg.org/series/shirogane-no-ishi-argevollen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/argevollen-rsru4/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4928": {
     "url": "https://www.miruro.tv/watch/dfcEGTRFGC1ntt2VCpQfK4qP4f_a3TdQ/minarai-diva",
@@ -13382,9 +13382,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "4998": {
-    "url": "https://www.animegg.org/series/sora-no-method",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/celestial-method-hgtgg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5003": {
     "url": "https://www.miruro.tv/watch/AzxP_Sc-18yvAg8y0IedVk2wrJFJqyAi/medamayaki-no-kimi-itsu-tsubusu",
@@ -13412,9 +13412,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "5068": {
-    "url": "https://www.animegg.org/series/nobunaga-concerto",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/nobunaga-concerto-5owqj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5074": {
     "url": "https://www.miruro.tv/watch/bws03pPFYgrmQUCUaPN2MdQRczumYxnH/maido-urayasu-tekkin-kazoku",
@@ -13432,14 +13432,14 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "5121": {
-    "url": "https://www.animegg.org/series/gundam-build-fighters-try",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gundam-build-fighters-try-rlhri/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5133": {
-    "url": "https://www.animegg.org/series/cross-ange-tenshi-to-ryuu-no-rondo",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cross-ange-rondo-of-angel-and-dragon-y74yw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5140": {
     "url": "https://animeheaven.me/anime.php?y36o1",
@@ -13452,9 +13452,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "5144": {
-    "url": "https://www.animegg.org/series/wake-up-girl-zoo",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/P-JA7lXlhOTyM7_3LUhV-K0KnQ5BjUlj/wake-up-girl-zoo",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "5198": {
     "url": "https://www.animegg.org/series/narihero-www",
@@ -13482,9 +13482,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5954": {
-    "url": "https://www.animegg.org/series/kidou-senshi-gundam-san-ona",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/CLLZrXKabXKfxHM9ToMPWkwbs19KIwMO/mobile-suit-gundam-san",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "13956": {
     "url": "https://anikoto.net/watch/yowamushi-pedal-grande-road-hlnw8/ep-1",
@@ -13492,9 +13492,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14173": {
-    "url": "https://www.animegg.org/series/bishoujo-senshi-sailor-moon-crystal",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sailor-moon-crystal-season-i-ii-cu2su/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14292": {
     "url": "https://www.animegg.org/series/date-a-live-ii-kurumi-star-festival-dub",
@@ -13507,9 +13507,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14318": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-legion-mate-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-legion-mate-zxbi2/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14342": {
     "url": "https://anikoto.net/watch/tesagure-bukatsumono-encore-mg5lr/ep-1",
@@ -13567,9 +13567,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14762": {
-    "url": "https://www.animegg.org/series/pretty-rhythm-all-star-selection",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/pretty-rhythm-all-star-selection-dfyzz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14763": {
     "url": "https://anikoto.net/watch/fairy-tail-series-2-i4lg1/ep-1",
@@ -13607,9 +13607,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14836": {
-    "url": "https://www.animegg.org/series/yu-gi-oh-arc-v",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/yu-gi-oh-arc-v-gyt35/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14837": {
     "url": "https://www.animegg.org/series/world-fool-news-tv-part-ii",
@@ -13617,9 +13617,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14844": {
-    "url": "https://www.animegg.org/series/puchimas-petit-petit-idolm-ster",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/puchimas-petit-petit-idolm-ster-2nd-season-cdx4t/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14998": {
     "url": "https://www.animegg.org/series/yuuki-yuuna-wa-yuusha-de-aru-yuusha-no-shou",
@@ -13647,14 +13647,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15605": {
-    "url": "https://www.animegg.org/series/persona-4-the-golden-animation",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/persona-4-the-golden-animation-c9tr1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15711": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-g",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-g-ovmcx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15719": {
     "url": "https://gogoanime.by/yami-shibai-12-episode-1-english-subbed/",
@@ -13672,9 +13672,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16109": {
-    "url": "https://www.animegg.org/series/buddy-complex-kanketsu-hen---ano-sora-ni-kaeru-mirai-de",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/g3n6aIuq4WWykh80w9wmeTSw9p73oRda/buddy-complex-into-the-skies-of-tomorrow",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "16208": {
     "url": "https://anikoto.net/watch/ai-tenchi-muyou-lefdu/ep-1",
@@ -13692,9 +13692,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "16851": {
-    "url": "https://www.animegg.org/series/magic-kaito-1412",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/magic-kaito-1412-o8uhw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16867": {
     "url": "https://anikoto.net/watch/the-fruit-of-grisaia-8vnvj/ep-1",
@@ -13702,9 +13702,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "18279": {
-    "url": "https://www.animegg.org/series/initial-d-final-stage",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/initial-d-final-stage-cefba/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "25354": {
     "url": "https://anikoto.net/watch/samurai-warriors-sp-legend-of-the-sanada-cwdah/ep-1",
@@ -13742,9 +13742,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2155": {
-    "url": "https://www.animegg.org/series/love-live-school-idol-project",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/love-live-school-idol-project-6gk1t/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2288": {
     "url": "https://anikoto.net/watch/wanna-be-the-strongest-in-the-world-5kg1k/ep-1",
@@ -13767,14 +13767,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2723": {
-    "url": "https://www.animegg.org/series/walkure-romanze",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/walkure-romanze-tadr8/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2810": {
-    "url": "https://www.animegg.org/series/amnesia",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/amnesia-qtqdb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2841": {
     "url": "https://www.animegg.org/series/choujigen-game-neptune-the-animation-nep-no-natsuyasumi",
@@ -13787,9 +13787,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "3022": {
-    "url": "https://www.animegg.org/series/cuticle-tantei-inaba",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cuticle-detective-inaba-jmtuu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3025": {
     "url": "https://anikoto.net/watch/senran-kagura-ninja-flash-u1bc9/ep-1",
@@ -13817,9 +13817,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "3104": {
-    "url": "https://www.animegg.org/series/puchimas-petit-idolm-ster",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/puchimas-petit-idolm-ster-yo9qr/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3119": {
     "url": "https://anikoto.net/watch/hakkenden-eight-dogs-of-the-east-anfa2/ep-1",
@@ -13842,14 +13842,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3183": {
-    "url": "https://www.animegg.org/series/vividred-operation",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/vividred-operation-tf1m0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3184": {
-    "url": "https://www.animegg.org/series/mangirl",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mangirl-ghdxp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3185": {
     "url": "https://anikoto.net/watch/problem-children-are-coming-from-another-world-aren-t-they-p4mf3/ep-1",
@@ -13857,14 +13857,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3194": {
-    "url": "https://www.animegg.org/series/bakumatsu-gijinden-roman",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/bakumatsu-gijinden-roman-hx08g/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3217": {
-    "url": "https://www.animegg.org/series/dansai-bunri-no-crime-edge",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-severing-crime-edge-43ot7/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3225": {
     "url": "https://anikoto.net/watch/photo-kano-zvutx/ep-1",
@@ -13892,9 +13892,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3264": {
-    "url": "https://www.animegg.org/series/kakumeiki-valvrave",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/valvrave-the-liberator-6fzzy/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3266": {
     "url": "https://www.miruro.tv/watch/K0ySMyOWrqsSnkhfyahH072vpMoWqkCM/ishida-to-asakura",
@@ -13902,19 +13902,19 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "3269": {
-    "url": "https://www.animegg.org/series/zettai-karen-children-the-unlimited---hyoubu-kyousuke",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/unlimited-psychic-squad-h8xyy/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3270": {
-    "url": "https://www.animegg.org/series/dokidoki-precure-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/glitter-force-doki-doki-olxka/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3271": {
-    "url": "https://www.animegg.org/series/beast-saga",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/beast-saga-yxjnl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3274": {
     "url": "https://anikoto.net/watch/fate-kaleid-liner-prisma-illya-mvwbu/ep-1",
@@ -13927,9 +13927,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3280": {
-    "url": "https://www.animegg.org/series/kiniro-mosaic",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kinmoza-8lkkj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3314": {
     "url": "https://anikoto.net/watch/aiura-rbuc4/ep-1",
@@ -13952,9 +13952,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3321": {
-    "url": "https://www.animegg.org/series/chokkyuu-hyoudai-robot-anime-straight-title",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/straight-title-robot-anime-ooyxi/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3329": {
     "url": "https://monoschinos.st/anime/gin-no-saji-silver-spoon-sub-espanol",
@@ -13967,14 +13967,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3344": {
-    "url": "https://www.animegg.org/series/pretty-rhythm-rainbow-live",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/pretty-rhythm-rainbow-live-abdhp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3349": {
-    "url": "https://www.animegg.org/series/machine-doll-wa-kizutsukanai",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/unbreakable-machine-doll-eefbc/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3354": {
     "url": "https://www.miruro.tv/watch/RuDzHEbd5Vs-9Tx45kOPt4k8h33VQdCZ/danchi-tomoo",
@@ -14017,14 +14017,14 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "3431": {
-    "url": "https://www.animegg.org/series/fantasista-doll",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/ZYzKtphfKnU6TdUgYOxXVTaAS_ZEy55x/fantasista-doll",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "3435": {
-    "url": "https://www.animegg.org/series/sparrows-hotel",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sparrow-s-hotel-bpanh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3437": {
     "url": "https://www.miruro.tv/watch/zm7AHhpsdRnV-iLxuRpwz_YVwBHDs7Fe/miyakawa-ke-no-kuufuku",
@@ -14047,9 +14047,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3469": {
-    "url": "https://www.animegg.org/series/servant-x-service",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/servant-x-service-vigxy/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3483": {
     "url": "https://anikoto.net/watch/day-break-illusion-fq6db/ep-1",
@@ -14057,9 +14057,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3487": {
-    "url": "https://www.animegg.org/series/gatchaman-crowds",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gatchaman-crowds-hy0yd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3488": {
     "url": "https://www.miruro.tv/watch/7os-NX1cpY8FJd2siIybbj6ZzZ57axEs/glass-no-kamen-desu-ga",
@@ -14072,9 +14072,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3509": {
-    "url": "https://www.animegg.org/series/love-lab",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/love-lab-vvk2y/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3515": {
     "url": "https://anikoto.net/watch/devils-and-realist-zv69j/ep-1",
@@ -14087,9 +14087,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3517": {
-    "url": "https://www.animegg.org/series/futari-wa-milky-holmes",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/tantei-opera-milky-holmes-tzl5g/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3520": {
     "url": "https://anikoto.net/watch/yusibu-i-couldnt-become-a-hero-so-i-reluctantly-decided-to-get-a-job-0xy3b/ep-1",
@@ -14102,9 +14102,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3542": {
-    "url": "https://www.animegg.org/series/outbreak-company",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/outbreak-company-nhuvy/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3569": {
     "url": "https://www.animegg.org/series/maji-de-otaku-na-english-ribbon-chan-eigo-de-tatakau-mahou-shoujo---the-tv",
@@ -14127,9 +14127,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3577": {
-    "url": "https://www.animegg.org/series/gundam-build-fighters",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/gundam-build-fighters-lf2un/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3580": {
     "url": "https://anikoto.net/watch/coppelion-7t7js/ep-1",
@@ -14147,9 +14147,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3589": {
-    "url": "https://www.animegg.org/series/golden-time",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/golden-time-rtrnu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3590": {
     "url": "https://animeheaven.me/anime.php?nqms2",
@@ -14182,9 +14182,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "3936": {
-    "url": "https://www.animegg.org/series/strike-the-blood",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/strike-the-blood-6eiqj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3964": {
     "url": "https://anikoto.net/watch/miss-monochrome-the-animation-zqcvd/ep-1",
@@ -14227,9 +14227,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "12791": {
-    "url": "https://www.animegg.org/series/tamayura-more-aggressive",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/tamayura-more-aggressive-4bgqp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12793": {
     "url": "https://www.animegg.org/series/yondemasu-yo-azazel-san-z",
@@ -14262,14 +14262,14 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "14319": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-link-joker-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-link-joker-hzb9q/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14324": {
-    "url": "https://www.animegg.org/series/uchuu-senkan-yamato-2199",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/star-blazers-space-battleship-yamato-2199-dfn2x/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14331": {
     "url": "https://www.miruro.tv/watch/TINu0M95H6dUK9lwIsjDyzzul-SIqDrH/ganbare-oden-kun",
@@ -14312,9 +14312,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14868": {
-    "url": "https://www.animegg.org/series/jewelpet-happiness",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/jewelpet-happiness-trrun/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14890": {
     "url": "https://anikoto.net/watch/hayate-the-combat-butler-cuties-zs4qo/ep-1",
@@ -14347,9 +14347,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "15644": {
-    "url": "https://www.animegg.org/series/senki-zesshou-symphogear-g",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/symphogear-g-cwtpk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15714": {
     "url": "https://anikoto.net/watch/yamishibai-japanese-ghost-stories-o9igo/ep-1",
@@ -14402,9 +14402,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "17003": {
-    "url": "https://www.animegg.org/series/white-album-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/white-album-2-wazsg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "17004": {
     "url": "https://anikoto.net/watch/hajime-no-ippo-the-fighting-ibjj3/ep-1",
@@ -14422,9 +14422,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "17008": {
-    "url": "https://www.animegg.org/series/yozakura-quartet-hana-no-uta",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/yozakura-quartet-hana-no-uta-5a36j/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "27949": {
     "url": "https://gogoanime.by/diamond-no-ace-act-ii-second-season-episode-1-english-subbed/",
@@ -14442,9 +14442,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "1444": {
-    "url": "https://www.animegg.org/series/black-9733-rock-shooter-tv",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/black-rock-shooter-8mptm/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1906": {
     "url": "https://anikoto.net/watch/nyaruko-crawling-with-love-c3fgi/ep-1",
@@ -14482,9 +14482,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2413": {
-    "url": "https://www.animegg.org/series/brave-10",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/brave-10-oa1k6/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2419": {
     "url": "https://animeheaven.me/anime.php?hk039",
@@ -14502,9 +14502,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2468": {
-    "url": "https://www.animegg.org/series/kill-me-baby",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kill-me-baby-kuxxw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2494": {
     "url": "https://anikoto.net/watch/listen-to-me-girls-i-am-your-father-7z9eb/ep-1",
@@ -14517,19 +14517,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2514": {
-    "url": "https://www.animegg.org/series/robotics-notes",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/robotics-notes-ph4fq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2530": {
-    "url": "https://www.animegg.org/series/inu-x-boku-ss-special",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/2-wtStFTOwJDS_WYh5hcrfn6-ixNygZh/inu-x-boku-ss-special",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "2562": {
-    "url": "https://www.animegg.org/series/medaka-box",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/medaka-box-zbkth/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2564": {
     "url": "https://www.animegg.org/series/senki-zesshou-symphogear",
@@ -14587,9 +14587,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2630": {
-    "url": "https://www.animegg.org/series/ginga-e-kickoff",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ginga-e-kickoff-sdfda/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2635": {
     "url": "https://anikoto.net/watch/polar-bear-cafe-psujb/ep-1",
@@ -14612,9 +14612,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2673": {
-    "url": "https://www.animegg.org/series/sengoku-collection",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sengoku-collection-mjw62/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2680": {
     "url": "https://www.miruro.tv/watch/UfFvwtJvWmFguazey19Qf5ga2ODJ1htA/one-stormy-night-secret-friends",
@@ -14627,9 +14627,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2684": {
-    "url": "https://www.animegg.org/series/muv-luv-alternative-total-eclipse",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/muv-luv-alternative-total-eclipse-u1ivw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2694": {
     "url": "https://anikoto.net/watch/from-the-new-world-xwqsx/ep-1",
@@ -14642,9 +14642,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "2718": {
-    "url": "https://www.animegg.org/series/saki-achiga-hen---episode-of-side-a",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/saki-episode-of-side-a-hlsck/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2719": {
     "url": "https://www.miruro.tv/watch/PWznv5vRc7v9sTIpJlKEk39PltC3l4pM/acchi-kocchi",
@@ -14672,9 +14672,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2792": {
-    "url": "https://www.animegg.org/series/hagure-yuusha-no-estetica",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/aesthetica-of-a-rogue-hero-axgvz/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2796": {
     "url": "https://anikoto.net/watch/space-brothers-fh4ao/ep-1",
@@ -14682,19 +14682,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2820": {
-    "url": "https://www.animegg.org/series/saint-seiya-omega",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/saint-seiya-omega-jlho2/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2839": {
-    "url": "https://www.animegg.org/series/natsuyuki-rendezvous",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/a-summer-snow-rendezvous-gairb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2852": {
-    "url": "https://www.animegg.org/series/girls-und-panzer",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/Dj8QRulaQh_aZn5i1m8tHCgki-7qTbor/girls-und-panzer",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "2874": {
     "url": "https://www.animegg.org/series/chousoku-henkei-gyrozetter",
@@ -14717,14 +14717,14 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "2909": {
-    "url": "https://www.animegg.org/series/kokoro-connect",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kokoro-connect-yyixd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2911": {
-    "url": "https://www.animegg.org/series/tari-tari",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/tari-tari-zk50o/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2912": {
     "url": "https://anikoto.net/watch/chitose-get-you-0smor/ep-1",
@@ -14732,9 +14732,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2945": {
-    "url": "https://www.animegg.org/series/nazo-no-kanojo-x",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mysterious-girlfriend-x-8khln/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2966": {
     "url": "https://anikoto.net/watch/kamisama-kiss-ddwqm/ep-1",
@@ -14757,14 +14757,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3054": {
-    "url": "https://www.animegg.org/series/haitai-nanafa",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/haitai-nanafa-7zjrb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3056": {
-    "url": "https://www.animegg.org/series/zetsuen-no-tempest",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/blast-of-tempest-hqfht/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3278": {
     "url": "https://anikoto.net/watch/wooser-s-hand-to-mouth-life-hkskx/ep-1",
@@ -14847,14 +14847,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14000": {
-    "url": "https://www.animegg.org/series/jewelpet-kira-deco",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/jewelpet-kiradeco-unxz3/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14004": {
-    "url": "https://www.animegg.org/series/cardfight-vanguard-asia-circuit-hen",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/cardfight-vanguard-asia-circuit-8zyon/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14005": {
     "url": "https://www.animegg.org/series/phi-brain-kami-no-puzzle",
@@ -14877,9 +14877,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "14036": {
-    "url": "https://www.animegg.org/series/rinne-no-lagrange-season-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/lagrange-the-flower-of-rin-ne-season-2-g38gb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14037": {
     "url": "https://anikoto.net/watch/yuruyuri-happy-go-lily-hkuxl/ep-1",
@@ -14957,9 +14957,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "14099": {
-    "url": "https://www.animegg.org/series/initial-d-fifth-stage",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/initial-d-fifth-stage-a4yjg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "694": {
     "url": "https://anikoto.net/watch/the-everyday-tales-of-a-cat-god-5np5i/ep-1",
@@ -14982,9 +14982,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "1289": {
-    "url": "https://www.animegg.org/series/maji-de-watashi-ni-koi-shinasai",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/majikoi-oh-samurai-girls-f1ygp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1290": {
     "url": "https://animeheaven.me/anime.php?tkrtf",
@@ -15007,9 +15007,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "1915": {
-    "url": "https://www.animegg.org/series/fractale",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fractale-cwogu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1968": {
     "url": "https://anikoto.net/watch/dream-eater-merry-didaa/ep-1",
@@ -15032,19 +15032,19 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "2066": {
-    "url": "https://www.animegg.org/series/level-e",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/level-e-jbdkq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2080": {
-    "url": "https://www.animegg.org/series/hanasaku-iroha",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/hanasaku-iroha-blossoms-for-tomorrow-4fv0m/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2091": {
-    "url": "https://www.animegg.org/series/wolverine",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/GO0_o7TR-GlW4RZKsyU7d2_QOQ2rCffc/wolverine",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "2092": {
     "url": "https://www.miruro.tv/watch/jZ9i-Ju5WzoiLvhESjDoXpfQkp_1DKh8/30-sai-no-hoken-taiiku",
@@ -15082,9 +15082,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2148": {
-    "url": "https://www.animegg.org/series/dragon-crisis",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/dragon-crisis-ajdns/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2163": {
     "url": "https://anikoto.net/watch/toriko-cwtfr/ep-1",
@@ -15117,14 +15117,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2191": {
-    "url": "https://www.animegg.org/series/beelzebub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/beelzebub-sraqq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2198": {
-    "url": "https://www.animegg.org/series/kamisama-dolls-specials",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kamisama-dolls-specials-llry7/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2200": {
     "url": "https://animeheaven.me/anime.php?jkwy7",
@@ -15147,14 +15147,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2213": {
-    "url": "https://www.animegg.org/series/c-the-money-of-soul-and-possibility-control-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/c-control-the-money-and-soul-of-possibility-g5cwn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2239": {
-    "url": "https://www.animegg.org/series/softenni",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/EDeDXbx7h_cxVIYtQ8CrUb-yi71hAsrR/softenni",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "2248": {
     "url": "https://anikoto.net/watch/horizon-in-the-middle-of-nowhere-umxeo/ep-1",
@@ -15162,9 +15162,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2252": {
-    "url": "https://www.animegg.org/series/blood-c",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/blood-c-xww5p/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2256": {
     "url": "https://anikoto.net/watch/nichijou-my-ordinary-life-ogzeh/ep-1",
@@ -15202,9 +15202,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "2339": {
-    "url": "https://www.animegg.org/series/sacred-seven",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sacred-seven-pzrxh/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2348": {
     "url": "https://anikoto.net/watch/ro-kyu-bu-fast-break-lts6j/ep-1",
@@ -15222,9 +15222,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "2361": {
-    "url": "https://www.animegg.org/series/un-go",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/un-go-k9naj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2365": {
     "url": "https://www.miruro.tv/watch/XSL21P6bkq_xsm97iWdDS3GUMn6_aMAq/mobile-suit-gundam-age",
@@ -15257,14 +15257,14 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "2431": {
-    "url": "https://www.animegg.org/series/maken-ki",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/maken-ki-wyuke/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2460": {
-    "url": "https://www.animegg.org/series/sengoku-paradise-kiwami",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/sengokuparadise-kiwami-c7e0a/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2478": {
     "url": "https://www.miruro.tv/watch/U5FCaa6IlRUOM9KlVsShQyhZ9dZhaEts/kayoe-chuugaku",
@@ -15272,9 +15272,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "2492": {
-    "url": "https://www.animegg.org/series/appleseed-xiii",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/appleseed-xiii-j7wtp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2531": {
     "url": "https://anikoto.net/watch/tiger-bunny-sadna/ep-1",
@@ -15327,14 +15327,14 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "5340": {
-    "url": "https://www.animegg.org/series/cross-fight-b-daman",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/no5wd0Y4dT3nWX1Ua5X61izfHn4c5MSD/b-daman-crossfire",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "5377": {
-    "url": "https://www.animegg.org/series/blade",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/G65wRBI3XGHt8lCYOe5-YP8a2nTf3E1y/blade",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "5539": {
     "url": "https://www.animegg.org/series/the-idolm-ster",
@@ -15347,9 +15347,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5871": {
-    "url": "https://www.animegg.org/series/last-exile-ginyoku-no-fam",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/last-exile-fam-the-silver-wing-sosvp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6392": {
     "url": "https://www.miruro.tv/watch/ToUzEjRK8KUbAmaqMo2WF55ZZaMx3a6R/hidamari-sketch-x-sp",
@@ -15377,9 +15377,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12761": {
-    "url": "https://www.animegg.org/series/plastic-nee-san",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/plastic-neesan-z0g2j/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12777": {
     "url": "https://anikoto.net/watch/squid-girl-specials-nbwq5/ep-1",
@@ -15392,19 +15392,19 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "12858": {
-    "url": "https://www.animegg.org/series/maria-holic-alive",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mariaholic-alive-pjox0/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14967": {
-    "url": "https://www.animegg.org/series/jewelpet-sunshine",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/jewelpet-sunshine-m1gjb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15095": {
-    "url": "https://www.animegg.org/series/pretty-rhythm-aurora-dream",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/pretty-rhythm-aurora-dream-jj27y/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15184": {
     "url": "https://anikoto.net/watch/chihayafuru-hd2u7/ep-1",
@@ -15437,14 +15437,14 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "16352": {
-    "url": "https://www.animegg.org/series/seikon-no-qwaser-ii",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-qwaser-of-stigmata-ii-vorwu/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16397": {
-    "url": "https://www.animegg.org/series/fireball-charming",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fireball-charming-awqla/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16472": {
     "url": "https://anikoto.net/watch/natsume-s-book-of-friends-season-3-osdr4/ep-1",
@@ -15497,9 +15497,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "179": {
-    "url": "https://www.animegg.org/series/baka-to-test-to-shoukanjuu",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/baka-test-summon-the-beasts-hdrsa/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "510": {
     "url": "https://anikoto.net/watch/psychic-detective-yakumo-dwgwk/ep-1",
@@ -15507,14 +15507,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "955": {
-    "url": "https://www.animegg.org/series/omamori-himari",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/omamori-himari-tyxcd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "976": {
-    "url": "https://www.animegg.org/series/mm",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mm-smib1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1100": {
     "url": "https://anikoto.net/watch/sound-of-the-sky-cyqej/ep-1",
@@ -15547,9 +15547,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "1128": {
-    "url": "https://www.animegg.org/series/tantei-opera-milky-holmes",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-opera-milky-holmes-7sdwb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1184": {
     "url": "https://anikoto.net/watch/cat-planet-cuties-qxfmd/ep-1",
@@ -15557,9 +15557,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "1234": {
-    "url": "https://www.animegg.org/series/mayoi-neko-overrun",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/mayoi-neko-overrun-xn96p/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1238": {
     "url": "https://anikoto.net/watch/the-legend-of-the-legendary-heroes-f4sct/ep-1",
@@ -15612,9 +15612,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "1428": {
-    "url": "https://www.animegg.org/series/seikon-no-qwaser",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-qwaser-of-stigmata-alcbn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1434": {
     "url": "https://animeheaven.me/anime.php?ftnfq",
@@ -15697,9 +15697,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "1884": {
-    "url": "https://www.animegg.org/series/digimon-xros-wars",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/digimon-fusion-lexiw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1922": {
     "url": "https://www.miruro.tv/watch/WnTHUdCqgM__7wx5NX1q62KDF0pha8jV/nougyou-musume",
@@ -15707,9 +15707,9 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "1940": {
-    "url": "https://www.animegg.org/series/ladies-versus-butlers-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/ladies-versus-butlers-epocw/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1985": {
     "url": "https://www.animegg.org/series/yosuga-no-sora",
@@ -15732,14 +15732,14 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "3698": {
-    "url": "https://www.animegg.org/series/hime-chen-otogi-chikku-idol-lilpri",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/spellbound-magical-princess-lilpri-vjgcj/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5126": {
-    "url": "https://www.animegg.org/series/magic-kaito",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/magic-kaito-gutxb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5341": {
     "url": "https://www.miruro.tv/watch/U-zyXiQBwHmdBALGH6Ehtb7uSLGd8ZAt/heart-and-yummie",
@@ -15777,9 +15777,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "5569": {
-    "url": "https://www.animegg.org/series/motto-to-love-ru",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/motto-to-love-ru-4y60d/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5636": {
     "url": "https://animeheaven.me/anime.php?g5e8p",
@@ -15842,14 +15842,14 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "15275": {
-    "url": "https://www.animegg.org/series/to-aru-majutsu-no-index-ii",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/a-certain-magical-index-ii-icusf/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15501": {
-    "url": "https://www.animegg.org/series/strike-witches-2",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/strike-witches-2-cdc04/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15846": {
     "url": "https://anikoto.net/watch/sengoku-basara-samurai-kings-2-a4ug6/ep-1",
@@ -15872,9 +15872,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "17630": {
-    "url": "https://www.animegg.org/series/hakuouki-hakketsuroku",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/hakuoki-demon-of-the-fleeting-blossom-record-of-the-jade-blood-cnnkd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "17655": {
     "url": "https://www.animegg.org/series/shin-koihime-musou-otome-tairan---gakuensai-da-yo-zenin-shuugou-no-koto",
@@ -15902,9 +15902,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "18326": {
-    "url": "https://www.animegg.org/series/ironman",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/BmAlYOLQPO4ujn0FdbtOV8OVznxJRCO1/iron-man",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "100": {
     "url": "https://anikoto.net/watch/utawarerumono-xqrey/ep-1",
@@ -20012,9 +20012,9 @@ window.WATCH_SITES = {
     "color": "#e06c3c"
   },
   "2260": {
-    "url": "https://www.animegg.org/series/kiss-dum-engage-planet",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/itqOdN8GRdra9zXFk2yFM070MulcuayD/kiss-dum-engage-planet",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "3889": {
     "url": "https://www.animegg.org/series/tsuyokiss---coolxsweet",
@@ -20107,9 +20107,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "16180": {
-    "url": "https://www.animegg.org/series/rozen-maiden-ouverture",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/rozen-maiden-ouverture-imn9m/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16847": {
     "url": "https://gogoanime.by/series/shin-hokuto-no-ken-online/",
@@ -20162,44 +20162,44 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "151": {
-    "url": "https://www.animegg.org/series/the-sky-crawlers",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/the-sky-crawlers-9hem1/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1213": {
-    "url": "https://www.animegg.org/series/trigun-badlands-rumble",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/trigun-badlands-rumble-rqr1v/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "1476": {
-    "url": "https://www.animegg.org/series/king-of-thorn",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/king-of-thorn-68u0a/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2818": {
-    "url": "https://www.animegg.org/series/009-recyborg",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/009-re-cyborg-nqdjq/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4024": {
-    "url": "https://www.animegg.org/series/bayonetta-bloody-fate",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/bayonetta-bloody-fate-y8wfn/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4193": {
-    "url": "https://www.animegg.org/series/kingsglaive-final-fantasy-xv",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/kingsglaive-final-fantasy-xv-tetma/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "4315": {
-    "url": "https://www.animegg.org/series/wake-up-girls-beyond-the-bottom",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/wake-up-girls-beyond-the-bottom-u2vbp/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "5891": {
-    "url": "https://www.animegg.org/series/garo-movie-divine-flame",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/garo-movie-divine-flame-vibhv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "6136": {
     "url": "https://www.animegg.org/series/gantzo",
@@ -20217,44 +20217,44 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "7172": {
-    "url": "https://www.animegg.org/series/blackfox",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/blackfox-g5xrk/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "9525": {
-    "url": "https://www.animegg.org/series/burn-the-witch",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/burn-the-witch-h7qzb/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "11713": {
-    "url": "https://www.animegg.org/series/redline",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/vP2rXXb0va0EsfdruqHtP7jXScpwm_iC/redline",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "12667": {
-    "url": "https://www.animegg.org/series/jin-roh",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/VWlhBBmP3OwBdst_ti6t5qcaaDGSC5VX/jin-roh",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "12750": {
-    "url": "https://www.animegg.org/series/dead-leaves",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/j9LNxnLGr6zlqd_qBgLxmM0kLcKNEDA7/dead-leaves",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "13765": {
-    "url": "https://www.animegg.org/series/one-piece-film-red",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/one-piece-film-red-hmwzx/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "14828": {
-    "url": "https://www.animegg.org/series/free-take-your-marks",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/7tmZsHyVmxMPBciE7QC2-dEOcWGg3X3N/free-take-your-marks",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "15039": {
-    "url": "https://www.animegg.org/series/rabbits-kingdom-the-movie",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/0AW3uPyukNtxmEk8tg0szKaQQ5itA7Me/rabbits-kingdom-the-movie",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "15369": {
     "url": "https://aniwatchtv.ro/the-last-naruto-the-movie-episode-1/",
@@ -20277,29 +20277,29 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15522": {
-    "url": "https://www.animegg.org/series/servamp-movie-alice-in-the-garden",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/slgiy_-I6onec0W8oWeA7SIAsEaJUR8m/servamp-alice-in-the-garden",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "15703": {
-    "url": "https://www.animegg.org/series/one-piece-film-strong-world-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/one-piece-the-movie-10-strong-world-asdpv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15705": {
-    "url": "https://www.animegg.org/series/one-piece-film-z",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/one-piece-the-movie-12-film-z-2mrfl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15706": {
-    "url": "https://www.animegg.org/series/one-piece-film-gold-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/one-piece-the-movie-13-film-gold-biztd/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "16697": {
-    "url": "https://www.animegg.org/series/k-missing-kings",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/0CM58bnPYmwQ6gqj8gyWJ3AJc-PqomMn/k-missing-kings",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "16718": {
     "url": "https://aniwatchtv.ro/psycho-pass-3-first-inspector-episode-3/",
@@ -20307,14 +20307,14 @@ window.WATCH_SITES = {
     "color": "#0d9488"
   },
   "16838": {
-    "url": "https://www.animegg.org/series/selector-destructed-wixoss-movie",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/6zFoVez7rB0o4Cey6rcPjtAbErN-YEf3/selector-destructed-wixoss",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "18310": {
-    "url": "https://www.animegg.org/series/blood-c-the-last-dark",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/utfE5ygiIOiPSCFoziGyborkPO1xZ9Rd/blood-c-the-last-dark",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "20340": {
     "url": "https://www.animegg.org/series/eternal-boys-next-stage",
@@ -20322,9 +20322,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "23325": {
-    "url": "https://www.animegg.org/series/final-fantasy-vii-advent-children",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/FqOrOChkRwJNHUzHl5Vih77Cwpy8EYdX/final-fantasy-vii-advent-children",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "25676": {
     "url": "https://anikoto.net/watch/all-you-need-is-kill-sf5wq/ep-1",
@@ -20337,54 +20337,54 @@ window.WATCH_SITES = {
     "color": "#0d9488"
   },
   "26901": {
-    "url": "https://www.animegg.org/series/memories",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://www.miruro.tv/watch/sojNVq5HZqHV-CyHxgyJNpOoWe__5gBZ/memories",
+    "label": "Miruro",
+    "color": "#0891b2"
   },
   "12192": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-17-private-eye-in-the-distant-sea",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-movie-17-private-eye-in-the-distant-sea-tshyi/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12193": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-18-the-sniper-from-another-dimension",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-movie-18-the-sniper-from-another-dimension-bqzxg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12195": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-19-the-hellfire-sunflowers",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-the-sunflowers-of-inferno-vd4as/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12197": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-20-the-darkest-nightmare",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-movie-20-the-darkest-nightmare-r6bpo/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12198": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-21-the-crimson-love-letter",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-movie-21-the-crimson-love-letter-rpqx5/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12200": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-22-zero-the-enforcer",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-zero-the-enforcer-wgwsv/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12201": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-23-the-fist-of-blue-sapphire",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-movie-23-the-fist-of-blue-sapphire-0hhqg/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12209": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-24-the-scarlet-bullet",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-movie-24-the-scarlet-bullet-zhcgm/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "13855": {
-    "url": "https://www.animegg.org/series/detective-conan-movie-25-halloween-no-hanayome",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/detective-conan-movie-25-the-bride-of-halloween-fm6ko/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "18361": {
     "url": "https://www.animegg.org/series/detective-conan-movie-26-kurogane-no-submarine",
@@ -20392,9 +20392,9 @@ window.WATCH_SITES = {
     "color": "#c026d3"
   },
   "15657": {
-    "url": "https://www.animegg.org/series/lupin-iii-vs-detective-conan-the-movie",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/lupin-iii-vs-detective-conan-the-movie-3oinc/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "3018": {
     "url": "https://www.animegg.org/series/laputa-castle-in-the-sky",
@@ -21117,9 +21117,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "15694": {
-    "url": "https://www.animegg.org/series/one-piece-movie-02-nejimaki-jima-no-daibouken",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/one-piece-clockwork-island-adventure-e64ux/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15696": {
     "url": "https://www.animegg.org/series/one-piece-movie-3-chopper-kingdom-of-strange-animal-island",
@@ -21132,14 +21132,14 @@ window.WATCH_SITES = {
     "color": "#0891b2"
   },
   "15698": {
-    "url": "https://www.animegg.org/series/one-piece-movie-5-the-curse-of-the-sacred-sword",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/one-piece-the-curse-of-the-sacred-sword-kszyl/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "12706": {
-    "url": "https://www.animegg.org/series/one-piece-movie-6-baron-omatsuri-and-the-secret-island",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/one-piece-baron-omatsuri-and-the-secret-island-jl2ao/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "15700": {
     "url": "https://anikoto.net/watch/one-piece-movie-7-karakuri-jou-no-mecha-kyohei-r2x7e/ep-1",
@@ -21227,9 +21227,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "8949": {
-    "url": "https://www.animegg.org/series/kaze-no-tani-no-nausicaa",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/nausicaa-of-the-valley-of-the-wind-05v8b/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "2410": {
     "url": "https://anikoto.net/watch/from-up-on-poppy-hill-g1x9j/ep-1",
@@ -23842,9 +23842,9 @@ window.WATCH_SITES = {
     "color": "#0ea5e9"
   },
   "17106": {
-    "url": "https://www.animegg.org/series/fategrand-order-shinsei-entaku-ryouiki-camelot-1---wandering-agateram-dub",
-    "label": "AnimeGG",
-    "color": "#c026d3"
+    "url": "https://anikoto.net/watch/fate-grand-order-shinsei-entaku-ryouiki-camelot-1-wandering-agateram-xrjjy/ep-1",
+    "label": "Anikoto",
+    "color": "#0ea5e9"
   },
   "17020": {
     "url": "https://anikoto.net/watch/aoki-hagane-no-arpeggio-ars-nova-cadenza-gqn8y/ep-1",
