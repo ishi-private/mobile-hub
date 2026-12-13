@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ぽこあポケモン 進捗ダッシュボード</title>
+<link rel="stylesheet" href="../shared/portal.css">
+<link rel="stylesheet" href="pokoa.css">
+</head>
+<body class="pk-body">
+
+<div class="pk-content">
+
+  <nav class="pko-nav" data-hub-slot>
+    <a class="back-link" href="../index.html">← ポケモン ポータルへ戻る</a>
+    <div class="pko-tabs">
+      <a class="pko-tab is-active" href="index.html">📊 進捗ダッシュボード</a>
+      <a class="pko-tab" href="todo.html">📝 やることリスト</a>
+    </div>
+  </nav>
+
+  <div class="pk-hero">
+    <div class="pko-hero-grid">
+      <div>
+        <div class="pk-badge-top">ぽこあポケモン</div>
+        <h1>ストーリー進捗ダッシュボード</h1>
+        <p>
+          4つの街・入団チャレンジ・クリア後の要素・DLC2つの<b>計8セクション</b>を、GameWithの攻略チャートの手順ごとにチェックして進み具合を管理します。
+          チェックはこのブラウザに自動保存されます（端末をまたぐときは下の「データ」から書き出し/読み込み）。
+        </p>
+      </div>
+      <div class="pko-hero-side">
+        <div class="pko-hero-img">
+          <img src="https://www.pocoapokemon.jp/assets/og/ja/og.jpg" alt="ぽこあポケモン" loading="lazy">
+        </div>
+        <div class="pko-hero-credit">出典: pocoapokemon.jp（公式サイト）</div>
+      </div>
+    </div>
+
+    <div class="pko-overview">
+      <div class="pko-hero-figure">
+        <div class="label">全体の進捗</div>
+        <div class="value" id="ov-total">—</div>
+        <div class="sub" id="ov-total-sub"></div>
+      </div>
+      <div class="pko-kpis" id="ov-kpis"></div>
+    </div>
+
+    <div class="pko-next" id="ov-next"></div>
+  </div>
+
+  <section class="pk-section" id="sections">
+    <h2><span class="en">PROGRESS</span><span class="jp">8セクションの進捗率</span></h2>
+    <div class="pk-section-note">
+      本編は 1→2→3→4 の順に街が開放され、入団チャレンジは序盤から並行して進められます（必要アイテムは各街で入手）。
+      数値は「チェックした手順 ÷ 手順数」。クリア後のコレクション数は上限に対する割合で数えます。DLCを持っていない場合は「集計に含める」を外すと全体の%から除外されます。
+    </div>
+    <div class="pko-sec-grid" id="sec-grid"></div>
+  </section>
+
+  <section class="pk-section" id="chart">
+    <h2><span class="en">CHART</span><span class="jp">攻略チャート（チェックリスト）</span></h2>
+    <div class="pk-section-note">
+      手順は GameWith の攻略チャートから取得（<span id="fetched-at"></span>時点）。青い行が「次にやること」。章の「まとめてチェック」で章ごと一括で付け外しできます。
+    </div>
+    <div id="chart-list"></div>
+  </section>
+
+  <section class="pk-section" id="data">
+    <h2><span class="en">DATA</span><span class="jp">データ（保存・移行）</span></h2>
+    <div class="pk-section-note">
+      進捗とやることリストは同じ保存データです。PCとスマホは別々に保存されるので、移すときは「書き出し」したファイルをもう一方で「読み込み」してください。
+    </div>
+    <div class="pko-panel">
+      <div class="pko-data-row">
+        <button type="button" class="pk-btn primary" id="btn-export">⬇ 書き出し（JSON）</button>
+        <label class="pk-btn outline" for="file-import">⬆ 読み込み</label>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+        <button type="button" class="pk-btn danger" id="btn-reset">すべて消去</button>
+        <span class="pko-toast" id="data-toast"></span>
+        <span class="meta">最終更新: <span id="updated-at">未保存</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="pk-sources">
+    <h3>出典</h3>
+    ストーリーの構成・手順: <a href="https://gamewith.jp/pocoapokemon/545736" target="_blank" rel="noopener noreferrer">GameWith「ストーリー攻略チャートと進め方」</a>および各街・入団チャレンジ・クリア後・DLCの個別攻略ページ。<br>
+    ヘッダー画像: <a href="https://www.pocoapokemon.jp/ja/" target="_blank" rel="noopener noreferrer">ぽこあポケモン公式サイト（pocoapokemon.jp）</a>から直接参照。権利は各社に帰属します。
+  </div>
+
+</div>
+
+<script src="data/story-data.js"></script>
+<script src="pokoa.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = window.Pokoa, S = P.STORY, esc = P.esc;
+  var CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩";
+  var openState = {};   // 開いているチャート（再描画しても開閉を保つ）
+
+  document.getElementById("fetched-at").textContent = S.fetchedAt || "";
+
+  function meter(pct, extra) {
+    var clear = pct >= 100;
+    return '<div class="pko-meter' + (clear ? " is-clear" : "") + (extra ? " " + extra : "") + '" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + Math.min(100, pct).toFixed(1) + '%"></span></div>';
+  }
+  function chNum(ci) { return CIRCLED.charAt(ci) || String(ci + 1); }
+
+  /* ── 上部: 全体%・KPI・次にやること ── */
+  function renderOverview() {
+    var all = P.average();
+    var main = P.average(function (s) { return s.group === "main"; });
+    var post = P.average(function (s) { return s.group === "post"; });
+    var dlc = P.average(function (s) { return s.group === "dlc"; });
+    var steps = 0, stepsDone = 0, clears = 0, inc = 0;
+    S.sections.forEach(function (s) {
+      if (!P.included(s)) return;
+      var p = P.sectionProgress(s);
+      inc++; steps += p.units; stepsDone += p.complete; if (p.status === "clear") clears++;
+    });
+    document.getElementById("ov-total").textContent = P.fmtPct(all && all.pct);
+    document.getElementById("ov-total-sub").textContent = "集計対象 " + inc + " セクションの平均（各セクション同じ重み）";
+
+    function kpi(label, val, sub, off) {
+      return '<div class="pko-kpi' + (off ? " is-off" : "") + '"><div class="label">' + label + '</div><div class="value">' + val + '</div>' +
+        (val.indexOf("%") >= 0 && !off ? meter(parseFloat(val) || 0, "thin") : "") +
+        '<div class="sub">' + sub + '</div></div>';
+    }
+    document.getElementById("ov-kpis").innerHTML =
+      kpi("本編（4つの街＋入団チャレンジ）", P.fmtPct(main && main.pct), "セクション1〜5の平均") +
+      kpi("クリア後の要素", P.fmtPct(post && post.pct), "解放要素＋コレクション") +
+      kpi("DLC", dlc ? P.fmtPct(dlc.pct) : "対象外", dlc ? "集計中のDLC " + dlc.count + " 本の平均" : "集計に含めるDLCなし", !dlc) +
+      kpi("クリアしたセクション", clears + '<small>/ ' + inc + '</small>', "完了した手順 " + stepsDone + " / " + steps);
+
+    var nx = P.nextOverall(), box = document.getElementById("ov-next");
+    if (!nx) {
+      box.innerHTML = '<div class="pko-next-body"><div class="where">🎉 すべてのセクションをクリア</div><div class="what">おつかれさまでした！ やることリストで日課や街づくりを続けましょう。</div></div>' +
+        '<a class="pk-btn primary" href="todo.html">📝 やることリストへ</a>';
+      return;
+    }
+    var n = nx.p.next, st = n.step;
+    box.innerHTML =
+      '<div class="pko-next-body"><div class="where">次にやること ― ' + esc(nx.sec.emoji + " " + nx.sec.name) + ' ／ ' + chNum(n.ci) + ' ' + esc(n.chapter) + '</div>' +
+      '<div class="what">' + esc(st.t) + (st.max ? "（" + (Number(P.state.story.counts[P.stepKey(nx.sec, n.ci, n.si)]) || 0) + " / " + st.max + "）" : "") + '</div>' +
+      (st.hint ? '<div class="hint">' + esc(st.hint) + '</div>' : "") + '</div>' +
+      (st.max ? "" : '<button type="button" class="pk-btn primary" data-quick="' + esc(P.stepKey(nx.sec, n.ci, n.si)) + '">✔ チェックする</button>') +
+      '<button type="button" class="pk-btn outline" data-goto="' + esc(nx.sec.id) + '">チャートで見る</button>';
+  }
+
+  /* ── 8セクションのカード ── */
+  function renderCards() {
+    var cur = P.nextOverall();
+    document.getElementById("sec-grid").innerHTML = S.sections.map(function (s) {
+      var p = P.sectionProgress(s), on = P.included(s);
+      var isDlc = s.group === "dlc";
+      var nextTxt = p.next ? '<b>次:</b> ' + esc(p.next.step.t) : (p.status === "clear" ? "✔ すべての手順が完了" : "");
+      return '<div class="pko-sec' + (cur && cur.sec.id === s.id ? " is-current" : "") + (on ? "" : " is-off") + '">' +
+        '<div class="pko-sec-head"><span class="pko-sec-no">' + esc(s.no) + '</span><span class="pko-sec-emoji" aria-hidden="true">' + s.emoji + '</span>' +
+          '<span class="pko-sec-name">' + esc(s.name) + '</span></div>' +
+        '<div class="pko-sec-goal">' + esc(s.goal) + '</div>' +
+        '<div class="pko-sec-figure"><span class="pct">' + P.fmtPct(p.pct) + ' <span class="pko-status ' + p.status + '">' + P.STATUS_LABEL[p.status] + '</span></span><span class="count">手順 ' + p.complete + ' / ' + p.units + '<br>章 ' + p.chaptersDone + ' / ' + s.chapters.length + '</span></div>' +
+        meter(p.pct) +
+        '<div class="pko-sec-next">' + nextTxt + '</div>' +
+        '<div class="pko-sec-foot">' +
+          '<button type="button" class="pk-btn primary small" data-goto="' + s.id + '">チェックリスト</button>' +
+          '<a class="pk-btn outline small" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">GameWith ↗</a>' +
+          (isDlc ? '<label><input type="checkbox" data-dlc="' + s.id + '"' + (on ? " checked" : "") + '>集計に含める</label>' : "") +
+        '</div></div>';
+    }).join("");
+  }
+
+  /* ── 攻略チャート（チェックリスト） ── */
+  function renderChart() {
+    var cur = P.nextOverall();
+    document.getElementById("chart-list").innerHTML = S.sections.map(function (s) {
+      var p = P.sectionProgress(s);
+      var open = openState[s.id] != null ? openState[s.id] : (cur && cur.sec.id === s.id);
+      var body = (s.note ? '<p class="pko-chart-note">' + esc(s.note) + '</p>' : "") + s.chapters.map(function (ch, ci) {
+        var cp = p.chapters[ci];
+        var items = ch.steps.map(function (raw, si) {
+          var st = P.stepObj(raw), k = P.stepKey(s, ci, si);
+          var isNext = p.next && p.next.ci === ci && p.next.si === si;
+          var hint = st.hint ? '<span class="hint">' + esc(st.hint) + '</span>' : "";
+          if (st.max) {
+            var v = Number(P.state.story.counts[k]) || 0, pc = Math.min(v, st.max) / st.max * 100;
+            return '<li class="pko-step is-counter' + (pc >= 100 ? " is-done" : "") + (isNext ? " is-next" : "") + '">' +
+              '<label for="n-' + k + '"><span class="idx">' + (si + 1) + '.</span><span class="t">' + esc(st.t) + '</span>' + hint + '</label>' +
+              '<span class="pko-counter"><input type="number" min="0" max="' + st.max + '" step="1" id="n-' + k + '" data-count="' + k + '" value="' + v + '"> / ' + st.max + meter(pc, "thin") + '</span></li>';
+          }
+          var on = !!P.state.story.checks[k];
+          return '<li class="pko-step' + (on ? " is-done" : "") + (isNext ? " is-next" : "") + '">' +
+            '<input type="checkbox" id="c-' + k + '" data-check="' + k + '"' + (on ? " checked" : "") + '>' +
+            '<label for="c-' + k + '"><span class="idx">' + (si + 1) + '.</span><span class="t">' + esc(st.t) + '</span>' + hint + '</label></li>';
+        }).join("");
+        var hasCheck = ch.steps.some(function (r) { return !P.stepObj(r).max; });
+        return '<div class="pko-chapter"><div class="pko-chapter-head"><span class="num">' + chNum(ci) + '</span><span class="title">' + esc(ch.title) + '</span>' +
+          '<span class="meta' + (cp.complete ? " is-clear" : "") + '">' + (cp.complete ? "✔ " : "") + Math.round(cp.done * 10) / 10 + ' / ' + cp.units + '</span>' +
+          (hasCheck ? '<button type="button" class="pk-btn outline small" data-chapter="' + s.id + '.' + ci + '">' + (cp.complete ? "まとめて外す" : "まとめてチェック") + '</button>' : "") +
+          '</div><ul class="pko-steps">' + items + '</ul></div>';
+      }).join("");
+      return '<details class="pko-chart" id="chart-' + s.id + '"' + (open ? " open" : "") + '>' +
+        '<summary><span aria-hidden="true">' + s.emoji + '</span><span class="name">' + esc(s.no + ". " + s.name) + '</span>' +
+        '<span class="pko-status ' + p.status + '" style="margin-left:0">' + P.STATUS_LABEL[p.status] + '</span>' +
+        '<span class="meta">' + P.fmtPct(p.pct) + '（' + p.complete + ' / ' + p.units + '）</span>' + meter(p.pct) + '</summary>' +
+        '<div class="pko-chart-body">' + body +
+        '<div style="margin-top:10px"><a class="pk-btn outline small" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">GameWith の攻略ページ ↗</a></div></div></details>';
+    }).join("");
+  }
+
+  function renderMeta() { document.getElementById("updated-at").textContent = P.fmtDateTime(P.state.updatedAt); }
+
+  function renderAll() {
+    // スクロール位置を保ったまま再描画
+    var y = window.scrollY;
+    renderOverview(); renderCards(); renderChart(); renderMeta();
+    window.scrollTo(0, y);
+  }
+
+  function findSec(id) { return S.sections.filter(function (s) { return s.id === id; })[0]; }
+
+  /* ── 操作 ── */
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t.dataset.check) {
+      if (t.checked) P.state.story.checks[t.dataset.check] = true; else delete P.state.story.checks[t.dataset.check];
+      P.save(); renderAll();
+    } else if (t.dataset.count) {
+      var max = Number(t.max) || Infinity, v = Math.max(0, Math.min(max, Math.floor(Number(t.value) || 0)));
+      if (v) P.state.story.counts[t.dataset.count] = v; else delete P.state.story.counts[t.dataset.count];
+      P.save(); renderAll();
+    } else if (t.dataset.dlc) {
+      P.state.story.settings[t.dataset.dlc] = t.checked; P.save(); renderAll();
+    } else if (t.id === "file-import" && t.files[0]) {
+      P.importJson(t.files[0], function (err) {
+        toast(err ? "読み込めませんでした: " + err.message : "読み込みました");
+        t.value = ""; renderAll();
+      });
+    }
+  });
+
+  document.addEventListener("toggle", function (ev) {
+    var d = ev.target;
+    if (d.classList && d.classList.contains("pko-chart")) openState[d.id.replace("chart-", "")] = d.open;
+  }, true);
+
+  var resetArmed = null;
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button, [data-goto]");
+    if (!b) return;
+    if (b.dataset.quick) {
+      P.state.story.checks[b.dataset.quick] = true; P.save(); renderAll();
+    } else if (b.dataset.goto) {
+      openState[b.dataset.goto] = true; renderAll();
+      var el = document.getElementById("chart-" + b.dataset.goto);
+      var nextEl = el && (el.querySelector(".pko-step.is-next") || el);
+      if (nextEl) nextEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (b.dataset.chapter) {
+      var parts = b.dataset.chapter.split("."), sec = findSec(parts[0]), ci = Number(parts[1]);
+      var ch = sec.chapters[ci], allOn = P.sectionProgress(sec).chapters[ci].complete;
+      ch.steps.forEach(function (r, si) {
+        if (P.stepObj(r).max) return;
+        var k = P.stepKey(sec, ci, si);
+        if (allOn) delete P.state.story.checks[k]; else P.state.story.checks[k] = true;
+      });
+      P.save(); renderAll();
+    } else if (b.id === "btn-export") {
+      P.exportJson();
+    } else if (b.id === "btn-reset") {
+      // 確認ダイアログは使わず「もう一度押すと消去」にする
+      if (resetArmed) {
+        clearTimeout(resetArmed); resetArmed = null; b.classList.remove("armed"); b.textContent = "すべて消去";
+        P.resetAll(); openState = {}; renderAll(); toast("すべて消去しました");
+      } else {
+        b.classList.add("armed"); b.textContent = "もう一度押すと消去します";
+        resetArmed = setTimeout(function () { resetArmed = null; b.classList.remove("armed"); b.textContent = "すべて消去"; }, 4000);
+      }
+    }
+  });
+
+  function toast(msg) {
+    var el = document.getElementById("data-toast");
+    el.textContent = msg; setTimeout(function () { if (el.textContent === msg) el.textContent = ""; }, 4000);
+  }
+
+  P.onChange(renderAll);
+  // やることリストの「次に必要なこと」から index.html#chart-<id> で来たら、そのセクションを開いて次の手順へ
+  var m = /^#chart-(\w+)$/.exec(location.hash);
+  if (m && findSec(m[1])) openState[m[1]] = true;
+  renderAll();
+  if (m && findSec(m[1])) {
+    var target = document.getElementById("chart-" + m[1]);
+    (target.querySelector(".pko-step.is-next") || target).scrollIntoView({ block: "center" });
+  }
+})();
+</script>
+
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

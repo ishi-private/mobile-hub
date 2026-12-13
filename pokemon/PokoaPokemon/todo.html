@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ぽこあポケモン やることリスト</title>
+<link rel="stylesheet" href="../shared/portal.css">
+<link rel="stylesheet" href="pokoa.css">
+</head>
+<body class="pk-body">
+
+<div class="pk-content">
+
+  <nav class="pko-nav" data-hub-slot>
+    <a class="back-link" href="../index.html">← ポケモン ポータルへ戻る</a>
+    <div class="pko-tabs">
+      <a class="pko-tab" href="index.html">📊 進捗ダッシュボード</a>
+      <a class="pko-tab is-active" href="todo.html">📝 やることリスト</a>
+    </div>
+  </nav>
+
+  <div class="pk-hero">
+    <div class="pk-badge-top">ぽこあポケモン</div>
+    <h1>やることリスト</h1>
+    <p>
+      忘れたくないことのリマインダー。チェックはこのブラウザに自動保存され、デイリーは毎朝5時（ゲームの日付更新と同じ時刻）に自動でリセットされます。
+      どのリストも下の入力欄から自分の項目を追加できます。
+    </p>
+    <div class="pko-chips" id="chips"></div>
+  </div>
+
+  <!-- 1. 年越し -->
+  <section class="pk-section" id="newyear">
+    <h2><span class="en">COUNTDOWN</span><span class="jp">年越しのカウントダウンを友達と過ごす</span></h2>
+    <div class="pko-countdown" id="cd-box"></div>
+    <div class="pko-two-col" style="margin-top:12px">
+      <div class="pko-panel">
+        <div class="pko-panel-head"><h3>🎆 準備リスト</h3><span class="meta" id="ny-meta"></span><span id="ny-meter"></span></div>
+        <div id="ny-list"></div>
+      </div>
+      <div class="pko-panel">
+        <div class="pko-panel-head"><h3>📝 約束メモ</h3><span class="meta" id="memo-saved"></span></div>
+        <textarea class="pko-memo" id="memo" placeholder="例: 12/31 23:30〜 ○○さんの街に集合／あいことば ○○○○／クラウド島の住所 …"></textarea>
+        <div class="pk-table-note">入力すると自動で保存されます。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. デイリー -->
+  <section class="pk-section" id="daily">
+    <h2><span class="en">DAILY</span><span class="jp">デイリーでやること一覧</span></h2>
+    <div class="pko-panel">
+      <div class="pko-daybar" id="daybar"></div>
+      <div class="pko-panel-head"><h3>📅 今日の日課</h3><span class="meta" id="daily-meta"></span><span id="daily-meter"></span></div>
+      <div id="daily-list"></div>
+    </div>
+  </section>
+
+  <!-- 3. 工場地帯 -->
+  <section class="pk-section" id="factory">
+    <h2><span class="en">FACTORY</span><span class="jp">素材の採取・加工の工場地帯を建築する</span></h2>
+    <div class="pk-section-note">
+      鉱石・野菜・建材を「ちらかす／しわける」ポケモンとみんなのボックスで自動回収し、溶鉱炉・加工ポケモン・畑をまとめた拠点を作るための手順です（GameWith「自動化のやり方」「素材集めの効率的なやり方」をもとに整理）。
+    </div>
+    <div class="pko-panel">
+      <div class="pko-panel-head"><h3>🏭 建築チェックリスト</h3><span class="meta" id="factory-meta"></span><span id="factory-meter"></span></div>
+      <div id="factory-list"></div>
+      <details class="pko-ref">
+        <summary>早見表: 素材 → 「ちらかす」が得意なポケモン</summary>
+        <div class="pk-table-wrap"><table class="pk-table"><thead><tr><th>集まる素材</th><th>ちらかすポケモン</th></tr></thead><tbody id="chirakasu-table"></tbody></table></div>
+        <div class="pk-table-note">進化後のほうが散らかしやすい傾向あり。ちらかすポケモンは拠点から遠めに住まわせる。出典: <a href="https://gamewith.jp/pocoapokemon/549091" target="_blank" rel="noopener noreferrer">GameWith 自動化のやり方</a></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 4. 必要なことの確認 -->
+  <section class="pk-section" id="check">
+    <h2><span class="en">CHECK</span><span class="jp">必要なことの確認</span></h2>
+    <div class="pk-section-note">ストーリーの次の手順（ダッシュボードのチェック状況から自動で表示）・開催中のイベント・事前に知っておきたい注意点をまとめて確認します。</div>
+    <div class="pko-two-col">
+      <div>
+        <div class="pko-panel">
+          <div class="pko-panel-head"><h3>🗺️ ストーリーで次に必要なこと</h3><a class="pk-btn outline small" href="index.html" style="margin-left:auto">ダッシュボードへ</a></div>
+          <div id="need-list"></div>
+        </div>
+        <div class="pko-panel">
+          <div class="pko-panel-head"><h3>🎁 イベント</h3><a class="pk-btn outline small" id="events-link" target="_blank" rel="noopener noreferrer" style="margin-left:auto">イベント一覧 ↗</a></div>
+          <div id="event-list"></div>
+          <div class="pk-table-note">期間はゲーム内時間（Switch本体の時計）。イベントはポケセンを直した街でのみ発生します。</div>
+        </div>
+      </div>
+      <div>
+        <div class="pko-panel">
+          <div class="pko-panel-head"><h3>⚠️ 取り返しのつかない要素・注意点</h3><span class="meta" id="checks-meta"></span></div>
+          <div id="checks-list"></div>
+        </div>
+        <div class="pko-panel">
+          <div class="pko-panel-head"><h3>✅ 自分用の確認メモ</h3><span class="meta" id="mycheck-meta"></span></div>
+          <div id="mycheck-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pk-sources">
+    <h3>出典</h3>
+    <a href="https://gamewith.jp/pocoapokemon/545468" target="_blank" rel="noopener noreferrer">毎日やるべきこと</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/549091" target="_blank" rel="noopener noreferrer">自動化のやり方</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/549722" target="_blank" rel="noopener noreferrer">素材集めの効率的なやり方</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/548277" target="_blank" rel="noopener noreferrer">花火玉の作り方</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/545328" target="_blank" rel="noopener noreferrer">マルチプレイのやり方</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/547187" target="_blank" rel="noopener noreferrer">イベント一覧</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/545252" target="_blank" rel="noopener noreferrer">取り返しのつかない要素</a>（いずれも GameWith、<span id="fetched-at"></span>取得）。
+    公式サイト: <a href="https://www.pocoapokemon.jp/ja/" target="_blank" rel="noopener noreferrer">pocoapokemon.jp</a>。権利は各社に帰属します。
+  </div>
+
+</div>
+
+<script src="data/story-data.js"></script>
+<script src="data/todo-data.js"></script>
+<script src="pokoa.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = window.Pokoa, T = window.POKOA_TODO_DATA, esc = P.esc, pad = P.pad;
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  var DAY = 86400000;
+
+  document.getElementById("fetched-at").textContent = T.fetchedAt;
+  document.getElementById("events-link").href = T.eventsUrl;
+  document.getElementById("chirakasu-table").innerHTML = T.chirakasuTable.map(function (r) {
+    return "<tr><td>" + esc(r[0]) + '</td><td class="wrap">' + esc(r[1]) + "</td></tr>";
+  }).join("");
+
+  function meter(pct) {
+    return '<div class="pko-meter' + (pct >= 100 ? " is-clear" : "") + '"><span style="width:' + Math.min(100, pct).toFixed(1) + '%"></span></div>';
+  }
+
+  /* ── デイリーの日付（朝5時区切り） ── */
+  function gameDay(now) {
+    var d = new Date(now.getTime() - T.dailyResetHour * 3600000);
+    return { key: d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()), date: d };
+  }
+  function ensureDaily() {
+    var k = gameDay(new Date()).key;
+    if (P.state.todo.daily.day !== k) {
+      P.state.todo.daily = { day: k, checks: {} };
+      P.save();
+      return true;
+    }
+    return false;
+  }
+
+  /* ── 汎用チェックリスト ──
+     groups: [{group, items:[{id,t,hint,url}]}]／checks: 保存先オブジェクト／自分で追加した項目は state.todo.custom[listId] */
+  function renderList(listId, groups, checks, opt) {
+    opt = opt || {};
+    var custom = P.state.todo.custom[listId] || [];
+    var all = groups.slice();
+    if (custom.length) all.push({ group: opt.customTitle || "自分で追加した項目", items: custom, custom: true });
+    var done = 0, total = 0;
+    var html = all.map(function (g) {
+      var lis = g.items.map(function (it) {
+        total++; var on = !!checks[it.id]; if (on) done++;
+        var hint = it.hint || it.url ? '<span class="hint">' + (it.hint ? esc(it.hint) : "") +
+          (it.url ? ' <a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">詳しく ↗</a>' : "") + "</span>" : "";
+        var cid = "t-" + listId + "-" + it.id;
+        return '<li class="pko-step' + (on ? " is-done" : "") + '"><input type="checkbox" id="' + esc(cid) + '" data-list="' + listId + '" data-id="' + esc(it.id) + '"' + (on ? " checked" : "") + ">" +
+          '<label for="' + esc(cid) + '"><span class="t">' + esc(it.t) + "</span>" + hint + "</label>" +
+          (g.custom ? '<button type="button" class="del" title="この項目を削除" data-del="' + listId + '" data-id="' + esc(it.id) + '">×</button>' : "") + "</li>";
+      }).join("");
+      return (g.group ? '<div class="pko-group-title">' + esc(g.group) + "</div>" : "") + '<ul class="pko-steps">' + lis + "</ul>";
+    }).join("");
+    if (!total) html = '<div class="pko-empty">' + esc(opt.emptyText || "まだ項目がありません。") + "</div>";
+    html += '<form class="pko-add" data-add="' + listId + '"><input type="text" maxlength="120" placeholder="' + esc(opt.placeholder || "項目を追加…") + '" aria-label="項目を追加"><button type="submit" class="pk-btn outline">＋ 追加</button></form>';
+    document.getElementById(listId + "-list").innerHTML = html;
+    var meta = document.getElementById(listId + "-meta");
+    if (meta) meta.textContent = total ? done + " / " + total : "";
+    var m = document.getElementById(listId + "-meter");
+    if (m) m.innerHTML = total ? meter(done / total * 100) : "";
+    return { done: done, total: total };
+  }
+  function checksFor(listId) { return listId === "daily" ? P.state.todo.daily.checks : P.state.todo.checks; }
+
+  /* ── 年越しカウントダウン ── */
+  function renderCountdown() {
+    var now = new Date();
+    var target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+    var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((target - today0) / DAY);   // カレンダー上の残り日数
+    var box = document.getElementById("cd-box");
+    if (now.getMonth() === 0 && now.getDate() === 1) {
+      box.innerHTML = '<div><div class="big"><b style="font-size:2.4rem;margin:0">🎉 あけましておめでとう！</b></div><div class="target">' + now.getFullYear() + "年が始まりました。次の年越しまで あと " + days + " 日</div></div>";
+      return days;
+    }
+    var ms = target - now, s = Math.floor(ms / 1000);
+    var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+    box.innerHTML =
+      '<div><div class="big">' + target.getFullYear() + "年まで あと<b>" + days + "</b>日</div>" +
+      '<div class="target">目標: ' + target.getFullYear() + "/01/01 0:00（この端末の時計）・大みそかは " + (now.getFullYear()) + "/12/31（" + WD[new Date(now.getFullYear(), 11, 31).getDay()] + "）</div></div>" +
+      '<div class="side"><div class="clock">' + dd + "日 " + pad(hh) + ":" + pad(mm) + ":" + pad(ss) + '</div><div class="target">0時ちょうどまでの残り時間</div></div>';
+    return days;
+  }
+
+  /* ── デイリーの見出し行 ── */
+  function renderDaybar() {
+    var now = new Date(), g = gameDay(now), d = g.date;
+    var next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, T.dailyResetHour, 0, 0);
+    var left = Math.max(0, next - now), h = Math.floor(left / 3600000), m = Math.floor(left % 3600000 / 60000);
+    var special = T.specialDays.filter(function (x) { return x.weekday === d.getDay(); });
+    document.getElementById("daybar").innerHTML =
+      "<span>今日: <b>" + (d.getMonth() + 1) + "/" + d.getDate() + "（" + WD[d.getDay()] + "）</b></span>" +
+      "<span>朝" + T.dailyResetHour + ":00に自動リセット（あと " + h + "時間" + pad(m) + "分）</span>" +
+      special.map(function (x) { return '<span class="pko-special">★ ' + esc(x.name) + "：" + esc(x.desc) + "</span>"; }).join("") +
+      '<span style="flex-basis:100%;font-size:0.68rem">' + T.specialDays.filter(function (x) { return x.weekday == null; }).map(function (x) {
+        return esc(x.name) + "＝" + esc(x.rule) + "・" + esc(x.desc);
+      }).join("　／　") + "</span>";
+  }
+
+  /* ── 必要なことの確認: ストーリーの次の手順 ── */
+  // 進行中のセクションは次の手順を1行ずつ表示。未着手のセクションは並び順で最初の1つだけ詳しく出し、残りは名前だけまとめる
+  function renderNeeds() {
+    var active = [], todo = [];
+    P.STORY.sections.filter(P.included).forEach(function (s) {
+      var p = P.sectionProgress(s);
+      if (!p.next) return;
+      (p.status === "active" ? active : todo).push({ s: s, p: p });
+    });
+    var full = active.slice();
+    if (todo.length) full.push(todo.shift());
+    var rows = full.map(function (x) {
+      var s = x.s, p = x.p, st = p.next.step;
+      return '<div class="pko-need"><span class="sec">' + s.emoji + " " + esc(s.short) + '</span><div class="body">' +
+        '<a href="index.html#chart-' + s.id + '" style="color:inherit;text-decoration:none">' + esc(st.t) + "</a>" +
+        "<small>" + esc(p.next.chapter) + (st.hint ? "｜" + esc(st.hint) : "") + "</small></div>" +
+        '<span class="pct">' + (p.status === "active" ? P.fmtPct(p.pct) : "これから") + "</span></div>";
+    }).join("");
+    if (todo.length) {
+      rows += '<div class="pko-need"><span class="sec" style="background:var(--pk-bg);color:var(--pk-text-dim)">未着手</span><div class="body">' +
+        todo.map(function (x) { return '<a href="index.html#chart-' + x.s.id + '" style="color:inherit">' + x.s.emoji + " " + esc(x.s.short) + "</a>"; }).join("　") + "</div></div>";
+    }
+    document.getElementById("need-list").innerHTML = rows || '<div class="pko-empty">🎉 すべてのセクションをクリアしています。</div>';
+  }
+
+  /* ── イベント ── */
+  function renderEvents() {
+    var now = new Date();
+    var rows = T.events.map(function (e) {
+      var st = new Date(e.start), en = new Date(e.end);
+      if (en < now) return "";
+      var fmt = function (d) { return (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + pad(d.getMinutes()); };
+      var tag = st <= now
+        ? '<span class="tag now">開催中・終了まであと' + Math.ceil((en - now) / DAY) + "日</span>"
+        : '<span class="tag soon">開始まであと' + Math.ceil((st - now) / DAY) + "日</span>";
+      return '<div class="pko-event"><b>' + esc(e.name) + "</b>" + tag + '<span class="when">' + fmt(st) + " 〜 " + fmt(en) + "</span>" +
+        '<span class="when" style="flex-basis:100%">' + esc(e.desc) + "</span></div>";
+    }).join("");
+    document.getElementById("event-list").innerHTML = rows || '<div class="pko-empty">登録済みのイベントは終了しました。最新情報はイベント一覧で確認してください。</div>';
+  }
+
+  /* ── 上部のチップ ── */
+  function renderChips(days, r) {
+    function chip(href, txt) { return '<a class="pko-chip" href="' + href + '">' + txt + "</a>"; }
+    document.getElementById("chips").innerHTML =
+      chip("#newyear", "🎆 年越しまで あと " + days + " 日") +
+      chip("#daily", "📅 今日のデイリー " + r.daily.done + " / " + r.daily.total) +
+      chip("#factory", "🏭 工場地帯 " + r.factory.done + " / " + r.factory.total) +
+      chip("#check", "⚠️ 注意点の確認 " + r.checks.done + " / " + r.checks.total);
+  }
+
+  var last = {};
+  function renderAll() {
+    ensureDaily();
+    var y = window.scrollY;
+    var days = renderCountdown();
+    renderDaybar();
+    last.ny = renderList("ny", [{ group: "", items: T.newYear.items }], checksFor("ny"), { placeholder: "準備することを追加…（例: 年越しそばを作る）" });
+    last.daily = renderList("daily", T.daily, checksFor("daily"), { customTitle: "自分で追加した日課", placeholder: "日課を追加…（毎朝5時にチェックが外れます）" });
+    last.factory = renderList("factory", T.factory, checksFor("factory"), { placeholder: "工場づくりのやることを追加…" });
+    last.checks = renderList("checks", [{ group: "", items: T.checks }], checksFor("checks"), { placeholder: "注意点を追加…" });
+    last.mycheck = renderList("mycheck", [], checksFor("mycheck"), { customTitle: "", placeholder: "確認したいことを追加…（例: ○○のレシピの場所を調べる）", emptyText: "まだ項目がありません。下の欄から追加できます。" });
+    renderNeeds(); renderEvents(); renderChips(days, last);
+    var memo = document.getElementById("memo");
+    if (document.activeElement !== memo) memo.value = P.state.todo.memo || "";
+    window.scrollTo(0, y);
+  }
+
+  /* ── 操作 ── */
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (!t.dataset.list) return;
+    var c = checksFor(t.dataset.list);
+    if (t.checked) c[t.dataset.id] = true; else delete c[t.dataset.id];
+    P.save(); renderAll();
+  });
+  document.addEventListener("submit", function (ev) {
+    var f = ev.target.closest("form[data-add]");
+    if (!f) return;
+    ev.preventDefault();
+    var input = f.querySelector("input"), txt = input.value.trim();
+    if (!txt) return;
+    var id = f.dataset.add;
+    (P.state.todo.custom[id] = P.state.todo.custom[id] || []).push({ id: "u" + Date.now().toString(36), t: txt });
+    P.save(); renderAll();
+    var again = document.querySelector('form[data-add="' + id + '"] input');
+    if (again) again.focus();
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-del]");
+    if (!b) return;
+    var list = P.state.todo.custom[b.dataset.del] || [];
+    P.state.todo.custom[b.dataset.del] = list.filter(function (x) { return x.id !== b.dataset.id; });
+    delete checksFor(b.dataset.del)[b.dataset.id];
+    P.save(); renderAll();
+  });
+  var memoTimer = null;
+  document.getElementById("memo").addEventListener("input", function (ev) {
+    clearTimeout(memoTimer);
+    var v = ev.target.value;
+    memoTimer = setTimeout(function () {
+      P.state.todo.memo = v; P.save();
+      document.getElementById("memo-saved").textContent = "保存しました " + P.fmtDateTime(P.state.updatedAt).slice(-5);
+    }, 400);
+  });
+
+  P.onChange(renderAll);
+  renderAll();
+  // カウントダウンは毎秒、日付またぎ（5時リセット）・イベント表示は毎分チェック
+  setInterval(function () {
+    var days = renderCountdown();
+    if (last.daily) renderChips(days, last);
+  }, 1000);
+  setInterval(function () {
+    if (ensureDaily()) renderAll(); else { renderDaybar(); renderEvents(); }
+  }, 60000);
+})();
+</script>
+
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>
