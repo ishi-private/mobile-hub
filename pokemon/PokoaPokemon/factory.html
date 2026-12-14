@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ぽこあポケモン 自動化施設プラン</title>
+<link rel="stylesheet" href="../shared/portal.css">
+<link rel="stylesheet" href="pokoa.css">
+</head>
+<body class="pk-body">
+
+<div class="pk-content">
+
+  <nav class="pko-nav" data-hub-slot>
+    <a class="back-link" href="../index.html">← ポケモン ポータルへ戻る</a>
+    <button type="button" id="pko-sync" class="pko-sync">☁ 同期の準備中…</button>
+    <div class="pko-tabs">
+      <a class="pko-tab" href="index.html">📊 進捗ダッシュボード</a>
+      <a class="pko-tab" href="todo.html">📝 やることリスト</a>
+      <a class="pko-tab is-active" href="factory.html">🏭 自動化施設プラン</a>
+    </div>
+  </nav>
+
+  <div class="pk-hero">
+    <div class="pk-badge-top">ぽこあポケモン</div>
+    <h1>自動化施設プラン</h1>
+    <p>
+      素材の採取・加工を自動にする施設を、種類ごとに「素材 → 加工 → できるもの」の流れで確認し、<b>どの島に作るかを島のアイコンで選んで</b>計画します。
+      島のアイコンを押すたびに <b>📝 計画 → 🚧 建設中 → ✅ 稼働中 → 解除</b> と切り替わります（サーバーに自動保存）。
+      ちらかすポケモンとゆめしまの人形はどの島でも使えるので、どの島でも素材を回収できます。
+    </p>
+    <div class="pko-kpis" id="kpis" style="margin-top:16px"></div>
+    <div class="pko-chips" id="fac-chips"></div>
+  </div>
+
+  <section class="pk-section" id="islands">
+    <h2><span class="en">ISLANDS</span><span class="jp">島ごとの配置</span></h2>
+    <div class="pk-section-note">各島に計画した施設と、その島で直接採れる素材・人形で行けるゆめしま。施設名を押すとその施設の計画へ移動します。</div>
+    <div class="pko-isl-grid" id="isl-grid"></div>
+  </section>
+
+  <section class="pk-section" id="plan">
+    <h2><span class="en">PLAN</span><span class="jp">施設の種類ごとの計画</span></h2>
+    <div class="pk-section-note">
+      紫のバッジは「得意なこと」（その得意なことを持つポケモンが担当）。数字は加工1回あたりの個数。
+      下の「担当するポケモン」で、その得意なことを持つポケモンを確認できます。
+    </div>
+    <div id="fac-list"></div>
+  </section>
+
+  <section class="pk-section" id="dreams">
+    <h2><span class="en">SUPPLY</span><span class="jp">素材の補充（ゆめしま）</span></h2>
+    <div class="pk-section-note">
+      人形をフワンテに見せると、その人形のゆめしまへ行けます（クリア後は置いた人形から直接）。人形を置いた島から行けるので、工場を作った島に人形を置いておくと補充が楽です。ゆめしまは毎朝5時にリセットされます。
+    </div>
+    <div class="pk-table-wrap"><table class="pk-table"><thead><tr><th>人形</th><th>ゆめしま</th><th>見つかりやすい素材</th><th>人形の入手</th></tr></thead><tbody id="dream-body"></tbody></table></div>
+  </section>
+
+  <div class="pk-sources">
+    <h3>出典</h3>
+    GameWith（<span id="fetched-at"></span>取得）:
+    <a href="https://gamewith.jp/pocoapokemon/549091" target="_blank" rel="noopener noreferrer">自動化のやり方</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/549722" target="_blank" rel="noopener noreferrer">素材集めの効率的なやり方</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/549557" target="_blank" rel="noopener noreferrer">加工ポケモン一覧</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/545429" target="_blank" rel="noopener noreferrer">得意なこと一覧</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/547415" target="_blank" rel="noopener noreferrer">溶鉱炉</a> ／
+    <a href="https://gamewith.jp/pocoapokemon/547269" target="_blank" rel="noopener noreferrer">人形で行けるゆめしま</a> ／ 各街の攻略ページ。
+    素材・ポケモンのアイコンと島の画像は GameWith から直接参照しています。権利は各社に帰属します。<br>
+    ポケモンWiki（<a href="https://wiki.pokemonwiki.com/wiki/%E3%81%BD%E3%81%93_%E3%81%82_%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3" target="_blank" rel="noopener noreferrer">ぽこ あ ポケモン</a>）は2026-12-14時点で素材・街の個別記事がないため、街の名称のみ照合しました。
+  </div>
+
+</div>
+
+<script src="data/story-data.js"></script>
+<script src="data/factory-data.js"></script>
+<script src="data/factory-refs.js"></script>
+<script src="pokoa.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = window.Pokoa, F = window.POKOA_FACTORY_DATA, R = window.POKOA_FACTORY_REFS, esc = P.esc;
+  var ST = {}; F.statuses.forEach(function (s) { ST[s.id] = s; });
+  var NEXT = { "": "plan", plan: "build", build: "run", run: "" };
+  var EMOJI = { "はなびだま": "🎆", "コンクリートミキサー": "🏗️", "えのぐ": "🎨" };
+  var islById = {}; F.islands.forEach(function (i) { islById[i.id] = i; });
+
+  document.getElementById("fetched-at").textContent = F.fetchedAt;
+
+  function iconUrl(name) {
+    var u = R.icons[name];
+    return u && u.indexOf("noimage") < 0 ? u : "";
+  }
+  // 素材・設備のアイコン（無ければ絵文字）
+  function ic(name, cls) {
+    var u = iconUrl(name);
+    return u ? '<img class="' + (cls || "pko-ic") + '" src="' + esc(u) + '" alt="' + esc(name) + '" title="' + esc(name) + '" loading="lazy" referrerpolicy="no-referrer">'
+      : '<span class="' + (cls ? "emoji" : "pko-ic-emoji") + '" title="' + esc(name) + '">' + (EMOJI[name] || "📦") + "</span>";
+  }
+  function pkImgs(names, max) {
+    return names.slice(0, max || 4).map(function (n) {
+      var u = iconUrl(n);
+      return u ? '<img src="' + esc(u) + '" alt="' + esc(n) + '" title="' + esc(n) + '" loading="lazy" referrerpolicy="no-referrer">' : "";
+    }).join("");
+  }
+  function rolePk(role, max) {
+    return (R.pokemon[role] || []).filter(function (p) { return !p.dlc; }).slice(0, max || 3).map(function (p) { return p.name; });
+  }
+  function islImg(isl, cls, size) {
+    return '<img class="pko-isl-img ' + (cls || "") + '" src="' + esc(isl.img) + '" alt="' + esc(isl.name) + '" loading="lazy" referrerpolicy="no-referrer"' + (size ? ' style="width:' + size + "px;height:" + size + 'px"' : "") + ">";
+  }
+
+  function plan() { return P.state.factory.plan; }
+  function statusOf(fid, iid) { return (plan()[fid] || {})[iid] || ""; }
+
+  /* ── 流れ図 ── */
+  function node(st) {
+    if (st.pk) {
+      return '<div class="pko-node is-role"><div class="pks">' + pkImgs(st.pk) + '</div><span class="cap">' + esc(st.pk.join("・")) + '</span><span class="role">ちらかす</span></div>';
+    }
+    if (st.i) {
+      return '<div class="pko-node">' + ic(st.i, "main") + '<span class="cap">' + esc(st.label || st.i) + "</span>" +
+        (st.n ? '<span class="n">×' + st.n + "</span>" : "") + (st.role ? '<span class="role">' + esc(st.role) + "</span>" : "") + "</div>";
+    }
+    if (st.role) {
+      return '<div class="pko-node is-role"><div class="pks">' + pkImgs(rolePk(st.role, 3)) + '</div><span class="role">' + esc(st.role) + "</span>" +
+        (st.alt ? '<span class="cap">または' + esc(st.alt) + "</span>" : "") + "</div>";
+    }
+    return '<div class="pko-node is-text"><span class="cap">' + esc(st.label || "") + "</span></div>";
+  }
+  function flowRow(fl) {
+    var html = "";
+    fl.steps.forEach(function (st, k) {
+      if (k) html += '<span class="pko-arrow">' + (st.plus ? "＋" : "→") + "</span>";
+      html += node(st);
+    });
+    return '<div class="pko-flow' + (fl.chain ? " chain" : "") + '"><span class="pko-flow-label">' + (fl.chain ? "🔗 " : "") + esc(fl.label) + "</span>" + html + "</div>";
+  }
+
+  /* ── 島の選択ボタン ── */
+  function islandPicker(fac) {
+    return '<div class="pko-isl-pick">' + F.islands.map(function (isl) {
+      var s = statusOf(fac.id, isl.id), st = ST[s];
+      return '<button type="button" class="pko-isl-btn ' + s + '" data-fac="' + fac.id + '" data-isl="' + isl.id + '" aria-pressed="' + (s ? "true" : "false") +
+        '" title="' + esc(isl.name) + "：" + (st ? st.label : "未選択") + '（押すと切り替え）">' +
+        '<span class="ring"><img src="' + esc(isl.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' + (st ? '<span class="badge">' + st.icon + "</span>" : "") + "</span>" +
+        '<span class="lbl">' + isl.emoji + " " + esc(isl.name.replace(/(こうや|やま|うみべ|うきしま|うみぞこ|な街)$/, "")) + "</span>" +
+        '<span class="st">' + (st ? st.label : "—") + "</span></button>";
+    }).join("") + "</div>";
+  }
+
+  function checklist(fac) {
+    var c = P.state.factory.checks;
+    return '<ul class="pko-steps">' + fac.steps.map(function (s) {
+      var on = !!c[s.id], cid = "f-" + s.id;
+      return '<li class="pko-step' + (on ? " is-done" : "") + '"><input type="checkbox" id="' + cid + '" data-fcheck="' + s.id + '"' + (on ? " checked" : "") + ">" +
+        '<label for="' + cid + '"><span class="t">' + esc(s.t) + "</span>" +
+        (s.hint || s.url ? '<span class="hint">' + (s.hint ? esc(s.hint) : "") + (s.url ? ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">詳しく ↗</a>' : "") + "</span>" : "") +
+        "</label></li>";
+    }).join("") + "</ul>";
+  }
+
+  function roleBlock(role) {
+    var list = R.pokemon[role] || [];
+    var normal = list.filter(function (p) { return !p.dlc; }), dlc = list.filter(function (p) { return p.dlc; });
+    return '<div class="pko-role"><div class="rn"><span class="role">' + esc(role) + "</span>" + list.length + "匹</div>" +
+      '<div class="rd">' + esc(F.roles[role] || "") + "</div>" +
+      '<div class="pklist">' + pkImgs(normal.map(function (p) { return p.name; }), 14) + "</div>" +
+      '<details><summary>全' + list.length + "匹の名前を見る</summary><div>" +
+      normal.map(function (p) { return esc(p.name) + (p.mat ? "（" + esc(p.mat) + "）" : ""); }).join("、") +
+      (dlc.length ? "<br>DLC: " + dlc.map(function (p) { return esc(p.name) + (p.mat ? "（" + esc(p.mat) + "）" : ""); }).join("、") : "") +
+      "</div></details></div>";
+  }
+
+  function renderFacilities() {
+    document.getElementById("fac-list").innerHTML = F.facilities.map(function (fac) {
+      var done = fac.steps.filter(function (s) { return P.state.factory.checks[s.id]; }).length;
+      return '<div class="pko-fac" id="fac-' + fac.id + '">' +
+        '<div class="pko-fac-head"><span class="emoji" aria-hidden="true">' + fac.emoji + '</span><div class="body"><h3>' + esc(fac.name) + "</h3><p>" + esc(fac.summary) + "</p></div>" +
+        (fac.equip.length ? '<div class="pko-dream-items" title="使う設備">' + fac.equip.map(function (e) { return "<span>" + ic(e) + esc(e) + "</span>"; }).join("") + "</div>" : "") + "</div>" +
+        '<div class="pko-fac-h4">🏝 どの島に作る？</div>' + islandPicker(fac) +
+        '<div class="pko-fac-h4">🔀 素材 → 加工 → できるもの</div><div class="pko-flows">' + fac.flows.map(flowRow).join("") + "</div>" +
+        (fac.sources ? '<div class="pko-src">📍 ' + esc(fac.sources) + "</div>" : "") +
+        '<div class="pko-fac-h4">👥 担当するポケモン</div><div class="pko-roles">' + fac.roles.map(roleBlock).join("") + "</div>" +
+        '<div class="pko-fac-h4">✅ 作り方（' + done + " / " + fac.steps.length + "）</div>" + checklist(fac) +
+        "</div>";
+    }).join("");
+  }
+
+  function renderIslands() {
+    document.getElementById("isl-grid").innerHTML = F.islands.map(function (isl) {
+      var facs = F.facilities.filter(function (f) { return statusOf(f.id, isl.id); });
+      var dream = F.dreams.filter(function (d) { return d.id === isl.dream; })[0];
+      return '<div class="pko-isl"><div class="pko-isl-head">' + islImg(isl) +
+        '<div><div class="name">' + isl.emoji + " " + esc(isl.name) + (isl.dlc ? ' <span class="pk-badge source">DLC1</span>' : "") + '</div><div class="sub">計画した施設 ' + facs.length + "</div></div></div>" +
+        '<div class="pko-isl-row"><b>施設</b>' + (facs.length ? facs.map(function (f) {
+          var s = statusOf(f.id, isl.id);
+          return '<a class="pko-fac-chip ' + s + '" href="#fac-' + f.id + '">' + ST[s].icon + " " + f.emoji + " " + esc(f.name.replace(/（.*）/, "")) + "</a>";
+        }).join("") : "<span>まだありません</span>") + "</div>" +
+        '<div class="pko-isl-row"><b>採れる素材</b>' + (isl.local.length ? isl.local.map(function (n) { return ic(n); }).join("") + "<span>" + esc(isl.local.join("・")) + "</span>" : "<span>—（ゆめしま・ちらかすで補充）</span>") + "</div>" +
+        (dream ? '<div class="pko-isl-row"><b>ゆめしま</b>' + ic(dream.doll) + "<span>" + esc(dream.doll) + " → " + esc(dream.id) + "</span>" + dream.items.map(function (n) { return ic(n); }).join("") + "</div>" : "") +
+        '<div class="pko-isl-note">' + esc(isl.note) + "</div></div>";
+    }).join("");
+  }
+
+  function renderDreams() {
+    document.getElementById("dream-body").innerHTML = F.dreams.map(function (d) {
+      return "<tr><td>" + ic(d.doll) + " " + esc(d.doll) + "</td><td>" + esc(d.id) + 'のゆめしま</td><td class="wrap"><div class="pko-dream-items">' +
+        d.items.map(function (n) { return "<span>" + ic(n) + esc(n) + "</span>"; }).join("") + '</div></td><td class="wrap">' + esc(d.get) + "</td></tr>";
+    }).join("");
+  }
+
+  function renderTop() {
+    var cnt = { plan: 0, build: 0, run: 0 }, islands = {}, facs = 0, steps = 0, stepsDone = 0;
+    F.facilities.forEach(function (f) {
+      var any = false;
+      F.islands.forEach(function (i) { var s = statusOf(f.id, i.id); if (s) { cnt[s]++; islands[i.id] = 1; any = true; } });
+      if (any) facs++;
+      f.steps.forEach(function (s) { steps++; if (P.state.factory.checks[s.id]) stepsDone++; });
+    });
+    function kpi(label, val, sub) { return '<div class="pko-kpi"><div class="label">' + label + '</div><div class="value">' + val + '</div><div class="sub">' + sub + "</div></div>"; }
+    document.getElementById("kpis").innerHTML =
+      kpi("計画した施設", facs + "<small>/ " + F.facilities.length + " 種類</small>", "島への配置 " + (cnt.plan + cnt.build + cnt.run) + " 件") +
+      kpi("✅ 稼働中", cnt.run + "<small>件</small>", "🚧 建設中 " + cnt.build + "・📝 計画 " + cnt.plan) +
+      kpi("使う島", Object.keys(islands).length + "<small>/ " + F.islands.length + "</small>", F.islands.filter(function (i) { return islands[i.id]; }).map(function (i) { return i.emoji; }).join(" ") || "まだ選ばれていません") +
+      kpi("作り方のチェック", stepsDone + "<small>/ " + steps + "</small>", "各施設の手順");
+    document.getElementById("fac-chips").innerHTML = F.facilities.map(function (f) {
+      var n = F.islands.filter(function (i) { return statusOf(f.id, i.id); }).length;
+      return '<a class="pko-chip" href="#fac-' + f.id + '">' + f.emoji + " " + esc(f.name.replace(/（.*）/, "")) + (n ? " · " + n + "島" : "") + "</a>";
+    }).join("");
+  }
+
+  function renderAll() {
+    var y = window.scrollY;
+    renderTop(); renderIslands(); renderFacilities();
+    window.scrollTo(0, y);
+  }
+
+  /* ── 操作 ── */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".pko-isl-btn");
+    if (!b) return;
+    var fid = b.dataset.fac, iid = b.dataset.isl, p = plan();
+    var next = NEXT[statusOf(fid, iid)];
+    p[fid] = p[fid] || {};
+    if (next) p[fid][iid] = next; else delete p[fid][iid];
+    if (!Object.keys(p[fid]).length) delete p[fid];
+    P.save(); renderAll();
+    var again = document.querySelector('.pko-isl-btn[data-fac="' + fid + '"][data-isl="' + iid + '"]');
+    if (again) again.focus({ preventScroll: true });
+  });
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (!t.dataset.fcheck) return;
+    if (t.checked) P.state.factory.checks[t.dataset.fcheck] = true; else delete P.state.factory.checks[t.dataset.fcheck];
+    P.save(); renderAll();
+  });
+
+  renderDreams();
+  P.onChange(renderAll);
+  renderAll();
+  if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+})();
+</script>
+
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

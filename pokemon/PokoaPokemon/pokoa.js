@@ -17,6 +17,7 @@
       version: 1,
       story: { checks: {}, counts: {}, settings: { dlc1: true, dlc2: true } },
       todo: { checks: {}, custom: {}, daily: { day: "", checks: {} }, memo: "" },
+      factory: { plan: {}, checks: {} },   // 自動化施設プラン（factory.html）: plan[施設id][島id] = plan|build|run
       updatedAt: null
     };
   }
@@ -27,6 +28,7 @@
     s.story.settings = Object.assign(blank().story.settings, s.story.settings || {});
     s.todo = Object.assign(b.todo, s.todo || {});
     s.todo.daily = Object.assign({ day: "", checks: {} }, s.todo.daily || {});
+    s.factory = Object.assign({ plan: {}, checks: {} }, s.factory || {});
     s.version = 1;
     return s;
   }

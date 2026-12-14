@@ -242,3 +242,102 @@ button.pk-btn.outline { background: var(--pk-panel); }
 .pko-data-row .meta { font-size: 0.72rem; color: var(--pk-text-dim); margin-left: auto; }
 .pko-toast { font-size: 0.74rem; color: var(--pko-clear-text); }
 .pko-empty { font-size: 0.78rem; color: var(--pk-text-dim); padding: 6px 0; }
+
+/* ── 自動化施設プラン（factory.html） ── */
+.pko-isl-img { border-radius: 50%; object-fit: cover; display: block; background: var(--pk-bg); }
+
+/* 島カード */
+.pko-isl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.pko-isl { background: var(--pk-panel); border: 1px solid var(--pk-panel-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.pko-isl-head { display: flex; align-items: center; gap: 12px; }
+.pko-isl-head .pko-isl-img { width: 56px; height: 56px; border: 2px solid var(--pk-panel-border); }
+.pko-isl-head .name { font-weight: 800; font-size: 0.95rem; }
+.pko-isl-head .sub { font-size: 0.68rem; color: var(--pk-text-dim); }
+.pko-isl-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.7rem; color: var(--pk-text-dim); }
+.pko-isl-row > b { color: var(--pk-text); font-size: 0.68rem; min-width: 5.5em; }
+.pko-isl-note { font-size: 0.68rem; color: var(--pk-text-dim); line-height: 1.6; }
+.pko-fac-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-decoration: none; border: 1px solid var(--pk-panel-border); color: var(--pk-text); background: var(--pk-bg); }
+.pko-fac-chip.plan { background: #fff3cd; border-color: #f2dc9b; color: #8a6100; }
+.pko-fac-chip.build { background: var(--pko-active-bg); border-color: var(--pk-accent-dim); color: var(--pko-active-text); }
+.pko-fac-chip.run { background: var(--pko-clear-bg); border-color: #bfe5cd; color: var(--pko-clear-text); }
+
+/* 小さなアイコン（素材・ポケモン） */
+.pko-ic { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; }
+.pko-ic-emoji { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; font-size: 1.05rem; }
+
+/* 施設パネル */
+.pko-fac { background: var(--pk-panel); border: 1px solid var(--pk-panel-border); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; scroll-margin-top: 12px; }
+.pko-fac-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.pko-fac-head .emoji { font-size: 1.8rem; line-height: 1; }
+.pko-fac-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.pko-fac-head p { margin: 4px 0 0; font-size: 0.76rem; color: var(--pk-text-dim); line-height: 1.7; }
+.pko-fac-head .body { flex: 1; min-width: 240px; }
+.pko-fac-h4 { font-size: 0.74rem; font-weight: 800; color: var(--pk-text-dim); margin: 16px 0 8px; letter-spacing: 0.04em; }
+
+/* 島の選択（アイコンを押して 計画→建設中→稼働中→解除） */
+.pko-isl-pick { display: flex; gap: 10px; flex-wrap: wrap; }
+.pko-isl-btn { border: none; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; font: inherit; }
+.pko-isl-btn .ring { position: relative; width: 48px; height: 48px; border-radius: 50%; padding: 3px; border: 3px solid var(--pk-panel-border); background: var(--pk-panel); }
+.pko-isl-btn .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(0.85) opacity(0.65); display: block; }
+.pko-isl-btn .badge { position: absolute; right: -6px; bottom: -4px; font-size: 0.8rem; line-height: 1; background: var(--pk-panel); border-radius: 999px; padding: 1px; }
+.pko-isl-btn .lbl { font-size: 0.6rem; color: var(--pk-text-dim); text-align: center; line-height: 1.25; }
+.pko-isl-btn .st { font-size: 0.6rem; font-weight: 800; }
+.pko-isl-btn.plan .ring { border-color: #e6b94a; }
+.pko-isl-btn.build .ring { border-color: var(--pk-accent); }
+.pko-isl-btn.run .ring { border-color: var(--pko-clear); }
+.pko-isl-btn.plan .ring img, .pko-isl-btn.build .ring img, .pko-isl-btn.run .ring img { filter: none; }
+.pko-isl-btn.plan .st { color: #8a6100; }
+.pko-isl-btn.build .st { color: var(--pko-active-text); }
+.pko-isl-btn.run .st { color: var(--pko-clear-text); }
+.pko-isl-btn:focus-visible .ring { outline: 2px solid var(--pk-accent); outline-offset: 2px; }
+.pko-legend { font-size: 0.66rem; color: var(--pk-text-dim); margin-top: 6px; }
+
+/* 流れ図: 素材 → 加工 → できるもの */
+.pko-flows { display: flex; flex-direction: column; gap: 8px; }
+.pko-flow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: var(--pk-bg); }
+.pko-flow.chain { background: var(--pko-active-bg); }
+.pko-flow-label { font-size: 0.7rem; font-weight: 800; min-width: 7.5em; color: var(--pk-text); }
+.pko-node { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 58px; max-width: 86px; padding: 4px 4px 3px; border-radius: 8px; background: var(--pk-panel); border: 1px solid var(--pk-panel-border); }
+.pko-node img.main { width: 38px; height: 38px; object-fit: contain; }
+.pko-node .emoji { font-size: 1.6rem; line-height: 38px; height: 38px; }
+.pko-node .cap { font-size: 0.6rem; text-align: center; line-height: 1.3; color: var(--pk-text); word-break: keep-all; overflow-wrap: anywhere; }
+.pko-node .n { font-size: 0.62rem; font-weight: 800; color: var(--pk-accent); }
+.pko-node .role { font-size: 0.56rem; font-weight: 800; color: #fff; background: #8a6cc7; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+.pko-node.is-role { background: #f3effb; border-color: #ddd2f3; }
+.pko-node .pks { display: flex; flex-wrap: wrap; justify-content: center; max-width: 80px; height: 38px; overflow: hidden; align-content: center; }
+.pko-node .pks img { width: 24px; height: 24px; object-fit: contain; margin: -1px; }
+.pko-node.is-text { justify-content: center; min-height: 58px; background: transparent; border-style: dashed; }
+.pko-arrow { color: var(--pk-text-dim); font-weight: 800; font-size: 0.9rem; padding: 0 1px; }
+.pko-src { font-size: 0.7rem; color: var(--pk-text-dim); line-height: 1.7; margin-top: 8px; }
+
+/* 得意なこと（役割）とポケモン */
+.pko-roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.pko-role { border: 1px solid var(--pk-panel-border); border-radius: 10px; padding: 10px 12px; }
+.pko-role .rn { font-size: 0.78rem; font-weight: 800; }
+.pko-role .rn .role { font-size: 0.6rem; color: #fff; background: #8a6cc7; border-radius: 999px; padding: 1px 7px; margin-right: 6px; }
+.pko-role .rd { font-size: 0.68rem; color: var(--pk-text-dim); margin: 3px 0 6px; line-height: 1.6; }
+.pko-role .pklist { display: flex; flex-wrap: wrap; gap: 2px; }
+.pko-role .pklist img { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; background: var(--pk-bg); }
+.pko-role details { margin-top: 6px; font-size: 0.68rem; }
+.pko-role details summary { cursor: pointer; color: var(--pk-accent); font-weight: 700; }
+.pko-role details div { margin-top: 4px; line-height: 1.8; color: var(--pk-text); }
+
+/* ゆめしま表 */
+.pko-dream-items { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pko-dream-items span { display: inline-flex; align-items: center; gap: 3px; font-size: 0.72rem; }
+
+@media (max-width: 520px) {
+  .pko-fac { padding: 14px 12px; }
+  .pko-flow { gap: 2px; padding: 8px 6px; }
+  .pko-flow-label { min-width: 100%; }
+  .pko-node { min-width: 0; max-width: 64px; padding: 3px 2px; }
+  .pko-node .pks { max-width: 58px; }
+  .pko-node .pks img { width: 20px; height: 20px; }
+  .pko-node img.main { width: 32px; height: 32px; }
+  .pko-arrow { font-size: 0.75rem; padding: 0; }
+  .pko-isl-grid { grid-template-columns: 1fr; }
+  .pko-isl-pick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+  .pko-isl-btn { width: auto; min-width: 0; }
+  .pko-isl-btn .lbl { font-size: 0.55rem; }
+  .pko-isl-btn .ring { width: 42px; height: 42px; border-width: 2px; padding: 2px; }
+}
