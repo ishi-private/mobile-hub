@@ -124,6 +124,8 @@
       if (!l || (r && r > (base || ""))) {
         // サーバーの方が新しい（端末の保存が消えた／別の端末で更新された）→ サーバーを採用
         var savedAt = remote.savedAt; delete remote.savedAt;
+        if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }   // 読み込み前の自動更新（日付の切り替え等）は送らない
+        dirty = false;
         state = normalize(remote); writeLocal();
         setStatus("synced"); notify();
         if (savedAt) sync.lastAt = new Date(savedAt);
