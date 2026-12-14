@@ -69,9 +69,10 @@
     if (!el) return;
     var t = { idle: "☁ 同期の準備中…", pulling: "☁ 読み込み中…", pushing: "☁ 保存中…",
       synced: "☁ サーバーに保存済み" + (sync.lastAt ? " " + pad(sync.lastAt.getHours()) + ":" + pad(sync.lastAt.getMinutes()) : ""),
+      empty: "☁ サーバー接続OK（記録はまだありません）",
       error: "⚠ サーバー未保存（この端末には保存済み）" }[sync.status];
     el.textContent = t;
-    el.className = "pko-sync is-" + sync.status;
+    el.className = "pko-sync is-" + (sync.status === "empty" ? "synced" : sync.status);
     el.title = sync.status === "error" ? "サーバーに届きませんでした: " + sync.error + "。押すと再送します" : "押すと今すぐサーバーと同期します";
   }
 
@@ -89,6 +90,17 @@
     }, function (e) { if (timer) clearTimeout(timer); throw e; });
   }
 
+  // 中身があるか（チェック・数値・追加項目・メモ・工場プランのどれか）
+  function hasData(s) {
+    function n(o) { return o ? Object.keys(o).length : 0; }
+    var custom = 0; Object.keys(s.todo.custom || {}).forEach(function (k) { custom += (s.todo.custom[k] || []).length; });
+    return !!(n(s.story.checks) || n(s.story.counts) || n(s.todo.checks) || custom || n(s.todo.daily.checks) ||
+      (s.todo.memo || "").trim() || n(s.factory.plan) || n(s.factory.checks));
+  }
+  // サーバーにデータがあると分かっているか。分からない間は、空の状態（新しい端末で日付だけ更新した等）を送らない。
+  // 送ると「空・時刻だけ新しい」状態が、別の端末に残っている進捗を上書きしてしまうため
+  var remoteKnown = false;
+
   // サーバーの内容を取得し、新しい方を採用する
   function pull() {
     if (pulling || pushing || pushTimer) return Promise.resolve();
@@ -97,10 +109,18 @@
     return request("GET", "/state").then(function (remote) {
       pulling = false;
       if (remote && remote.empty) {
-        if (state.updatedAt) return push();   // サーバーが空で端末にデータあり → 送る
-        setStatus("synced"); return;
+        remoteKnown = false;
+        if (state.updatedAt && hasData(state)) return push();   // サーバーが空で端末にデータあり → 送る
+        setStatus("empty"); return;
       }
+      remoteKnown = true;
       var r = remote && remote.updatedAt, l = state.updatedAt;
+      var savedAtR = remote.savedAt; delete remote.savedAt;
+      var remoteState = normalize(remote);
+      if (!hasData(remoteState) && hasData(state)) {
+        return push();                          // サーバー側が空っぽ（中身なし）なら、時刻が新しくても端末の進捗を優先して送る
+      }
+      remote.savedAt = savedAtR;
       if (!l || (r && r > (base || ""))) {
         // サーバーの方が新しい（端末の保存が消えた／別の端末で更新された）→ サーバーを採用
         var savedAt = remote.savedAt; delete remote.savedAt;
@@ -123,9 +143,10 @@
   function push() {
     if (pushing) { dirty = true; return Promise.resolve(); }
     if (!state.updatedAt) return Promise.resolve();
+    if (!remoteKnown && !hasData(state)) { dirty = false; setStatus("empty"); return Promise.resolve(); }
     pushing = true; dirty = false; setStatus("pushing");
     return request("PUT", "/state", JSON.stringify(state)).then(function () {
-      pushing = false; setStatus("synced");
+      pushing = false; remoteKnown = true; setStatus("synced");
       if (dirty) return push();
     }).catch(function (e) { pushing = false; dirty = true; setStatus("error", e.message || String(e)); });
   }
