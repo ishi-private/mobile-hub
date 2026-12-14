@@ -1,10 +1,15 @@
 /* ぽこあポケモン ポータル共通スクリプト
-   - 進捗・やることリストの保存（localStorage。ブラウザ・端末ごとに別。PC⇔スマホの移行は書き出し/読み込みで行う）
+   - 進捗・やることリストの保存。localStorage（端末内）＋サーバー（Cloudflare Worker＋KV、cloud-sync/worker.js）
+     2026-12-14: 公開版で0%に戻る（端末の保存が消える）との報告を受け、サーバー同期を追加。
+     読み込み時にサーバーから取得 → 新しい方を採用。変更は少し待ってまとめてサーバーへ保存。
+     タブに戻ったとき・オンラインに戻ったときも取り直す。サーバーに届かない間は端末内だけに保存し、次の機会に送る。
    - ストーリー進捗の計算（index.html と todo.html の両方で使う）
-   使い方: data/story-data.js（必要なら data/todo-data.js）の後に読み込む */
+   使い方: data/story-data.js（必要なら data/todo-data.js）の後に読み込む。
+   ページ内に id="pko-sync" の要素があれば同期状態を表示する（押すと今すぐ同期）。 */
 (function () {
   "use strict";
   var KEY = "pokoa-pokemon-v1";
+  var SYNC_URL = window.POKOA_SYNC_URL || "https://pokoa-progress-sync.kazitayoshiki.workers.dev";
   var listeners = [];
 
   function blank() {
@@ -31,16 +36,120 @@
 
   var state = load();
 
+  function writeLocal() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 容量超過・プライベートモード等は黙って続行 */ }
+  }
+  function notify() { listeners.forEach(function (fn) { fn(); }); }
+
   function save() {
     state.updatedAt = new Date().toISOString();
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 容量超過・プライベートモード等は黙って続行 */ }
+    writeLocal();
+    schedulePush();
   }
   // 別タブで更新されたら読み直す（ダッシュボードとやることリストを並べて開いた場合）
   window.addEventListener("storage", function (ev) {
     if (ev.key !== KEY) return;
     state = load();
-    listeners.forEach(function (fn) { fn(); });
+    notify();
   });
+
+  /* ── サーバー同期 ── */
+  var sync = { status: "idle", lastAt: null, error: "" };
+  var pushTimer = null, pulling = false, pushing = false, dirty = false;
+
+  function setStatus(st, err) {
+    sync.status = st; sync.error = err || "";
+    if (st === "synced") sync.lastAt = new Date();
+    renderSync();
+  }
+  function renderSync() {
+    var el = document.getElementById("pko-sync");
+    if (!el) return;
+    var t = { idle: "☁ 同期の準備中…", pulling: "☁ 読み込み中…", pushing: "☁ 保存中…",
+      synced: "☁ サーバーに保存済み" + (sync.lastAt ? " " + pad(sync.lastAt.getHours()) + ":" + pad(sync.lastAt.getMinutes()) : ""),
+      error: "⚠ サーバー未保存（この端末には保存済み）" }[sync.status];
+    el.textContent = t;
+    el.className = "pko-sync is-" + sync.status;
+    el.title = sync.status === "error" ? "サーバーに届きませんでした: " + sync.error + "。押すと再送します" : "押すと今すぐサーバーと同期します";
+  }
+
+  function request(method, path, body) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    return fetch(SYNC_URL + path, {
+      method: method, cache: "no-store", body: body, keepalive: method === "PUT" && body && body.length < 60000,
+      headers: body ? { "Content-Type": "application/json" } : undefined,
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+
+  // サーバーの内容を取得し、新しい方を採用する
+  function pull() {
+    if (pulling || pushing || pushTimer) return Promise.resolve();
+    pulling = true; setStatus("pulling");
+    var base = state.updatedAt;   // 取得開始時点の端末の更新時刻
+    return request("GET", "/state").then(function (remote) {
+      pulling = false;
+      if (remote && remote.empty) {
+        if (state.updatedAt) return push();   // サーバーが空で端末にデータあり → 送る
+        setStatus("synced"); return;
+      }
+      var r = remote && remote.updatedAt, l = state.updatedAt;
+      if (!l || (r && r > (base || ""))) {
+        // サーバーの方が新しい（端末の保存が消えた／別の端末で更新された）→ サーバーを採用
+        var savedAt = remote.savedAt; delete remote.savedAt;
+        state = normalize(remote); writeLocal();
+        setStatus("synced"); notify();
+        if (savedAt) sync.lastAt = new Date(savedAt);
+      } else if (r && l > r) {
+        return push();                          // 端末の方が新しい → 送る
+      } else {
+        setStatus("synced");
+      }
+    }).catch(function (e) { pulling = false; setStatus("error", e.message || String(e)); });
+  }
+
+  function schedulePush() {
+    dirty = true;
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () { pushTimer = null; push(); }, 800);
+  }
+  function push() {
+    if (pushing) { dirty = true; return Promise.resolve(); }
+    if (!state.updatedAt) return Promise.resolve();
+    pushing = true; dirty = false; setStatus("pushing");
+    return request("PUT", "/state", JSON.stringify(state)).then(function () {
+      pushing = false; setStatus("synced");
+      if (dirty) return push();
+    }).catch(function (e) { pushing = false; dirty = true; setStatus("error", e.message || String(e)); });
+  }
+  function flush() {
+    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    if (dirty) push();
+  }
+
+  // 他の端末での更新を拾う: タブに戻った時・オンライン復帰時
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") { if (dirty) flush(); else pull(); }
+    else flush();   // 閉じる・切り替える前に送っておく
+  });
+  window.addEventListener("pagehide", flush);
+  window.addEventListener("online", function () { if (dirty) flush(); else pull(); });
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest("#pko-sync")) { if (dirty) flush(); else pull(); }
+  });
+
+  function listBackups() { return request("GET", "/backups"); }
+  function restoreBackup(date) {
+    return request("GET", "/backups/" + date).then(function (data) {
+      delete data.savedAt;
+      state = normalize(data); save(); notify();
+    });
+  }
 
   /* ── ストーリー進捗 ── */
   var STORY = window.POKOA_STORY_DATA || { sections: [] };
@@ -159,6 +268,11 @@
     stepObj: stepObj, stepKey: stepKey, stepValue: stepValue,
     sectionProgress: sectionProgress, included: included, average: average, nextOverall: nextOverall,
     exportJson: exportJson, importJson: importJson, resetAll: resetAll,
+    sync: sync, pull: pull, listBackups: listBackups, restoreBackup: restoreBackup,
     pad: pad, fmtPct: fmtPct, fmtDateTime: fmtDateTime, esc: esc, STATUS_LABEL: STATUS_LABEL
   };
+
+  // 読み込み直後にサーバーから取得（ページ側の描画は先に端末の内容で行い、取得後に onChange で描き直す）
+  renderSync();
+  pull();
 })();

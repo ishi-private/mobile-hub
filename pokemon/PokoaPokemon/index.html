@@ -13,6 +13,7 @@
 
   <nav class="pko-nav" data-hub-slot>
     <a class="back-link" href="../index.html">← ポケモン ポータルへ戻る</a>
+    <button type="button" id="pko-sync" class="pko-sync">☁ 同期の準備中…</button>
     <div class="pko-tabs">
       <a class="pko-tab is-active" href="index.html">📊 進捗ダッシュボード</a>
       <a class="pko-tab" href="todo.html">📝 やることリスト</a>
@@ -26,7 +27,7 @@
         <h1>ストーリー進捗ダッシュボード</h1>
         <p>
           4つの街・入団チャレンジ・クリア後の要素・DLC2つの<b>計8セクション</b>を、GameWithの攻略チャートの手順ごとにチェックして進み具合を管理します。
-          チェックはこのブラウザに自動保存されます（端末をまたぐときは下の「データ」から書き出し/読み込み）。
+          チェックはサーバーに自動保存され、PC・スマホのどちらで開いても同じ内容になります（右上の「☁」が保存の状態）。
         </p>
       </div>
       <div class="pko-hero-side">
@@ -69,7 +70,8 @@
   <section class="pk-section" id="data">
     <h2><span class="en">DATA</span><span class="jp">データ（保存・移行）</span></h2>
     <div class="pk-section-note">
-      進捗とやることリストは同じ保存データです。PCとスマホは別々に保存されるので、移すときは「書き出し」したファイルをもう一方で「読み込み」してください。
+      進捗とやることリストは同じ保存データで、<b>サーバーにも自動で保存</b>されます（PC・スマホ・公開版のどこで開いても同じ内容）。
+      ページ右上の「☁」が保存の状態です（押すと今すぐ同期）。電波がない間は端末に保存し、つながったときにサーバーへ送ります。
     </div>
     <div class="pko-panel">
       <div class="pko-data-row">
@@ -79,6 +81,14 @@
         <button type="button" class="pk-btn danger" id="btn-reset">すべて消去</button>
         <span class="pko-toast" id="data-toast"></span>
         <span class="meta">最終更新: <span id="updated-at">未保存</span></span>
+      </div>
+    </div>
+    <div class="pko-panel">
+      <div class="pko-panel-head"><h3>🗂 サーバーのバックアップから戻す</h3></div>
+      <div class="pko-data-row">
+        <select id="backup-select" class="pk-btn outline" aria-label="バックアップの日付"><option value="">（読み込み中…）</option></select>
+        <button type="button" class="pk-btn outline" id="btn-restore">この日の状態に戻す</button>
+        <span class="meta">各日の最初の保存の直前の状態を30日間残しています。誤って消した・古い内容で上書きした時に使います。</span>
       </div>
     </div>
   </section>
@@ -278,6 +288,30 @@
       }
     }
   });
+
+  /* ── サーバーのバックアップ ── */
+  function loadBackups() {
+    var sel = document.getElementById("backup-select");
+    P.listBackups().then(function (dates) {
+      sel.innerHTML = dates.length
+        ? dates.map(function (d) { return '<option value="' + esc(d) + '">' + esc(d.replace(/-/g, "/")) + ' の朝まで</option>'; }).join("")
+        : '<option value="">（まだバックアップはありません）</option>';
+    }).catch(function () { sel.innerHTML = '<option value="">（サーバーに接続できません）</option>'; });
+  }
+  var restoreArmed = null;
+  document.getElementById("btn-restore").addEventListener("click", function () {
+    var b = this, d = document.getElementById("backup-select").value;
+    if (!d) return;
+    if (!restoreArmed) {
+      b.textContent = "もう一度押すと " + d.replace(/-/g, "/") + " に戻します"; b.classList.add("danger", "armed");
+      restoreArmed = setTimeout(function () { restoreArmed = null; b.textContent = "この日の状態に戻す"; b.classList.remove("danger", "armed"); }, 4000);
+      return;
+    }
+    clearTimeout(restoreArmed); restoreArmed = null; b.textContent = "この日の状態に戻す"; b.classList.remove("danger", "armed");
+    P.restoreBackup(d).then(function () { openState = {}; renderAll(); toast(d.replace(/-/g, "/") + " のバックアップに戻しました"); loadBackups(); },
+      function (e) { toast("戻せませんでした: " + (e.message || e)); });
+  });
+  loadBackups();
 
   function toast(msg) {
     var el = document.getElementById("data-toast");

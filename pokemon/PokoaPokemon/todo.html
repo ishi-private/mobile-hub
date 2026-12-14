@@ -13,6 +13,7 @@
 
   <nav class="pko-nav" data-hub-slot>
     <a class="back-link" href="../index.html">← ポケモン ポータルへ戻る</a>
+    <button type="button" id="pko-sync" class="pko-sync">☁ 同期の準備中…</button>
     <div class="pko-tabs">
       <a class="pko-tab" href="index.html">📊 進捗ダッシュボード</a>
       <a class="pko-tab is-active" href="todo.html">📝 やることリスト</a>
@@ -23,7 +24,7 @@
     <div class="pk-badge-top">ぽこあポケモン</div>
     <h1>やることリスト</h1>
     <p>
-      忘れたくないことのリマインダー。チェックはこのブラウザに自動保存され、デイリーは毎朝5時（ゲームの日付更新と同じ時刻）に自動でリセットされます。
+      忘れたくないことのリマインダー。チェックはサーバーに自動保存され（ダッシュボードと共通）、デイリーは毎朝5時（ゲームの日付更新と同じ時刻）に自動でリセットされます。
       どのリストも下の入力欄から自分の項目を追加できます。
     </p>
     <div class="pko-chips" id="chips"></div>
@@ -40,8 +41,8 @@
       </div>
       <div class="pko-panel">
         <div class="pko-panel-head"><h3>📝 約束メモ</h3><span class="meta" id="memo-saved"></span></div>
-        <textarea class="pko-memo" id="memo" placeholder="例: 12/31 23:30〜 ○○さんの街に集合／あいことば ○○○○／クラウド島の住所 …"></textarea>
-        <div class="pk-table-note">入力すると自動で保存されます。</div>
+        <textarea class="pko-memo" id="memo" placeholder="例: 12/31 23:30〜 ○○さんの街に集合／花火は5色そろえる …（サーバーに保存されるので、あいことば等の秘密は書かない）"></textarea>
+        <div class="pk-table-note">入力すると自動で保存されます（サーバーにも保存。あいことばなど秘密にしたいことは書かないでください）。</div>
       </div>
     </div>
   </section>

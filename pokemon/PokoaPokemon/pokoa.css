@@ -17,7 +17,15 @@
 }
 .pko-nav .back-link { color: var(--pk-accent); text-decoration: none; }
 .pko-nav .back-link:hover { text-decoration: underline; }
-.pko-tabs { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.pko-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+/* サーバー同期の状態（押すと今すぐ同期） */
+.pko-sync {
+  margin-left: auto; font: inherit; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--pk-panel-border);
+  background: var(--pk-panel); color: var(--pk-text-dim); white-space: nowrap;
+}
+.pko-sync.is-synced { color: var(--pko-clear-text); border-color: #bfe5cd; background: var(--pko-clear-bg); }
+.pko-sync.is-error { color: #a0522d; border-color: #f0d2a8; background: #fff6e8; }
 .pko-tab {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.76rem;
