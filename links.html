@@ -63,9 +63,13 @@
   .meter-fig .extra { display: block; font-size: 0.7rem; color: #888; }
   .meter-row button.show-missing { grid-column: 2 / 4; justify-self: start; font-size: 0.72rem; padding: 2px 8px; }
   @media (max-width: 560px) {
-    .meter-row { grid-template-columns: minmax(0, 1fr) auto; }
-    .meter-name { grid-column: 1 / 3; }
-    .meter-row button.show-missing { grid-column: 1 / 3; }
+    /* 狭い画面: 名前 → バー（全幅）→ 数値 → ボタンの縦積み */
+    .meter-row { grid-template-columns: minmax(0, 1fr); }
+    .meter-name, .track, .meter-fig, .meter-row button.show-missing { grid-column: 1 / -1; }
+    .meter-fig { text-align: left; }
+    .meter-fig .extra { display: inline; margin-left: 6px; }
+    table.cov th.mark, table.cov td.mark { width: 3.4em; padding: 6px 2px; font-size: 0.68rem; }
+    table.cov td.mark { font-size: 0.82rem; }
   }
   .cov-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 8px; font-size: 0.82rem; }
   .cov-toolbar select { font-size: 0.85rem; padding: 5px 8px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: inherit; }
