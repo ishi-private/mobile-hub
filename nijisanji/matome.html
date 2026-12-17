@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki まとめ調査｜にじさんじ｜mobile-hub</title>
+<!--
+  にじさんじ Wiki「まとめ」ページの調査結果（2026-12-17〜18 の調査。にじさんじトップ index.html から小さくリンク）。
+  wiki の URL は ::cmd/ls2_1（filter が効く）を使う。::cmd/lsx はコマンド形式だと filter を無視するため使わない。
+  網羅率ダッシュボード・ページ名検索は ../links.html（2026-12-18 に mobile-hub トップのカードは外し、ここからだけリンク）。
+-->
+<style>
+  :root { color-scheme: dark; --bg: #0f1020; --card: #181a2e; --ink: #eef0fa; --sub: #9ea2c2; --line: #2c3050; --accent: #f06292; --accent2: #7c8cff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.6; }
+  a { color: #b9c4ff; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 14px 56px; }
+  nav.top { display: flex; gap: 14px; align-items: center; font-size: 0.82rem; padding: 12px 0; flex-wrap: wrap; }
+  nav.top a { text-decoration: none; color: var(--sub); }
+  nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  h1 { font-size: 1.6rem; margin: 12px 0 2px; }
+  .lead { color: var(--sub); font-size: 0.86rem; margin: 0 0 16px; }
+
+
+  section.block { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin-top: 18px; }
+  section.block h2 { font-size: 1.02rem; margin: 0 0 4px; }
+  section.block .note { color: var(--sub); font-size: 0.78rem; margin: 0 0 8px; }
+  ul.links { list-style: none; margin: 0; padding: 0; }
+  ul.links li { padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
+  ul.links li:first-child { border-top: 0; }
+  ul.links .d { display: block; color: var(--sub); font-size: 0.76rem; }
+  ul.links .num { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 700; }
+  ul.inline { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.86rem; }
+  code { font-size: 0.78rem; background: #0b0c18; padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+  .foot { margin-top: 22px; font-size: 0.72rem; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="edit.html">推しを編集</a>
+    <a href="matome.html" aria-current="page">Wiki まとめ調査</a>
+  </nav>
+
+  <h1 id="matome-title">にじさんじ Wiki「まとめ」ページの調査結果</h1>
+  <p class="lead">ページ名に「まとめ」を含むページの一覧の出し方と、Wiki の索引ページがそれをどれだけ載せているかの調査（2026-12-17〜18）。</p>
+
+  <section class="block" id="niji-matome-lists">
+    <h2>「まとめ」ページの一覧（Wiki の機能で表示）</h2>
+    <p class="note">ls2_1 プラグインの URL。lsx は URL で使うと filter（絞り込み）が無視されるため、ls2_1 を使う（2026-12-17 調査）。</p>
+    <ul class="links">
+      <li><a href="https://wikiwiki.jp/nijisanji/::cmd/ls2_1?filter=%E3%81%BE%E3%81%A8%E3%82%81&amp;depth=1" target="_blank" rel="noopener">まとめページ一覧（第一階層だけ）</a>
+        <span class="d">ページ名に「まとめ」を含む、サブページではないページ。調査時 <span class="num">432</span> 件 ／ <code>::cmd/ls2_1?filter=まとめ&amp;depth=1</code></span></li>
+      <li><a href="https://wikiwiki.jp/nijisanji/::cmd/ls2_1?filter=%E3%81%BE%E3%81%A8%E3%82%81" target="_blank" rel="noopener">まとめページ一覧（サブページも含む）</a>
+        <span class="d">「○○まとめ/2025年」なども含む。調査時 <span class="num">2,387</span> 件 ／ <code>::cmd/ls2_1?filter=まとめ</code></span></li>
+      <li><a href="https://wikiwiki.jp/nijisanji/::cmd/lsx?depth=1" target="_blank" rel="noopener">全ページ一覧（第一階層）</a>
+        <span class="d">絞り込みなし。lsx は depth・prefix（前方一致）なら URL でも効く</span></li>
+    </ul>
+  </section>
+
+  <section class="block" id="niji-matome-mobilehub">
+    <h2>網羅率ダッシュボード・ページ名検索</h2>
+    <ul class="links">
+      <li><a href="../links.html#matome-dashboard">まとめ網羅率ダッシュボード</a>
+        <span class="d">Wiki の3つの索引に、まとめページがどれだけ載っているか（毎日更新）。調査時: 432 件中 <span class="num">412</span> 件（95.4%）がどこかの索引に載っていて、未掲載 <span class="num">20</span> 件</span></li>
+      <li><a href="../links.html?wiki=nijisanji&amp;q=%E3%81%BE%E3%81%A8%E3%82%81">ページ名検索（「まとめ」で検索済み）</a>
+        <span class="d">Wiki の全ページ名から、語句で絞り込む（AND・除外もできる）</span></li>
+    </ul>
+  </section>
+
+  <section class="block" id="niji-matome-indexes">
+    <h2>Wiki の中にある索引ページ</h2>
+    <p class="note">まとめページを探す入口になっているページ。網羅率は第一階層 432 件に対する調査時（2026-12-18）の値。</p>
+    <ul class="links">
+      <li><a href="https://wikiwiki.jp/nijisanji/%E3%82%B2%E3%83%BC%E3%83%A0%E5%90%8D%E3%81%8B%E3%82%89%E6%8E%A2%E3%81%99" target="_blank" rel="noopener">ゲーム名から探す</a>
+        <span class="d">ゲーム名の五十音別索引（あ行〜わ行のサブページ）。<span class="num">372</span> 件（86.1%）</span></li>
+      <li><a href="https://wikiwiki.jp/nijisanji/MenuBar" target="_blank" rel="noopener">MenuBar（左メニュー）</a>
+        <span class="d">全ページの左に出るメニュー。折りたたみ（その他のゲーム・イベント一覧など）の中まで含めて <span class="num">393</span> 件（91.0%）</span></li>
+      <li><a href="https://wikiwiki.jp/nijisanji/%E3%81%9F%E3%82%81%E3%81%97%E3%81%8C%E3%81%8D/%E4%B8%80%E8%A6%A7%E3%81%AE%E4%B8%80%E8%A6%A7" target="_blank" rel="noopener">ためしがき/一覧の一覧</a>
+        <span class="d">下書き（2026-11-11〜）。末尾が「まとめ」のページを ls2_1 で自動一覧するので、末尾が「まとめ」のページは全件載る</span></li>
+      <li><a href="https://wikiwiki.jp/nijisanji/%E7%B7%A8%E9%9B%86%E8%AB%87%E7%BE%A9" target="_blank" rel="noopener">編集談義</a>
+        <span class="d">索引ページの新設・変更を提案する場所。下書きは「ためしがき」に置くのが Wiki の慣習</span></li>
+    </ul>
+  </section>
+
+  <section class="block" id="niji-matome-uncovered">
+    <h2>どの索引からも辿りにくいまとめページ</h2>
+    <p class="note">未掲載 20 件のうち 13 件は、載っている親ページから1段下で辿れる（スプラトゥーン2/3・モンハン・OW2 → 各シリーズのまとめ、スポーツ系 → スポーツコラボまとめ、3Dライブ・共通衣装 → 3Dモデルまとめ など）。残りの 7 件は、確認した親候補からも辿れなかった。</p>
+    <ul class="inline" id="niji-uncovered-list"></ul>
+  </section>
+
+  <section class="block" id="niji-roster-sources">
+    <h2>ライバー・ユニットの一覧</h2>
+    <ul class="links">
+      <li><a href="https://www.nijisanji.jp/talents" target="_blank" rel="noopener">にじさんじ公式サイト ライバー一覧</a><span class="d">推しの編集画面のライバー一覧・画像はここから</span></li>
+      <li><a href="https://wikiwiki.jp/nijisanji/%E3%82%B3%E3%83%A9%E3%83%9C%E4%B8%80%E8%A6%A7%E8%A1%A8" target="_blank" rel="noopener">コラボ一覧表</a><span class="d">ユニット・コラボ名とメンバー（あ行〜わ行）。推しの編集画面のユニット一覧はここから</span></li>
+      <li><a href="https://wikiwiki.jp/nijisanji/MenuBar/%E5%85%AC%E5%BC%8F%E3%83%A9%E3%82%A4%E3%83%90%E3%83%BC" target="_blank" rel="noopener">MenuBar/公式ライバー</a><span class="d">デビュー時期別のライバー一覧（Wiki）</span></li>
+      <li><a href="https://wikiwiki.jp/nijisanji/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E6%9C%80%E7%B5%82%E6%9B%B4%E6%96%B0%E6%97%A5%E6%99%82%E4%B8%80%E8%A6%A7" target="_blank" rel="noopener">ユニットページの最終更新日時一覧</a><span class="d">個別ページがあるユニットの一覧（Wiki）</span></li>
+    </ul>
+  </section>
+
+  <p class="foot">Wiki: <a href="https://wikiwiki.jp/nijisanji/" target="_blank" rel="noopener">にじさんじ Wiki（wikiwiki.jp）</a>。調査の記録は mobile-hub の作業記録（2026-12-17 リンク集ページ新設）。</p>
+</div>
+
+<script>
+(function () {
+  var W = "https://wikiwiki.jp/nijisanji/";
+  var UNCOVERED = ["すごろくまとめ", "にじ3Dお披露目まとめ", "にじさんじ大感謝祭まとめ", "にじさんじ流行語まとめ", "作業用BGM・作業用配信まとめ", "周年グッズまとめ", "漫画プレゼン同好会まとめ"];
+  document.getElementById("niji-uncovered-list").innerHTML = UNCOVERED.map(function (p) {
+    var a = document.createElement("a"); a.href = W + encodeURIComponent(p); a.target = "_blank"; a.rel = "noopener"; a.textContent = p;
+    return "<li>" + a.outerHTML + "</li>";
+  }).join("");
+
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

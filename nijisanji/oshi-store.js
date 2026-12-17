@@ -1,5 +1,5 @@
 /**
- * にじさんじ推しの読み書き（nijisanji/ の oshi.html・edit.html・index.html で共有）。2026-12-18
+ * にじさんじ推しの読み書き（nijisanji/ の index.html（推し表示）・edit.html（編集）で共有）。2026-12-18
  *
  * 保存先の優先順:
  *   1. クラウド（アニメお気に入り同期と同じ Cloudflare Worker の /nijisanji-oshi。PCとスマホで共有）

@@ -116,12 +116,11 @@
 <div class="wrap">
   <nav class="top" id="site-nav" data-hub-slot>
     <a href="index.html">にじさんじ</a>
-    <a href="oshi.html">推し</a>
     <a href="edit.html" aria-current="page">推しを編集</a>
   </nav>
 
   <h1 id="edit-title">推しを編集</h1>
-  <p class="lead">ライバー・ユニットをタップして選び、下の「保存」を押すと<a href="oshi.html">推しページ</a>に反映されます。
+  <p class="lead">ライバー・ユニットをタップして選び、下の「保存」を押すと<a href="index.html">にじさんじのページ</a>に反映されます。
     並び順は選んだ順（選択中の ◀ ▶ で入れ替え）。</p>
 
   <section class="picked" id="edit-picked">
@@ -185,7 +184,7 @@
 <div class="savebar" id="edit-savebar">
   <div class="in">
     <span class="status" id="save-status">読み込み中…</span>
-    <a class="btn" href="oshi.html" id="save-view">推しページを見る</a>
+    <a class="btn" href="index.html" id="save-view">にじさんじのページを見る</a>
     <button class="primary" id="save-btn" disabled>保存</button>
   </div>
 </div>
@@ -327,7 +326,7 @@
     S.save(state).then(function (r) {
       markSaved(); renderPicked();
       var t = (r.updatedAt || "").replace("T", " ").slice(0, 16);
-      if (r.where === "cloud") setStatus("保存しました（クラウド・" + t + "）。どの端末の推しページにも反映されます");
+      if (r.where === "cloud") setStatus("保存しました（クラウド・" + t + "）。どの端末のにじさんじページにも反映されます");
       else setStatus("この端末に保存しました（クラウドへの保存に失敗: " + r.error + "）。他の端末へは「書き出し」で移せます", "err");
     });
   });
