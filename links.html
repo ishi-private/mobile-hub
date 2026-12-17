@@ -42,6 +42,43 @@
   ul.linklist a { color: #2a5db0; }
   ul.linklist .note { color: #888; font-size: 0.75rem; }
   .meta { font-size: 0.7rem; color: #999; margin-top: 10px; }
+  /* まとめ網羅率ダッシュボード（数字タイル → メーター一覧 → 掲載状況の表） */
+  .seg { display: inline-flex; border: 1px solid #c9c9d0; border-radius: 8px; overflow: hidden; }
+  .seg button { font-size: 0.8rem; padding: 6px 10px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #2f5fb8; color: #fff; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0 16px; }
+  .kpi { border: 1px solid #e5e5ea; border-radius: 10px; padding: 10px 12px; }
+  .kpi-label { font-size: 0.74rem; color: #666; }
+  .kpi-value { font-size: 1.5rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.72rem; color: #888; }
+  .meters { display: grid; gap: 12px; }
+  .meter-row { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 9.5em; gap: 4px 12px; align-items: center; }
+  .meter-name a { color: inherit; font-weight: 600; font-size: 0.88rem; }
+  .meter-name .note { display: block; font-size: 0.7rem; color: #888; line-height: 1.4; }
+  .track { position: relative; height: 10px; border-radius: 999px; background: #dce5f6; overflow: hidden; }
+  .track .fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: #2f5fb8; }
+  .track .fill.auto { background: repeating-linear-gradient(45deg, #2f5fb8 0 3px, #9db6e6 3px 6px); }
+  .meter-fig { font-size: 0.82rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .meter-fig .pct { font-weight: 600; }
+  .meter-fig .extra { display: block; font-size: 0.7rem; color: #888; }
+  .meter-row button.show-missing { grid-column: 2 / 4; justify-self: start; font-size: 0.72rem; padding: 2px 8px; }
+  @media (max-width: 560px) {
+    .meter-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .meter-name { grid-column: 1 / 3; }
+    .meter-row button.show-missing { grid-column: 1 / 3; }
+  }
+  .cov-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 8px; font-size: 0.82rem; }
+  .cov-toolbar select { font-size: 0.85rem; padding: 5px 8px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: inherit; }
+  .cov-table-wrap { max-height: 420px; overflow: auto; border: 1px solid #eee; border-radius: 8px; }
+  table.cov { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+  table.cov th, table.cov td { padding: 6px 8px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+  table.cov thead th { position: sticky; top: 0; background: #f7f7f9; font-weight: 600; font-size: 0.74rem; z-index: 1; }
+  table.cov td.mark { text-align: center; width: 4.5em; white-space: nowrap; }
+  table.cov td.mark.yes { color: #2f5fb8; }
+  table.cov td.mark.no { color: #aaa; }
+  table.cov a { color: #2a5db0; word-break: break-all; }
+  table.cov .hint { display: block; font-size: 0.7rem; color: #888; margin-top: 2px; }
+  .findings { margin: 14px 0 0; padding-left: 1.2em; font-size: 0.82rem; line-height: 1.7; }
   @media (prefers-color-scheme: dark) {
     body { background: #16161a; color: #eee; }
     .panel { background: #1f1f24; border-color: #2b2b31; }
@@ -55,6 +92,19 @@
     ul.results a, ul.linklist a { color: #8fb1e6; }
     ul.results a:hover { background: #26262d; }
     mark { background: #6b5a12; }
+    .seg { border-color: #3a3a42; }
+    .seg button[aria-pressed="true"] { background: #7aa2f7; color: #111; }
+    .kpi { border-color: #2b2b31; }
+    .kpi-label { color: #aaa; }
+    .track { background: #26324a; }
+    .track .fill { background: #7aa2f7; }
+    .track .fill.auto { background: repeating-linear-gradient(45deg, #7aa2f7 0 3px, #3d5687 3px 6px); }
+    .cov-toolbar select { background: #16161a; border-color: #3a3a42; }
+    .cov-table-wrap { border-color: #2b2b31; }
+    table.cov th, table.cov td { border-bottom-color: #2b2b31; }
+    table.cov thead th { background: #26262d; }
+    table.cov td.mark.yes { color: #7aa2f7; }
+    table.cov a { color: #8fb1e6; }
   }
 </style>
 </head>
@@ -62,6 +112,28 @@
 <div class="wrap">
   <h1 id="links-title">リンク集</h1>
   <div class="sub">よく使う外部サイトへのリンクと、サイト内のページを探すための検索です。</div>
+
+  <section class="panel" id="matome-dashboard">
+    <h2>にじさんじ Wiki「まとめ」索引の網羅率</h2>
+    <div class="desc">
+      ページ名に「まとめ」を含むページが、3つの索引ページ（ゲーム名から探す・MenuBar・ためしがき/一覧の一覧）にどれだけ載っているか。
+      索引の本文にあるリンク先を数えています（折りたたみの中も含む。索引から辿った先のページにあるリンクは数えません）。
+    </div>
+    <div class="seg" id="cov-scope" role="group" aria-label="数える範囲">
+      <button type="button" data-scope="top" aria-pressed="true">第一階層のみ</button>
+      <button type="button" data-scope="all" aria-pressed="false">サブページも含む</button>
+    </div>
+    <div class="kpis" id="cov-kpis"></div>
+    <div class="meters" id="cov-meters"></div>
+    <div class="cov-toolbar" id="cov-toolbar">
+      <label for="cov-filter">表に出すページ:</label>
+      <select id="cov-filter"></select>
+      <span id="cov-filter-count"></span>
+    </div>
+    <div class="cov-table-wrap"><table class="cov" id="cov-table"><thead></thead><tbody></tbody></table></div>
+    <ul class="findings" id="cov-findings"></ul>
+    <div class="meta" id="cov-meta"></div>
+  </section>
 
   <section class="panel" id="wiki-search">
     <h2>wikiwiki ページ名検索</h2>
@@ -201,13 +273,166 @@
     });
   }
 
-  // データは1日単位でキャッシュを切り替える（古い一覧が残り続けないように）
+  window.LinksPage = window.LinksPage || {};
+  window.LinksPage.initSearch = init;
+})();
+
+// ===== まとめ網羅率ダッシュボード（#matome-dashboard）=====
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var SHORT = { game: "ゲーム名から探す", menubar: "MenuBar", listoflists: "一覧の一覧" };
+  var st = { scope: "top", filter: "none" }, pages, pageSet, idx, base;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pct(n, d) { return (d ? n / d * 100 : 0).toFixed(1); }
+  function num(n) { return n.toLocaleString(); }
+  function pageUrl(t) { return base + t.split("/").map(encodeURIComponent).join("/"); }
+  function lcp(a, b) { var i = 0; while (i < a.length && i < b.length && a.charAt(i) === b.charAt(i)) i++; return i; }
+
+  // 未掲載ページに「名前が近い掲載済みページ」を添える（シリーズのまとめ側から辿れる可能性の目安。名前だけで判定）
+  function similar(name, linked) {
+    var b = name.replace(/まとめ$/, ""), out = [];
+    linked.forEach(function (c) {
+      if (c === name || c.indexOf("/") >= 0 || c.indexOf("まとめ") < 0) return;
+      var n = lcp(b, c), head = b.slice(0, n);
+      if (n >= 4 && !(/^にじさんじ/.test(head) && n < 8)) out.push([n, c]);
+    });
+    return out.sort(function (x, y) { return y[0] - x[0]; }).slice(0, 2).map(function (x) { return x[1]; });
+  }
+
+  function compute() {
+    var D = pages.filter(function (p) { return p.indexOf("まとめ") >= 0 && (st.scope === "all" || p.indexOf("/") < 0); });
+    var unionLinks = new Set();
+    var rows = idx.map(function (x) {
+      var L = new Set(x.links); x.links.forEach(function (l) { unionLinks.add(l); });
+      var re = x.autoFilter ? new RegExp(x.autoFilter) : null;
+      return {
+        x: x, set: L,
+        covered: D.filter(function (p) { return L.has(p); }).length,
+        auto: re ? D.filter(function (p) { return L.has(p) || re.test(p); }).length : null
+      };
+    });
+    var dead = Array.from(unionLinks).filter(function (l) { return l.indexOf("まとめ") >= 0 && !pageSet.has(l); });
+    var inAny = D.filter(function (p) { return rows.some(function (r) { return r.set.has(p); }); });
+    return { D: D, rows: rows, inAny: inAny, none: D.length - inAny.length, dead: dead, unionLinks: unionLinks };
+  }
+
+  function renderKpis(c) {
+    var k = [
+      ["対象のまとめページ", num(c.D.length), st.scope === "top" ? "ページ名に「まとめ」・第一階層" : "ページ名に「まとめ」・サブページ含む"],
+      ["いずれかの索引に掲載", num(c.inAny.length), pct(c.inAny.length, c.D.length) + "%"],
+      ["どの索引にも未掲載", num(c.none), "下の表で確認できます"],
+      ["索引の未作成リンク", num(c.dead.length), "「まとめ」を含むリンク先のうち存在しないページ"]
+    ];
+    $("cov-kpis").innerHTML = k.map(function (t, i) {
+      return '<div class="kpi" id="cov-kpi-' + i + '"><div class="kpi-label">' + t[0] + '</div><div class="kpi-value">' + t[1] + '</div><div class="kpi-sub">' + esc(t[2]) + "</div></div>";
+    }).join("");
+  }
+
+  function renderMeters(c) {
+    var D = c.D.length;
+    $("cov-meters").innerHTML = c.rows.map(function (r) {
+      var p = pct(r.covered, D), pa = r.auto === null ? null : pct(r.auto, D);
+      var tip = r.x.name + ": " + num(r.covered) + " / " + num(D) + "（" + p + "%）" + (pa === null ? "" : "／自動一覧込み " + num(r.auto) + "（" + pa + "%）");
+      return '<div class="meter-row" id="cov-meter-' + r.x.key + '">' +
+        '<div class="meter-name"><a href="' + esc(r.x.url) + '" target="_blank" rel="noopener">' + esc(r.x.name) + '</a><span class="note">' + esc(r.x.note) + "</span></div>" +
+        '<div class="track" role="img" aria-label="' + esc(tip) + '" title="' + esc(tip) + '">' +
+          (pa === null ? "" : '<div class="fill auto" style="width:' + pa + '%"></div>') +
+          '<div class="fill" style="width:' + p + '%"></div></div>' +
+        '<div class="meter-fig"><span class="pct">' + p + "%</span> " + num(r.covered) + " / " + num(D) +
+          (pa === null ? "" : '<span class="extra">斜線＝自動一覧（' + esc(r.x.autoFilter) + "）込み " + num(r.auto) + "（" + pa + "%）</span>") + "</div>" +
+        '<button type="button" class="btn show-missing" data-key="' + r.x.key + '">この索引に無い ' + num(D - r.covered) + " 件を表で見る</button>" +
+      "</div>";
+    }).join("");
+  }
+
+  function renderFilterOptions(c) {
+    var opts = [["none", "どの索引にも未掲載（" + num(c.none) + "）"]];
+    c.rows.forEach(function (r) { opts.push(["missing-" + r.x.key, SHORT[r.x.key] + " に未掲載（" + num(c.D.length - r.covered) + "）"]); });
+    var only1 = c.D.filter(function (p) { return c.rows.filter(function (r) { return r.set.has(p); }).length === 1; }).length;
+    opts.push(["only1", "1つの索引にだけ掲載（" + num(only1) + "）"], ["all", "すべて（" + num(c.D.length) + "）"]);
+    $("cov-filter").innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.filter ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("");
+  }
+
+  function renderTable(c) {
+    var list = c.D.filter(function (p) {
+      var hits = c.rows.filter(function (r) { return r.set.has(p); });
+      if (st.filter === "none") return hits.length === 0;
+      if (st.filter === "only1") return hits.length === 1;
+      if (st.filter.indexOf("missing-") === 0) { var k = st.filter.slice(8); return !c.rows.filter(function (r) { return r.x.key === k; })[0].set.has(p); }
+      return true;
+    });
+    $("cov-filter-count").textContent = num(list.length) + " 件";
+    $("cov-table").querySelector("thead").innerHTML = "<tr><th>ページ名</th>" + c.rows.map(function (r) { return '<th class="mark">' + esc(SHORT[r.x.key]) + "</th>"; }).join("") + "</tr>";
+    $("cov-table").querySelector("tbody").innerHTML = list.length ? list.map(function (p) {
+      var marks = c.rows.map(function (r) { var y = r.set.has(p); return '<td class="mark ' + (y ? "yes" : "no") + '" aria-label="' + (y ? "掲載" : "未掲載") + '">' + (y ? "✓" : "－") + "</td>"; });
+      var anyHit = c.rows.some(function (r) { return r.set.has(p); });
+      var sim = anyHit ? [] : similar(p, c.unionLinks);
+      return "<tr><td><a href=\"" + esc(pageUrl(p)) + '" target="_blank" rel="noopener">' + esc(p) + "</a>" +
+        (sim.length ? '<span class="hint">名前が近い掲載済み: ' + sim.map(esc).join("、") + "（そちらから辿れる可能性）</span>" : "") + "</td>" + marks.join("") + "</tr>";
+    }).join("") : '<tr><td colspan="' + (c.rows.length + 1) + '" class="empty">該当するページはありません</td></tr>';
+  }
+
+  function renderFindings(c) {
+    var D = c.D.length, best = c.rows.slice().sort(function (a, b) { return b.covered - a.covered; })[0];
+    var noneList = c.D.filter(function (p) { return !c.rows.some(function (r) { return r.set.has(p); }); });
+    var withSim = noneList.filter(function (p) { return similar(p, c.unionLinks).length; }).length;
+    var f = [
+      "直接リンクで最も多く載せているのは「" + best.x.name + "」（" + pct(best.covered, D) + "%）。3つを合わせると " + pct(c.inAny.length, D) + "%。",
+      "どの索引にも載っていないのは " + num(c.none) + " 件。うち " + num(withSim) + " 件は名前が近いまとめ（シリーズのまとめ等）が索引に載っているため、そちら経由で辿れる可能性があります（名前だけでの判定なので要確認）。"
+    ];
+    c.rows.forEach(function (r) { if (r.auto !== null) f.push("「" + r.x.name + "」は直接リンクは " + pct(r.covered, D) + "% ですが、自動一覧（ls2_1）へのリンクで " + pct(r.auto, D) + "% に届きます。新しく作られたまとめも自動で入るのが利点です。"); });
+    if (c.dead.length) f.push("索引に、存在しないまとめページへのリンクが " + num(c.dead.length) + " 件あります: " + c.dead.slice(0, 5).join("、"));
+    $("cov-findings").innerHTML = f.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+  }
+
+  function render() {
+    var c = compute();
+    renderKpis(c); renderMeters(c); renderFilterOptions(c); renderTable(c); renderFindings(c);
+  }
+
+  function init() {
+    var W = window.WIKIWIKI_PAGES, M = window.MATOME_INDEX_LINKS;
+    if (!W || !M) { $("cov-kpis").textContent = "網羅率のデータを読み込めませんでした"; return; }
+    var wiki = W.wikis.filter(function (w) { return w.key === M.wiki; })[0];
+    if (!wiki) { $("cov-kpis").textContent = "対象 wiki のページ一覧がありません"; return; }
+    pages = wiki.pages; pageSet = new Set(pages); idx = M.indexes; base = wiki.base;
+    $("cov-meta").textContent = "ページ一覧の取得: " + (wiki.fetchedAt || "").replace("T", " ").slice(0, 16) +
+      "／索引のリンク取得: " + (M.fetchedAt || "").replace("T", " ").slice(0, 16) + "（どちらも1日1回程度更新）";
+    $("cov-scope").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-scope]"); if (!b) return;
+      st.scope = b.getAttribute("data-scope");
+      [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      render();
+    });
+    $("cov-filter").addEventListener("change", function () { st.filter = this.value; render(); });
+    $("cov-meters").addEventListener("click", function (e) {
+      var b = e.target.closest("button.show-missing"); if (!b) return;
+      st.filter = "missing-" + b.getAttribute("data-key"); render();
+      $("cov-toolbar").scrollIntoView({ block: "start" });
+    });
+    render();
+  }
+
+  window.LinksPage = window.LinksPage || {};
+  window.LinksPage.initDashboard = init;
+})();
+
+// ===== データ読み込み（1日単位でキャッシュを切り替え、古い一覧が残り続けないように）=====
+(function () {
   var d = new Date(), v = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-  var s = document.createElement("script");
-  s.src = "data/wikiwiki-pages.js?v=" + v;
-  s.onload = init;
-  s.onerror = function () { count.textContent = "ページ一覧データを読み込めませんでした"; };
-  document.head.appendChild(s);
+  var files = ["data/wikiwiki-pages.js", "data/matome-index-links.js"], left = files.length;
+  function done() {
+    if (--left > 0) return;
+    if (window.WIKIWIKI_PAGES) window.LinksPage.initSearch();
+    else document.getElementById("wiki-count").textContent = "ページ一覧データを読み込めませんでした";
+    window.LinksPage.initDashboard();
+  }
+  files.forEach(function (f) {
+    var s = document.createElement("script");
+    s.src = f + "?v=" + v; s.onload = done; s.onerror = done;
+    document.head.appendChild(s);
+  });
 })();
 </script>
 <script src="/mobile-hub/hub-header.js"></script>
