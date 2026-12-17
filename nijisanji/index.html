@@ -89,6 +89,9 @@
   .chip img, .chip .ini { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
   .chip .ini { display: grid; place-items: center; font-size: 0.62rem; background: rgba(255,255,255,0.15); }
   .chip:hover { background: rgba(255,255,255,0.14); }
+  a.act-link { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 14px 14px; padding: 7px; border-radius: 10px; text-decoration: none;
+               font-size: 0.8rem; font-weight: 600; background: rgba(124,140,255,0.16); border: 1px solid rgba(124,140,255,0.35); }
+  a.act-link:hover { background: rgba(124,140,255,0.28); }
 
   .empty { color: var(--sub); font-size: 0.88rem; padding: 20px; border: 1px dashed var(--line); border-radius: 14px; }
   .foot { margin-top: 36px; font-size: 0.72rem; color: var(--sub); line-height: 1.8; border-top: 1px solid var(--line); padding-top: 14px; }
@@ -101,6 +104,7 @@
 <div class="wrap">
   <nav class="top" id="site-nav" data-hub-slot>
     <a href="index.html" aria-current="page">にじさんじ</a>
+    <a href="activity.html">最近の活動</a>
     <a href="edit.html">推しを編集</a>
     <span class="spacer"></span>
     <span id="oshi-source"></span>
@@ -153,7 +157,8 @@
         '<div class="meta">' + (l.aff === "EN" ? "NIJISANJI EN" : "にじさんじ") + (l.debut ? "・デビュー " + fmtDate(l.debut) : "") + "</div></div>" +
       "</a>" +
       '<div class="links">' + (l.wiki ? '<a class="pill" href="' + esc(S.wikiUrl(l.wiki)) + '" target="_blank" rel="noopener">Wiki</a>' : "") +
-        '<a class="pill" href="' + esc(l.official) + '" target="_blank" rel="noopener">公式プロフィール</a></div>' +
+        '<a class="pill" href="' + esc(l.official) + '" target="_blank" rel="noopener">公式プロフィール</a>' +
+        '<a class="pill" href="activity.html?unit=' + encodeURIComponent("推しライバー") + "&amp;m=" + encodeURIComponent(slug) + '">▶ 最近の配信</a></div>' +
     "</article>";
   }
 
@@ -184,6 +189,7 @@
         return mh ? '<a class="chip" href="' + esc(mh) + '" target="_blank" rel="noopener">' + av + esc(m.name) + "</a>"
                   : '<span class="chip">' + av + esc(m.name) + "</span>";
       }).join("") + "</div>" +
+      '<a class="act-link" href="activity.html?unit=' + encodeURIComponent(u.name) + '">▶ メンバー全員の最近の配信を見る</a>' +
     "</article>";
   }
 
