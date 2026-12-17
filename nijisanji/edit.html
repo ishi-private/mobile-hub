@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>推しを編集｜にじさんじ｜mobile-hub</title>
+<!--
+  にじさんじ 推しの編集画面（2026-12-18）。全ライバー（公式サイトの一覧）と全ユニット（wiki「コラボ一覧表」あ〜わ行）から推しを選ぶ。
+  保存は oshi-store.js（クラウド＝アニメお気に入り同期と同じ Worker の /nijisanji-oshi。使えないときはこの端末の localStorage）。
+  名簿は ../data/nijisanji-roster.js（scrape/03 が生成）。
+-->
+<style>
+  :root { color-scheme: dark; --bg: #0f1020; --card: #181a2e; --card2: #20233b; --ink: #eef0fa; --sub: #9ea2c2; --line: #2c3050;
+          --accent: #f06292; --accent2: #7c8cff; --on: #38d9a9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif; }
+  a { color: #b9c4ff; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 14px 120px; }
+  nav.top { display: flex; gap: 14px; align-items: center; font-size: 0.82rem; padding: 12px 0; flex-wrap: wrap; }
+  nav.top a { text-decoration: none; color: var(--sub); }
+  nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  h1 { font-size: 1.4rem; margin: 10px 0 4px; }
+  .lead { color: var(--sub); font-size: 0.84rem; line-height: 1.7; margin: 0 0 8px; }
+
+  /* 保存バー（画面下に固定）*/
+  .savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(15,16,32,0.94); backdrop-filter: blur(8px);
+             border-top: 1px solid var(--line); }
+  .savebar .in { max-width: 1120px; margin: 0 auto; padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .savebar .status { font-size: 0.8rem; color: var(--sub); flex: 1; min-width: 180px; }
+  .savebar .status.dirty { color: #ffd479; }
+  .savebar .status.err { color: #ff8a8a; }
+  button, .btn { font: inherit; font-size: 0.84rem; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--ink);
+                 padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+  button:hover, .btn:hover { border-color: var(--accent2); }
+  button.primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); border: 0; font-weight: 700; }
+  button.primary:disabled { opacity: 0.45; cursor: default; }
+
+  /* 選択中 */
+  .picked { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin: 14px 0 6px; }
+  .picked h2 { font-size: 0.95rem; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+  .picked h2 small { color: var(--sub); font-weight: 400; }
+  .picked-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+  .pk { display: inline-flex; align-items: center; gap: 4px; background: var(--card2); border: 1px solid var(--line); border-radius: 999px;
+        padding: 2px 4px 2px 3px; font-size: 0.8rem; }
+  .pk img, .pk .ini { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+  .pk .ini { display: grid; place-items: center; background: #33375a; font-size: 0.66rem; }
+  .pk .nm { padding: 0 4px; }
+  .pk button { padding: 0 6px; border: 0; background: transparent; color: var(--sub); font-size: 0.8rem; border-radius: 6px; }
+  .pk button:hover { color: var(--ink); background: #33375a; }
+  .none { color: var(--sub); font-size: 0.8rem; }
+
+  /* タブ */
+  .tabs { display: flex; gap: 6px; margin: 18px 0 10px; border-bottom: 1px solid var(--line); }
+  .tab { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; padding: 8px 14px; font-weight: 600; color: var(--sub); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .panel[hidden] { display: none; }
+
+  .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .tools input[type="search"] { flex: 1 1 220px; font: inherit; font-size: 0.9rem; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line);
+                                background: var(--card); color: var(--ink); }
+  .tools label { font-size: 0.8rem; color: var(--sub); display: inline-flex; gap: 4px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: 6px 10px; font-size: 0.78rem; background: var(--card); color: var(--sub); }
+  .seg button[aria-pressed="true"] { background: var(--card2); color: var(--ink); font-weight: 700; }
+  .count { font-size: 0.78rem; color: var(--sub); margin: 0 0 8px; }
+
+  /* ライバー一覧 */
+  .lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .lv { position: relative; border: 2px solid transparent; border-radius: 14px; background: var(--card); padding: 8px 6px 10px; text-align: center;
+        cursor: pointer; color: var(--ink); font: inherit; }
+  .lv:hover { border-color: #3a3f68; }
+  .lv[aria-pressed="true"] { border-color: var(--on); background: #15302d; }
+  .lv img, .lv .ini { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 6px;
+                      background: var(--c, #33375a); }
+  .lv .ini { display: grid; place-items: center; font-size: 1.4rem; }
+  .lv .n { font-size: 0.78rem; line-height: 1.3; display: block; }
+  .lv .e { font-size: 0.62rem; color: var(--sub); display: block; margin-top: 2px; }
+  .lv .mark { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--on); color: #0f1020;
+              font-size: 0.8rem; font-weight: 800; display: none; place-items: center; }
+  .lv[aria-pressed="true"] .mark { display: grid; }
+
+  /* ユニット一覧 */
+  .ulist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 8px; }
+  .ulist > * { min-width: 0; }  /* メンバー名の行（nowrap）が列幅を押し広げないように */
+  .un { display: flex; gap: 10px; align-items: center; border: 2px solid transparent; border-radius: 14px; background: var(--card); padding: 8px 10px;
+        cursor: pointer; text-align: left; color: var(--ink); font: inherit; width: 100%; }
+  .un:hover { border-color: #3a3f68; }
+  .un[aria-pressed="true"] { border-color: var(--on); background: #15302d; }
+  .un .faces { display: flex; flex: none; }
+  .un .faces img, .un .faces .ini { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--card); margin-left: -10px; background: #33375a; }
+  .un .faces > :first-child { margin-left: 0; }
+  .un .faces .ini { display: grid; place-items: center; font-size: 0.7rem; }
+  .un .faces .more { font-size: 0.66rem; color: var(--sub); align-self: center; margin-left: 4px; }
+  .un .tx { min-width: 0; flex: 1; }
+  .un .n { font-size: 0.9rem; font-weight: 700; }
+  .un .r { font-size: 0.68rem; color: var(--sub); margin-left: 4px; font-weight: 400; }
+  .un .m { font-size: 0.7rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .un .tag { font-size: 0.6rem; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; margin-left: 4px; color: var(--sub); font-weight: 400; }
+  .un .chk { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #3a3f68; display: grid; place-items: center; font-size: 0.8rem; color: transparent; }
+  .un[aria-pressed="true"] .chk { background: var(--on); border-color: var(--on); color: #0f1020; font-weight: 800; }
+  .more-row { text-align: center; margin: 14px 0; }
+
+  details.io { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 0.82rem; }
+  details.io summary { cursor: pointer; color: var(--sub); }
+  details.io textarea { width: 100%; min-height: 90px; margin: 8px 0; font: 0.78rem ui-monospace, Consolas, monospace; background: var(--bg); color: var(--ink);
+                        border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+  .foot { margin-top: 20px; font-size: 0.72rem; color: var(--sub); line-height: 1.8; }
+  @media (max-width: 560px) {
+    .lgrid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+    .lv img, .lv .ini { width: 62px; height: 62px; }
+    .ulist { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="oshi.html">推し</a>
+    <a href="edit.html" aria-current="page">推しを編集</a>
+  </nav>
+
+  <h1 id="edit-title">推しを編集</h1>
+  <p class="lead">ライバー・ユニットをタップして選び、下の「保存」を押すと<a href="oshi.html">推しページ</a>に反映されます。
+    並び順は選んだ順（選択中の ◀ ▶ で入れ替え）。</p>
+
+  <section class="picked" id="edit-picked">
+    <h2>推しライバー <small id="picked-livers-count"></small></h2>
+    <div class="picked-list" id="picked-livers"></div>
+    <h2 style="margin-top:12px">推しユニット <small id="picked-units-count"></small></h2>
+    <div class="picked-list" id="picked-units"></div>
+  </section>
+
+  <div class="tabs" role="tablist" id="edit-tabs">
+    <button class="tab" role="tab" id="tab-livers" data-tab="livers" aria-selected="true">ライバー（全員）</button>
+    <button class="tab" role="tab" id="tab-units" data-tab="units" aria-selected="false">ユニット（全て）</button>
+  </div>
+
+  <section class="panel" id="panel-livers" data-panel="livers">
+    <div class="tools">
+      <input type="search" id="liver-q" placeholder="名前・英語名で絞り込み（カタカナはひらがなでも可）" autocomplete="off">
+      <div class="seg" id="liver-aff">
+        <button data-v="all" aria-pressed="true">すべて</button><button data-v="JP" aria-pressed="false">にじさんじ</button><button data-v="EN" aria-pressed="false">EN</button>
+      </div>
+      <div class="seg" id="liver-sort">
+        <button data-v="debut" aria-pressed="true">デビュー順</button><button data-v="name" aria-pressed="false">名前順</button>
+      </div>
+      <label><input type="checkbox" id="liver-only-picked"> 選択中だけ</label>
+    </div>
+    <p class="count" id="liver-count"></p>
+    <div class="lgrid" id="liver-grid"></div>
+  </section>
+
+  <section class="panel" id="panel-units" data-panel="units" hidden>
+    <div class="tools">
+      <input type="search" id="unit-q" placeholder="ユニット名・読み・メンバー名で絞り込み" autocomplete="off">
+      <div class="seg" id="unit-scope">
+        <button data-v="detail" aria-pressed="true">個別ページあり</button><button data-v="official" aria-pressed="false">公式ユニット</button><button data-v="all" aria-pressed="false">すべて</button>
+      </div>
+      <label><input type="checkbox" id="unit-only-picked"> 選択中だけ</label>
+    </div>
+    <div class="tools"><div class="seg" id="unit-row"></div></div>
+    <p class="count" id="unit-count"></p>
+    <div class="ulist" id="unit-list"></div>
+    <div class="more-row"><button id="unit-more" hidden>さらに表示</button></div>
+  </section>
+
+  <details class="io" id="edit-io">
+    <summary>書き出し・読み込み・初期化</summary>
+    <p>別の端末へ手で移すとき用。下の文字列をコピーして、移し先で貼り付けて「読み込む」。</p>
+    <textarea id="io-text" spellcheck="false"></textarea>
+    <button id="io-export">今の選択を書き出す</button>
+    <button id="io-import">貼り付けた内容を読み込む</button>
+    <button id="io-reset">最初の推し（既定）に戻す</button>
+    <span id="io-msg" class="none"></span>
+  </details>
+
+  <div class="foot" id="edit-credits">
+    ライバー: <a href="https://www.nijisanji.jp/talents" target="_blank" rel="noopener">にじさんじ公式サイト</a>の一覧（画像も同サイトから直接表示。© ANYCOLOR, Inc.）。
+    ユニット: <a href="https://wikiwiki.jp/nijisanji/%E3%82%B3%E3%83%A9%E3%83%9C%E4%B8%80%E8%A6%A7%E8%A1%A8" target="_blank" rel="noopener">にじさんじ Wiki「コラボ一覧表」</a>（あ行〜わ行。「個別ページあり」は一覧表で詳細ページ ◯ のもの）。
+    <span id="edit-data-date"></span>
+  </div>
+</div>
+
+<div class="savebar" id="edit-savebar">
+  <div class="in">
+    <span class="status" id="save-status">読み込み中…</span>
+    <a class="btn" href="oshi.html" id="save-view">推しページを見る</a>
+    <button class="primary" id="save-btn" disabled>保存</button>
+  </div>
+</div>
+
+<script src="oshi-store.js"></script>
+<script>
+(function () {
+  var S = window.OshiStore, R;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function ini(name) { return esc(String(name).replace(/^\(|\)$/g, "").trim().charAt(0)); }
+  function norm(s) {  // 検索用: NFKC・小文字・カタカナ→ひらがな・空白や記号を無視
+    return String(s || "").normalize("NFKC").toLowerCase()
+      .replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); })
+      .replace(/[\s・･.\-_'"!！?？、,]/g, "");
+  }
+
+  var state = { units: [], livers: [] }, savedJson = "", source = "";
+  var dirty = function () { return JSON.stringify({ u: state.units, l: state.livers }) !== savedJson; };
+  function markSaved() { savedJson = JSON.stringify({ u: state.units, l: state.livers }); }
+
+  // ── 選択中 ──
+  function move(list, i, d) { var j = i + d; if (j < 0 || j >= list.length) return; var t = list[i]; list[i] = list[j]; list[j] = t; }
+  function renderPicked() {
+    $("picked-livers").innerHTML = state.livers.length ? state.livers.map(function (slug, i) {
+      var l = S.liver(slug), nm = l ? l.name : slug;
+      return '<span class="pk">' + (l && l.face ? '<img src="' + esc(S.img(l.face, 64)) + '" alt="">' : '<span class="ini">' + ini(nm) + "</span>") +
+        '<span class="nm">' + esc(nm) + '</span><button data-k="livers" data-i="' + i + '" data-d="-1" aria-label="前へ">◀</button>' +
+        '<button data-k="livers" data-i="' + i + '" data-d="1" aria-label="後ろへ">▶</button><button data-k="livers" data-i="' + i + '" data-x="1" aria-label="外す">✕</button></span>';
+    }).join("") : '<span class="none">未選択</span>';
+    $("picked-units").innerHTML = state.units.length ? state.units.map(function (name, i) {
+      return '<span class="pk"><span class="nm">' + esc(name) + '</span><button data-k="units" data-i="' + i + '" data-d="-1" aria-label="前へ">◀</button>' +
+        '<button data-k="units" data-i="' + i + '" data-d="1" aria-label="後ろへ">▶</button><button data-k="units" data-i="' + i + '" data-x="1" aria-label="外す">✕</button></span>';
+    }).join("") : '<span class="none">未選択</span>';
+    $("picked-livers-count").textContent = state.livers.length + " 人";
+    $("picked-units-count").textContent = state.units.length + " ユニット";
+    var d = dirty(), st = $("save-status");
+    $("save-btn").disabled = !d;
+    if (d) { st.className = "status dirty"; st.textContent = "未保存の変更があります"; }
+  }
+  $("edit-picked").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var list = state[b.dataset.k], i = +b.dataset.i;
+    if (b.dataset.x) list.splice(i, 1); else move(list, i, +b.dataset.d);
+    renderPicked(); renderLivers(); renderUnits(true);
+  });
+  function toggle(list, v) { var i = list.indexOf(v); if (i >= 0) list.splice(i, 1); else list.push(v); }
+
+  // ── セグメントボタン共通 ──
+  function seg(id, onChange) {
+    var box = $(id);
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      Array.prototype.forEach.call(box.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      onChange(b.dataset.v);
+    });
+    return function () { var p = box.querySelector('[aria-pressed="true"]'); return p ? p.dataset.v : ""; };
+  }
+
+  // ── ライバー ──
+  var liverAff, liverSort;
+  function renderLivers() {
+    var q = norm($("liver-q").value), aff = liverAff(), only = $("liver-only-picked").checked;
+    var list = R.livers.filter(function (l) {
+      if (aff !== "all" && l.aff !== aff) return false;
+      if (only && state.livers.indexOf(l.slug) < 0) return false;
+      return !q || l._k.indexOf(q) >= 0;
+    });
+    if (liverSort() === "name") list = list.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "ja"); });
+    $("liver-count").textContent = list.length + " 人 / 全 " + R.livers.length + " 人";
+    $("liver-grid").innerHTML = list.map(function (l) {
+      var on = state.livers.indexOf(l.slug) >= 0;
+      return '<button class="lv" id="edit-liver-' + esc(l.slug) + '" data-slug="' + esc(l.slug) + '" aria-pressed="' + on + '" style="--c:' + esc(l.color || "#33375a") + '">' +
+        '<span class="mark">✓</span>' + (l.face ? '<img src="' + esc(S.img(l.face, 160)) + '" alt="">' : '<span class="ini">' + ini(l.name) + "</span>") +
+        '<span class="n">' + esc(l.name) + '</span><span class="e">' + esc(l.enName) + (l.aff === "EN" ? " · EN" : "") + "</span></button>";
+    }).join("");
+  }
+  $("liver-grid").addEventListener("click", function (e) {
+    var b = e.target.closest(".lv"); if (!b) return;
+    toggle(state.livers, b.dataset.slug);
+    b.setAttribute("aria-pressed", String(state.livers.indexOf(b.dataset.slug) >= 0));
+    renderPicked();
+  });
+
+  // ── ユニット ──
+  var UNIT_PAGE = 120, unitShown = UNIT_PAGE, unitScope, unitRow, unitFiltered = [];
+  function unitFaces(u) {
+    var ms = u.members.slice(0, 5).map(function (m) {
+      var l = S.liverByName(m);
+      return l && l.face ? '<img src="' + esc(S.img(l.face, 72)) + '" alt="">' : '<span class="ini">' + ini(m) + "</span>";
+    }).join("");
+    return '<span class="faces">' + ms + (u.members.length > 5 ? '<span class="more">+' + (u.members.length - 5) + "</span>" : "") + "</span>";
+  }
+  function renderUnits(keepCount) {
+    if (!keepCount) unitShown = UNIT_PAGE;
+    var q = norm($("unit-q").value), scope = unitScope(), row = unitRow(), only = $("unit-only-picked").checked;
+    unitFiltered = R.units.filter(function (u) {
+      if (only) return state.units.indexOf(u.name) >= 0 && (!q || u._k.indexOf(q) >= 0);
+      if (scope === "detail" && !u.detail) return false;
+      if (scope === "official" && !u.official) return false;
+      if (row && row !== "all" && u.row !== row) return false;
+      return !q || u._k.indexOf(q) >= 0;
+    });
+    $("unit-count").textContent = unitFiltered.length + " 件 / 全 " + R.units.length + " 件" + (unitFiltered.length > unitShown ? "（" + unitShown + " 件まで表示）" : "");
+    $("unit-list").innerHTML = unitFiltered.slice(0, unitShown).map(function (u) {
+      var on = state.units.indexOf(u.name) >= 0;
+      return '<button class="un" data-name="' + esc(u.name) + '" aria-pressed="' + on + '">' + unitFaces(u) +
+        '<span class="tx"><span class="n">' + esc(u.name) + '<span class="r">' + esc(u.reading) + "</span>" +
+        (u.official ? '<span class="tag">公式</span>' : "") + (u.detail ? "" : '<span class="tag">一覧のみ</span>') + "</span>" +
+        '<span class="m" style="display:block">' + esc(u.members.length + "人: " + u.members.join("、")) + "</span></span>" +
+        '<span class="chk">✓</span></button>';
+    }).join("");
+    $("unit-more").hidden = unitFiltered.length <= unitShown;
+  }
+  $("unit-list").addEventListener("click", function (e) {
+    var b = e.target.closest(".un"); if (!b) return;
+    toggle(state.units, b.dataset.name);
+    b.setAttribute("aria-pressed", String(state.units.indexOf(b.dataset.name) >= 0));
+    renderPicked();
+  });
+  $("unit-more").addEventListener("click", function () { unitShown += UNIT_PAGE; renderUnits(true); });
+
+  // ── タブ ──
+  $("edit-tabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".tab"); if (!b) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) { t.setAttribute("aria-selected", String(t === b)); });
+    Array.prototype.forEach.call(document.querySelectorAll(".panel"), function (p) { p.hidden = p.dataset.panel !== b.dataset.tab; });
+    history.replaceState(null, "", "#" + b.dataset.tab);
+  });
+
+  // ── 保存 ──
+  function setStatus(text, cls) { var st = $("save-status"); st.className = "status" + (cls ? " " + cls : ""); st.textContent = text; }
+  function sourceText(src, cloudOk) {
+    return ({ cloud: "クラウドに保存された推しを表示中（PC・スマホ共通）", local: "この端末に保存された推しを表示中", "default": "最初の推し（既定）を表示中" }[src] || "") +
+      (cloudOk ? "" : "。クラウドに接続できないため、保存はこの端末だけになります");
+  }
+  $("save-btn").addEventListener("click", function () {
+    var btn = this; btn.disabled = true; setStatus("保存中…");
+    S.save(state).then(function (r) {
+      markSaved(); renderPicked();
+      var t = (r.updatedAt || "").replace("T", " ").slice(0, 16);
+      if (r.where === "cloud") setStatus("保存しました（クラウド・" + t + "）。どの端末の推しページにも反映されます");
+      else setStatus("この端末に保存しました（クラウドへの保存に失敗: " + r.error + "）。他の端末へは「書き出し」で移せます", "err");
+    });
+  });
+  window.addEventListener("beforeunload", function (e) { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ── 書き出し・読み込み ──
+  $("io-export").addEventListener("click", function () {
+    $("io-text").value = JSON.stringify({ units: state.units, livers: state.livers });
+    $("io-text").select(); $("io-msg").textContent = "書き出しました（コピーして使ってください）";
+  });
+  $("io-import").addEventListener("click", function () {
+    try {
+      var v = JSON.parse($("io-text").value);
+      if (!Array.isArray(v.units) || !Array.isArray(v.livers)) throw new Error("units と livers の配列が必要です");
+      state.units = v.units.filter(function (x) { return typeof x === "string"; });
+      state.livers = v.livers.filter(function (x) { return typeof x === "string"; });
+      $("io-msg").textContent = "読み込みました。「保存」で確定します";
+      renderPicked(); renderLivers(); renderUnits();
+    } catch (err) { $("io-msg").textContent = "読み込めません: " + err.message; }
+  });
+  $("io-reset").addEventListener("click", function () {
+    state.units = S.DEFAULTS.units.slice(); state.livers = S.DEFAULTS.livers.slice();
+    $("io-msg").textContent = "既定に戻しました。「保存」で確定します";
+    renderPicked(); renderLivers(); renderUnits();
+  });
+
+  // ── 起動 ──
+  S.loadRoster(function () {
+    R = S.roster();
+    if (!R.livers.length) { setStatus("名簿データを読み込めませんでした", "err"); return; }
+    R.livers.forEach(function (l) { l._k = norm(l.name + " " + l.enName + " " + l.slug); });
+    R.units.forEach(function (u) { u._k = norm(u.name + " " + u.reading + " " + u.members.join(" ")); });
+    var rows = [], seen = {};
+    R.units.forEach(function (u) { if (u.row && !seen[u.row]) { seen[u.row] = 1; rows.push(u.row); } });
+    $("unit-row").innerHTML = '<button data-v="all" aria-pressed="true">全行</button>' + rows.map(function (r) {
+      return '<button data-v="' + esc(r) + '" aria-pressed="false">' + esc(r.replace("行", "")) + "</button>";
+    }).join("");
+    liverAff = seg("liver-aff", renderLivers); liverSort = seg("liver-sort", renderLivers);
+    unitScope = seg("unit-scope", function () { renderUnits(); }); unitRow = seg("unit-row", function () { renderUnits(); });
+    $("liver-q").addEventListener("input", renderLivers); $("liver-only-picked").addEventListener("change", renderLivers);
+    $("unit-q").addEventListener("input", function () { renderUnits(); }); $("unit-only-picked").addEventListener("change", function () { renderUnits(); });
+    $("edit-data-date").textContent = R.fetchedAt ? "名簿の取得: " + R.fetchedAt.replace("T", " ").slice(0, 16) : "";
+    if (location.hash === "#units") $("tab-units").click();
+
+    S.load().then(function (s) {
+      state.units = s.units.slice(); state.livers = s.livers.slice(); source = s.source; markSaved();
+      renderPicked(); renderLivers(); renderUnits();
+      setStatus(sourceText(s.source, s.cloudOk), s.cloudOk ? "" : "err");
+    });
+  });
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>
