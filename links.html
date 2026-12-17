@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リンク集｜mobile-hub</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0;
+    padding: 20px 16px 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: #f4f4f6;
+    color: #222;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  .sub { color: #777; font-size: 0.85rem; line-height: 1.6; margin-bottom: 20px; }
+  .panel { background: #fff; border-radius: 12px; border: 1px solid #e5e5ea; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 16px; margin-bottom: 16px; }
+  .panel h2 { font-size: 1.05rem; margin: 0 0 6px; }
+  .panel .desc { font-size: 0.8rem; color: #666; line-height: 1.6; margin-bottom: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .controls select, .controls input[type="search"] {
+    font-size: 1rem; padding: 8px 10px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: inherit;
+  }
+  .controls input[type="search"] { flex: 1 1 200px; min-width: 0; }
+  .controls label.chk { font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .btn { font-size: 0.8rem; padding: 6px 10px; border-radius: 8px; border: 1px solid #c9c9d0; background: #f7f7f9; color: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn:hover { background: #ececf0; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 12px 0 6px; font-size: 0.82rem; color: #555; }
+  .status .count strong { font-size: 1rem; color: #c9483f; }
+  .hint { font-size: 0.72rem; color: #888; line-height: 1.6; margin-top: 6px; }
+  ul.results { list-style: none; margin: 0; padding: 0; border-top: 1px solid #eee; }
+  ul.results li { border-bottom: 1px solid #eee; }
+  ul.results a { display: block; padding: 9px 4px; text-decoration: none; color: #2a5db0; font-size: 0.92rem; line-height: 1.4; word-break: break-all; }
+  ul.results a:hover { background: #f3f6fb; }
+  ul.results .parent { color: #999; font-size: 0.78rem; }
+  mark { background: #ffe58a; color: inherit; padding: 0 1px; border-radius: 2px; }
+  .more { margin-top: 10px; text-align: center; }
+  .empty { padding: 16px 4px; color: #888; font-size: 0.85rem; }
+  ul.linklist { margin: 0; padding-left: 1.2em; font-size: 0.9rem; line-height: 1.9; }
+  ul.linklist a { color: #2a5db0; }
+  ul.linklist .note { color: #888; font-size: 0.75rem; }
+  .meta { font-size: 0.7rem; color: #999; margin-top: 10px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #16161a; color: #eee; }
+    .panel { background: #1f1f24; border-color: #2b2b31; }
+    .panel .desc, .status { color: #aaa; }
+    .sub { color: #999; }
+    .controls select, .controls input[type="search"] { background: #16161a; border-color: #3a3a42; }
+    .btn { background: #2a2a31; border-color: #3a3a42; }
+    .btn:hover { background: #33333b; }
+    ul.results { border-top-color: #2b2b31; }
+    ul.results li { border-bottom-color: #2b2b31; }
+    ul.results a, ul.linklist a { color: #8fb1e6; }
+    ul.results a:hover { background: #26262d; }
+    mark { background: #6b5a12; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="links-title">リンク集</h1>
+  <div class="sub">よく使う外部サイトへのリンクと、サイト内のページを探すための検索です。</div>
+
+  <section class="panel" id="wiki-search">
+    <h2>wikiwiki ページ名検索</h2>
+    <div class="desc">
+      ページ名に検索語を含むページを一覧表示します（wikiwiki の lsx は URL 指定だと filter が効かないため、ここで絞り込みます）。
+      スペース区切りで AND、語の前に <code>-</code> を付けると除外。検索語は URL に残るので、そのままブックマーク・共有できます。
+    </div>
+    <div class="controls" id="wiki-search-controls">
+      <select id="wiki-select" aria-label="対象 wiki"></select>
+      <input type="search" id="wiki-query" placeholder="例: まとめ" autocomplete="off" enterkeyhint="search" aria-label="検索語">
+      <label class="chk"><input type="checkbox" id="wiki-sub"> サブページも含む</label>
+    </div>
+    <div class="status" id="wiki-status">
+      <span class="count" id="wiki-count"></span>
+      <span>
+        <button type="button" class="btn" id="wiki-copy">この検索の URL をコピー</button>
+        <a class="btn" id="wiki-lsx" target="_blank" rel="noopener">wiki で全ページ一覧</a>
+      </span>
+    </div>
+    <ul class="results" id="wiki-results"></ul>
+    <div class="more" id="wiki-more" hidden><button type="button" class="btn" id="wiki-more-btn"></button></div>
+    <div class="meta" id="wiki-meta"></div>
+  </section>
+
+  <section class="panel" id="link-list">
+    <h2>リンク</h2>
+    <ul class="linklist">
+      <li><a href="https://wikiwiki.jp/nijisanji/" target="_blank" rel="noopener">にじさんじ Wiki*</a></li>
+      <li><a href="links.html?wiki=nijisanji&amp;q=%E3%81%BE%E3%81%A8%E3%82%81">にじさんじ Wiki の「まとめ」ページ一覧</a> <span class="note">（上の検索の例）</span></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  var PAGE_SIZE = 500;
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = $("wiki-select"), q = $("wiki-query"), sub = $("wiki-sub");
+  var list = $("wiki-results"), count = $("wiki-count"), more = $("wiki-more"), moreBtn = $("wiki-more-btn");
+  var data = null, wiki = null, shown = PAGE_SIZE, timer = 0;
+
+  function norm(s) { return (s.normalize ? s.normalize("NFKC") : s).toLowerCase(); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pageUrl(base, title) { return base + title.split("/").map(encodeURIComponent).join("/"); }
+
+  function parseQuery(text) {
+    var inc = [], exc = [];
+    norm(text).split(/\s+/).forEach(function (w) {
+      if (!w) return;
+      if (w.charAt(0) === "-" && w.length > 1) exc.push(w.slice(1)); else inc.push(w);
+    });
+    return { inc: inc, exc: exc };
+  }
+
+  // 検索語に一致した部分を <mark> で囲む（NFKC で長さが変わる文字があればハイライトだけ諦める）
+  function highlight(text, words) {
+    var n = norm(text);
+    if (n.length !== text.length || !words.length) return esc(text);
+    var marks = new Array(text.length);
+    words.forEach(function (w) {
+      var i = n.indexOf(w);
+      while (i >= 0) { for (var k = i; k < i + w.length; k++) marks[k] = true; i = n.indexOf(w, i + w.length); }
+    });
+    var out = "", open = false;
+    for (var i = 0; i < text.length; i++) {
+      if (marks[i] && !open) { out += "<mark>"; open = true; }
+      if (!marks[i] && open) { out += "</mark>"; open = false; }
+      out += esc(text.charAt(i));
+    }
+    return out + (open ? "</mark>" : "");
+  }
+
+  function syncUrl() {
+    var p = new URLSearchParams();
+    p.set("wiki", wiki.key);
+    if (q.value.trim()) p.set("q", q.value.trim());
+    if (sub.checked) p.set("sub", "1");
+    history.replaceState(null, "", location.pathname + "?" + p.toString() + location.hash);
+  }
+
+  function render(resetPaging) {
+    if (!wiki) return;
+    if (resetPaging) shown = PAGE_SIZE;
+    var cond = parseQuery(q.value);
+    syncUrl();
+    if (!cond.inc.length && !cond.exc.length) {
+      count.textContent = "検索語を入れてください（全 " + wiki.pages.length.toLocaleString() + " ページ）";
+      list.innerHTML = ""; more.hidden = true; return;
+    }
+    var idx = [];
+    wiki.norm.forEach(function (n, i) {
+      if (!sub.checked && wiki.pages[i].indexOf("/") >= 0) return;
+      for (var a = 0; a < cond.inc.length; a++) if (n.indexOf(cond.inc[a]) < 0) return;
+      for (var b = 0; b < cond.exc.length; b++) if (n.indexOf(cond.exc[b]) >= 0) return;
+      idx.push(i);
+    });
+    var hits = idx.length, html = [];
+    idx.slice(0, shown).forEach(function (i) {
+      var t = wiki.pages[i];
+      var slash = t.lastIndexOf("/");
+      var label = slash >= 0
+        ? '<span class="parent">' + highlight(t.slice(0, slash + 1), cond.inc) + "</span>" + highlight(t.slice(slash + 1), cond.inc)
+        : highlight(t, cond.inc);
+      html.push('<li><a href="' + esc(pageUrl(wiki.base, t)) + '" target="_blank" rel="noopener">' + label + "</a></li>");
+    });
+    list.innerHTML = html.length ? html.join("") : '<li class="empty">該当するページはありません</li>';
+    count.innerHTML = "<strong>" + hits.toLocaleString() + "</strong> 件" + (sub.checked ? "（サブページ含む）" : "（第一階層のみ）");
+    more.hidden = hits <= shown;
+    moreBtn.textContent = "さらに表示（残り " + (hits - shown).toLocaleString() + " 件）";
+  }
+
+  function selectWiki(key) {
+    wiki = data.wikis.filter(function (w) { return w.key === key; })[0] || data.wikis[0];
+    if (!wiki.norm) wiki.norm = wiki.pages.map(norm);
+    sel.value = wiki.key;
+    $("wiki-lsx").href = wiki.base + "::cmd/lsx?depth=1";
+    $("wiki-meta").textContent = "ページ一覧の取得日時: " + (wiki.fetchedAt || "").replace("T", " ").slice(0, 16) + "（1日1回程度更新。それ以降に作られたページは出ません）";
+  }
+
+  function init() {
+    data = window.WIKIWIKI_PAGES;
+    if (!data || !data.wikis || !data.wikis.length) { count.textContent = "ページ一覧データを読み込めませんでした"; return; }
+    data.wikis.forEach(function (w) { var o = document.createElement("option"); o.value = w.key; o.textContent = w.name; sel.appendChild(o); });
+    var p = new URLSearchParams(location.search);
+    selectWiki(p.get("wiki"));
+    q.value = p.has("q") ? p.get("q") : "まとめ";
+    sub.checked = p.get("sub") === "1";
+    render(true);
+    q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { render(true); }, 150); });
+    sub.addEventListener("change", function () { render(true); });
+    sel.addEventListener("change", function () { selectWiki(sel.value); render(true); });
+    moreBtn.addEventListener("click", function () { shown += PAGE_SIZE; render(false); });
+    $("wiki-copy").addEventListener("click", function () {
+      var btn = this, done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = "この検索の URL をコピー"; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { done("コピーしました"); }, function () { done("コピーできませんでした"); });
+      else done("コピーできませんでした");
+    });
+  }
+
+  // データは1日単位でキャッシュを切り替える（古い一覧が残り続けないように）
+  var d = new Date(), v = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  var s = document.createElement("script");
+  s.src = "data/wikiwiki-pages.js?v=" + v;
+  s.onload = init;
+  s.onerror = function () { count.textContent = "ページ一覧データを読み込めませんでした"; };
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>
