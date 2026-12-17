@@ -341,3 +341,96 @@ button.pk-btn.outline { background: var(--pk-panel); }
   .pko-isl-btn .lbl { font-size: 0.55rem; }
   .pko-isl-btn .ring { width: 42px; height: 42px; border-width: 2px; padding: 2px; }
 }
+
+/* ── 配信アーカイブ（videos.html） ── */
+.pko-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.pko-guide .pko-panel { margin: 0; }
+.pko-guide h4 { margin: 0 0 8px; font-size: 0.85rem; font-weight: 800; }
+.pko-guide ul { margin: 0; padding-left: 1.2em; font-size: 0.76rem; line-height: 1.8; }
+.pko-guide code, .pko-code { font-family: ui-monospace, Consolas, monospace; font-size: 0.74rem; background: var(--pk-bg); border-radius: 4px; padding: 0 4px; }
+.pko-code-block { font-family: ui-monospace, Consolas, "BIZ UDGothic", monospace; font-size: 0.74rem; line-height: 1.75; background: #1f2433; color: #e8ebf3; border-radius: 10px; padding: 12px 14px; white-space: pre; overflow-x: auto; margin: 0; }
+.pko-code-block .c { color: #8f98b0; }
+.pko-code-block .tg { color: #ffd479; }
+.pko-code-block .ok { color: #7ee0a1; }
+.pko-code-block .st { color: #ff9ecb; }
+.pko-tagtbl { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.pko-tagtbl th, .pko-tagtbl td { border-bottom: 1px solid var(--pk-panel-border); padding: 5px 6px; text-align: left; vertical-align: top; }
+.pko-tagtbl th { font-size: 0.68rem; color: var(--pk-text-dim); }
+.pko-tagtbl td:first-child { white-space: nowrap; font-weight: 700; }
+.pko-copy { border: 1px solid var(--pk-panel-border); background: var(--pk-panel); color: var(--pk-text); border-radius: 999px; padding: 2px 9px; font-size: 0.66rem; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.pko-copy:hover { border-color: var(--pk-accent); color: var(--pk-accent); }
+.pko-copy.done { background: var(--pko-clear-bg); border-color: #bfe5cd; color: var(--pko-clear-text); }
+.pko-chlist { display: flex; flex-direction: column; gap: 10px; }
+.pko-chlist .sec { font-size: 0.74rem; font-weight: 800; margin-bottom: 4px; }
+.pko-chlist .row { display: flex; flex-wrap: wrap; gap: 5px; }
+.pko-chlist .row button { border: 1px solid var(--pk-panel-border); background: var(--pk-bg); border-radius: 8px; padding: 3px 8px; font-size: 0.68rem; cursor: pointer; font-family: inherit; color: var(--pk-text); text-align: left; }
+.pko-chlist .row button:hover { border-color: var(--pk-accent); }
+.pko-chlist .row button.done { background: var(--pko-clear-bg); border-color: #bfe5cd; }
+
+/* 動画カード */
+.pko-vids { display: flex; flex-direction: column; gap: 10px; }
+.pko-vid { display: grid; grid-template-columns: 56px 168px minmax(0, 1fr); gap: 14px; background: var(--pk-panel); border: 1px solid var(--pk-panel-border); border-radius: 12px; padding: 12px 14px; align-items: start; }
+.pko-vid.is-ex { opacity: 0.6; }
+.pko-vid .no { font-size: 1.35rem; font-weight: 900; color: var(--pk-accent); font-variant-numeric: tabular-nums; line-height: 1; padding-top: 4px; }
+.pko-vid .no small { display: block; font-size: 0.6rem; color: var(--pk-text-dim); font-weight: 700; margin-top: 4px; }
+.pko-vid .thumb { width: 168px; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; background: var(--pk-bg); display: block; }
+.pko-vid .meta { font-size: 0.68rem; color: var(--pk-text-dim); margin-bottom: 3px; }
+.pko-vid .cur { font-size: 0.78rem; color: var(--pk-text-dim); text-decoration: line-through; text-decoration-color: rgba(118,124,140,0.45); }
+.pko-vid .cur.same { text-decoration: none; }
+.pko-vid .new { font-size: 0.88rem; font-weight: 800; margin: 2px 0 6px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.pko-vid .new .lbl { font-size: 0.6rem; font-weight: 800; color: #fff; background: var(--pk-accent); border-radius: 999px; padding: 1px 7px; }
+.pko-vid .line { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; font-size: 0.7rem; margin-top: 4px; }
+.pko-vid .line > b { font-size: 0.66rem; color: var(--pk-text-dim); min-width: 4.5em; }
+.pko-issue { font-size: 0.62rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #fdecea; color: #a33a2c; border: 1px solid #f5c9c2; }
+.pko-issue.info { background: var(--pk-bg); color: var(--pk-text-dim); border-color: var(--pk-panel-border); }
+.pko-secb { font-size: 0.64rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--pko-active-bg); color: var(--pko-active-text); border: 1px solid var(--pk-accent-dim); }
+.pko-secb.guess { background: transparent; border-style: dashed; font-weight: 700; }
+.pko-secb.clear { background: var(--pko-clear-bg); color: var(--pko-clear-text); border-color: #bfe5cd; }
+.pko-vid details { margin-top: 6px; font-size: 0.7rem; }
+.pko-vid details summary { cursor: pointer; color: var(--pk-accent); font-weight: 700; }
+.pko-vid details ol { margin: 6px 0 0; padding-left: 1.4em; line-height: 1.8; }
+.pko-vid details a { color: var(--pk-accent); font-variant-numeric: tabular-nums; }
+.pko-vid .note { font-size: 0.68rem; color: var(--pk-text-dim); margin-top: 4px; }
+
+/* セクション別タイムライン */
+.pko-tl { display: flex; flex-direction: column; gap: 6px; }
+.pko-tl-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--pk-panel); border: 1px solid var(--pk-panel-border); }
+.pko-tl-row .nm { font-size: 0.76rem; font-weight: 800; }
+.pko-tl-row .vs { display: flex; flex-wrap: wrap; gap: 4px; }
+.pko-tl-row .vs a { font-size: 0.68rem; font-weight: 800; text-decoration: none; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--pk-accent-dim); background: var(--pko-active-bg); color: var(--pko-active-text); font-variant-numeric: tabular-nums; }
+.pko-tl-row .vs a.guess { background: transparent; border-style: dashed; }
+.pko-tl-row .vs a.clear { background: var(--pko-clear-bg); border-color: #bfe5cd; color: var(--pko-clear-text); }
+.pko-tl-row .empty { font-size: 0.68rem; color: var(--pk-text-dim); }
+
+@media (max-width: 760px) {
+  .pko-guide { grid-template-columns: minmax(0, 1fr); }
+  .pko-guide .pko-panel { min-width: 0; padding: 12px; }
+  .pko-vid { grid-template-columns: 44px minmax(0, 1fr); }
+  .pko-vid .thumb-link { display: none; }
+  .pko-tl-row { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* 配信アーカイブ: 本編/番外編 */
+.pko-vgroup { display: flex; flex-direction: column; gap: 6px; }
+.pko-vsides { display: flex; flex-direction: column; gap: 6px; margin-left: 44px; padding-left: 12px; border-left: 3px solid var(--pk-panel-border); }
+.pko-vid.is-side { padding: 8px 12px; grid-template-columns: 56px 112px minmax(0, 1fr); background: #fafbfd; }
+.pko-vid.is-side .no { font-size: 1rem; color: var(--pk-text-dim); }
+.pko-vid.is-side .thumb { width: 112px; }
+.pko-vid.is-side .new { font-size: 0.8rem; }
+.pko-kind { font-size: 0.6rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+.pko-kind.main { background: var(--pk-accent); color: #fff; }
+.pko-kind.side { background: var(--pk-bg); color: var(--pk-text-dim); border: 1px solid var(--pk-panel-border); }
+.pko-vid .why { color: var(--pk-text-dim); font-size: 0.62rem; margin-left: 4px; }
+.pko-issue.warn { background: #fff3cd; color: #8a6100; border-color: #f2dc9b; }
+.pko-track { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 4px; background: var(--pk-panel); border: 1px solid var(--pk-panel-border); border-radius: 12px; padding: 14px; }
+.pko-track-g { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pko-track-main { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; text-decoration: none; box-sizing: border-box; }
+.pko-track-sides { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.pko-track-side { width: 12px; height: 12px; border-radius: 50%; display: block; box-sizing: border-box; }
+.pko-track-arrow { color: var(--pk-text-dim); font-weight: 800; line-height: 34px; }
+.pko-track-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 0.66rem; color: var(--pk-text-dim); }
+.pko-track-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+@media (max-width: 760px) {
+  .pko-vsides { margin-left: 10px; padding-left: 8px; }
+  .pko-vid.is-side { grid-template-columns: 44px minmax(0, 1fr); }
+}
