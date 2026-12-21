@@ -1,0 +1,46 @@
+# にじさんじ「最近の活動」（nijisanji/activity.html のデータ data/nijisanji-activity.js）を自動更新する。2026-12-21
+# スクリプトの正本は F:\運用\mobile-hub\scrape\04_fetch_nijisanji_activity.py（build.ps1 が _updater/ にコピー）。
+# 起動: 30分ごと（GitHub の混雑で数分〜十数分遅れることがある）＋「今すぐ更新」ボタン（Worker → workflow_dispatch）＋手動
+name: nijisanji-activity
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nijisanji-activity
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: yt-dlp を入れる
+        run: pip install -U yt-dlp
+      - name: 最近の活動を取得
+        run: >-
+          python _updater/04_fetch_nijisanji_activity.py
+          --roster data/nijisanji-roster.js
+          --out data/nijisanji-activity.js
+          --cache _updater/cache/nijisanji-channels.json
+      - name: commit と push（データだけ）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nijisanji-activity.js _updater/cache/nijisanji-channels.json
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -q -m "nijisanji: 最近の活動を自動更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
