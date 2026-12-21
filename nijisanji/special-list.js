@@ -4,8 +4,10 @@
  * データ: cfg.dataUrl（scrape/07。全期間・週1回）＋ ../data/nijisanji-activity.js（最近の活動。30分ごと。新しいものを先に拾う）
  * 判定: cfg.judge(it, c, t) が "yes"（一覧に出す）か "cand"（確認が必要な候補）を返す。拾う語は cfg.pick
  * 手直し: 整理データ classify（curation-store.js）の videos[動画ID][cfg.field] = true（入れる）／false（違う）
- * ライバー: 件数の少ない順。複数選べる（何も選ばない＝全員）。cfg.hideUpTo 件以下の人は最初は隠す（0 なら隠さない）
- * URL: ?l=slug1,slug2&all=1&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
+ * ライバー: 件数の多い順（ライバー以外の絞り込みを反映した件数）。複数選べる（何も選ばない＝全員）。cfg.hideUpTo 件以下の人は最初は隠す（0 なら隠さない）
+ * 各ボタンの件数は、そのボタン以外の絞り込みを掛けた結果で数える（2026-12-22 ユーザー指示）
+ * cfg.collab: ソロ／コラボの切り替えを出す（カラオケ）
+ * URL: ?l=slug1,slug2&all=1&tag=…&m=only|none&co=solo|collab&y=2025&q=…&sort=new|old|long
  * 必要な要素の id は ASMR・カラオケ共通で sp-*（asmr.html・karaoke.html を参照）
  */
 (function () {
@@ -21,7 +23,7 @@
   function start(cfg) {
     var S = window.OshiStore, C = window.NijiCuration, NC = window.NijiClassify, $ = function (id) { return document.getElementById(id); };
     var cur = { data: {}, rev: "" }, all = [], D = null, A = null, slugsAll = [];
-    var st = { ls: [], all: false, tag: "", m: "", y: "", q: "", sort: "new" }, curating = false, showOff = false;
+    var st = { ls: [], all: false, tag: "", m: "", y: "", q: "", co: "", sort: "new" }, curating = false, showOff = false;
 
     function judge(x) {  // "yes" | "cand" | "off"（候補を「違う」にしたもの）| null（対象外）
       var it = x.it, v = (cur.data.videos || {})[it.id] || {}, t = it.title.normalize("NFKC");
@@ -29,6 +31,22 @@
       if (v[cfg.field] === false) return "off";
       if (!cfg.pick.test(t)) return null;
       return cfg.judge(it, x.c, t, v);
+    }
+    // コラボ判定（cfg.collab）: 自分以外のライバー名・ユニット名（3文字以上）がタイトルにある、または「コラボ」「with」などの語。
+    // 手直しは videos[id].collab = true / false
+    var CO_KW = /コラボ|collab|w\/|with|×|＆|&|リレー|合同|一緒に|デュエット|duet/i, coNames = null;
+    function collabOf(x) {
+      var v = (cur.data.videos || {})[x.it.id] || {};
+      if (v.collab === true || v.collab === false) return v.collab;
+      if (!coNames) {
+        coNames = []; var R = S.roster() || {};
+        (R.livers || []).forEach(function (l) { [l.name, l.enName].forEach(function (n) { var k = n && NC.norm(n); if (k && k.length >= 3) coNames.push([k, l.slug]); }); });
+        (R.units || []).forEach(function (u) { var k = NC.norm(u.name || ""); if ((u.members || []).length > 1 && k.length >= 3) coNames.push([k, ""]); });
+      }
+      var t = x.it.title.normalize("NFKC"), n = NC.norm(t);
+      if (CO_KW.test(t)) return true;
+      for (var i = 0; i < coNames.length; i++) if (coNames[i][1] !== x.slug && n.indexOf(coNames[i][0]) >= 0) return true;
+      return false;
     }
     function tagsOf(t) { t = t.normalize("NFKC"); return cfg.tags.filter(function (x) { return x[1].test(t); }).map(function (x) { return x[0]; }); }
 
@@ -50,51 +68,70 @@
     function judged() {
       return all.map(function (x) {
         x.c = NC.applyCuration(NC.classify(x.it, x.l), x.it, cur.data);
-        x.j = judge(x); x.tags = tagsOf(x.it.title); return x;
+        x.j = judge(x); x.tags = tagsOf(x.it.title); x.co = cfg.collab ? collabOf(x) : false; return x;
       }).filter(function (x) { return x.j; });
     }
 
+    // 絞り込みの条件。skip の条件だけは無視する（各ボタンの件数を「ほかの条件で絞った結果」で数えるため）
+    function pass(x, skip, pool) {
+      if (skip !== "l" && pool.indexOf(x.slug) < 0) return false;
+      if (skip !== "m" && st.m === "only" && !x.it.members) return false;
+      if (skip !== "m" && st.m === "none" && x.it.members) return false;
+      if (skip !== "co" && st.co === "solo" && x.co) return false;
+      if (skip !== "co" && st.co === "collab" && !x.co) return false;
+      if (skip !== "y" && st.y && String(new Date(x.it.ts * 1000).getFullYear()) !== st.y) return false;
+      if (skip !== "tag" && st.tag && x.tags.indexOf(st.tag) < 0) return false;
+      if (skip !== "q" && st.qn && NC.norm(x.it.title).indexOf(st.qn) < 0) return false;
+      return true;
+    }
+    function filtering() { return !!(st.m || st.co || st.y || st.tag || st.qn); }
     function render() {
       var xs = judged(), yes = xs.filter(function (x) { return x.j === "yes"; }), now = Date.now() / 1000;
-      // ライバー（件数の少ない順。同数は名簿の順）
-      var byL = {}; slugsAll.forEach(function (s) { byL[s] = 0; }); yes.forEach(function (x) { byL[x.slug] = (byL[x.slug] || 0) + 1; });
+      st.qn = NC.norm(st.q);
+      // ライバー: 隠すかどうかは全件数で、並びと表示の件数はライバー以外の条件で絞った件数（多い順。同数は全件数→名簿の順）
+      var tot = {}, byL = {};
+      slugsAll.forEach(function (s) { tot[s] = 0; byL[s] = 0; });
+      yes.forEach(function (x) { tot[x.slug] = (tot[x.slug] || 0) + 1; if (pass(x, "l", slugsAll)) byL[x.slug] = (byL[x.slug] || 0) + 1; });
       var order = slugsAll.filter(function (s) { return S.liver(s); }).map(function (s, i) { return [s, i]; })
-        .sort(function (a, b) { return byL[a[0]] - byL[b[0]] || a[1] - b[1]; }).map(function (a) { return a[0]; });
-      var few = cfg.hideUpTo > 0 ? order.filter(function (s) { return byL[s] <= cfg.hideUpTo; }) : [];
+        .sort(function (a, b) { return byL[b[0]] - byL[a[0]] || tot[b[0]] - tot[a[0]] || a[1] - b[1]; }).map(function (a) { return a[0]; });
+      var few = cfg.hideUpTo > 0 ? order.filter(function (s) { return tot[s] <= cfg.hideUpTo; }) : [];
       var shown = order.filter(function (s) { return st.all || few.indexOf(s) < 0 || st.ls.indexOf(s) >= 0; });
       var pool = st.ls.length ? st.ls : shown;  // 何も選んでいない＝表示中のライバー全員
-      var inL = yes.filter(function (x) { return pool.indexOf(x.slug) >= 0; });
-      $("sp-livers").innerHTML = '<button class="all" data-l="" aria-pressed="' + (!st.ls.length) + '">すべて <span class="n">' +
-        yes.filter(function (x) { return shown.indexOf(x.slug) >= 0; }).length + "</span></button>" +
+      var allN = 0; shown.forEach(function (s) { allN += byL[s]; });
+      $("sp-livers").innerHTML = '<button class="all" data-l="" aria-pressed="' + (!st.ls.length) + '">すべて <span class="n">' + allN + "</span></button>" +
         shown.map(function (slug) {
           var l = S.liver(slug);
           return '<button data-l="' + esc(slug) + '" aria-pressed="' + (st.ls.indexOf(slug) >= 0) + '" class="' + (byL[slug] ? "" : "zero") + '" style="--c:' + esc(l.color || "#444") + '">' +
             (l.face ? '<img src="' + esc(S.img(l.face, 64)) + '" alt="">' : '<span class="ini">' + esc(l.name.charAt(0)) + "</span>") +
             esc(l.name) + ' <span class="n">' + byL[slug] + "</span></button>";
         }).join("") +
-        (few.length ? '<button class="more" data-more="1">' + (st.all ? cfg.hideUpTo + " 件以下の人を隠す" : "ほか " + few.filter(function (s) { return shown.indexOf(s) < 0; }).length + " 人（" + cfg.hideUpTo + " 件以下）を表示") + "</button>" : "");
-      $("sp-livers-hint").textContent = "件数の少ない順。押すと絞り込み（複数選べます）" + (st.ls.length ? "・選択中 " + st.ls.length + " 人" : "");
-      // 年
-      var years = {}; inL.forEach(function (x) { years[new Date(x.it.ts * 1000).getFullYear()] = 1; });
-      $("sp-year").innerHTML = '<option value="">すべての年</option>' + Object.keys(years).sort().reverse().map(function (y) { return '<option value="' + y + '"' + (y === st.y ? " selected" : "") + ">" + y + "年</option>"; }).join("");
-      // 種類
-      var tc = {}; inL.forEach(function (x) { x.tags.forEach(function (t) { tc[t] = (tc[t] || 0) + 1; }); });
-      $("sp-tags").innerHTML = cfg.tags.filter(function (t) { return tc[t[0]]; }).map(function (t) {
-        return '<button data-t="' + esc(t[0]) + '" aria-pressed="' + (st.tag === t[0]) + '">' + esc(t[0]) + '<span class="n">' + tc[t[0]] + "</span></button>";
+        (few.length ? '<button class="more" data-more="1">' + (st.all ? cfg.hideUpTo + " 件以下の人を隠す" : "ほか " + few.filter(function (s) { return shown.indexOf(s) < 0; }).length + " 人（全部で " + cfg.hideUpTo + " 件以下）を表示") + "</button>" : "");
+      $("sp-livers-hint").textContent = "件数の多い順。押すと絞り込み（複数選べます）" + (st.ls.length ? "・選択中 " + st.ls.length + " 人" : "") + (filtering() ? "・件数は今の絞り込みでの数" : "");
+      // 年（年以外の条件で絞った件数つき）
+      var yc = {}; yes.forEach(function (x) { if (pass(x, "y", pool)) { var y = new Date(x.it.ts * 1000).getFullYear(); yc[y] = (yc[y] || 0) + 1; } });
+      var yAll = 0; Object.keys(yc).forEach(function (y) { yAll += yc[y]; });
+      $("sp-year").innerHTML = '<option value="">すべての年（' + yAll + "）</option>" + Object.keys(yc).sort().reverse().map(function (y) { return '<option value="' + y + '"' + (y === st.y ? " selected" : "") + ">" + y + "年（" + yc[y] + "）</option>"; }).join("") +
+        (st.y && !yc[st.y] ? '<option value="' + esc(st.y) + '" selected>' + esc(st.y) + "年（0）</option>" : "");
+      // メン限・ソロ/コラボ（それぞれ自分以外の条件で絞った件数）
+      function segCount(id, dim, tests) {
+        Array.prototype.forEach.call($(id).querySelectorAll("button"), function (b) {
+          var n = 0, f = tests[b.dataset.v]; yes.forEach(function (x) { if (pass(x, dim, pool) && f(x)) n++; });
+          var e = b.querySelector(".n") || b.appendChild(document.createElement("span")); e.className = "n"; e.textContent = " " + n;
+        });
+      }
+      segCount("sp-members", "m", { "": function () { return true; }, only: function (x) { return x.it.members; }, none: function (x) { return !x.it.members; } });
+      if (cfg.collab) segCount("sp-collab", "co", { "": function () { return true; }, solo: function (x) { return !x.co; }, collab: function (x) { return x.co; } });
+      // 種類（種類以外の条件で絞った件数）
+      var tc = {}; yes.forEach(function (x) { if (pass(x, "tag", pool)) x.tags.forEach(function (t) { tc[t] = (tc[t] || 0) + 1; }); });
+      $("sp-tags").innerHTML = cfg.tags.filter(function (t) { return tc[t[0]] || st.tag === t[0]; }).map(function (t) {
+        return '<button data-t="' + esc(t[0]) + '" aria-pressed="' + (st.tag === t[0]) + '">' + esc(t[0]) + '<span class="n">' + (tc[t[0]] || 0) + "</span></button>";
       }).join("");
-      // 絞り込み（並びは日付順のまま。ライバーで分けない）
-      var q = NC.norm(st.q);
-      var list = inL.filter(function (x) {
-        if (st.m === "only" && !x.it.members) return false;
-        if (st.m === "none" && x.it.members) return false;
-        if (st.y && String(new Date(x.it.ts * 1000).getFullYear()) !== st.y) return false;
-        if (st.tag && x.tags.indexOf(st.tag) < 0) return false;
-        if (q && NC.norm(x.it.title).indexOf(q) < 0) return false;
-        return true;
-      });
+      // 一覧（並びは日付順のまま。ライバーで分けない）
+      var list = yes.filter(function (x) { return pass(x, "", pool); });
       list.sort(st.sort === "old" ? function (a, b) { return a.it.ts - b.it.ts; } : st.sort === "long" ? function (a, b) { return (b.it.dur || 0) - (a.it.dur || 0); } : function (a, b) { return b.it.ts - a.it.ts; });
       var sec = list.reduce(function (a, x) { return a + (x.it.dur || 0); }, 0);
-      $("sp-count").textContent = yes.length + " 件・" + order.length + " 人";
+      var people = {}; list.forEach(function (x) { people[x.slug] = 1; });
+      $("sp-count").textContent = (filtering() || st.ls.length ? list.length + " / " + yes.length + " 件・" + Object.keys(people).length + " 人" : yes.length + " 件・" + order.length + " 人");
       $("sp-sum").textContent = list.length + " 件・計 " + Math.round(sec / 3600) + " 時間";
       $("sp-list").innerHTML = list.length ? '<div class="grid" id="sp-grid">' + list.map(function (x) { return card(x, now); }).join("") + "</div>" : '<div class="empty">条件に合う' + esc(cfg.label) + "はありません。</div>";
       renderCand(xs, pool);
@@ -106,11 +143,12 @@
         (now - it.ts < 14 * 86400 ? '<span class="new">NEW</span>' : "") + (it.dur ? '<span class="du">' + dur(it.dur) + "</span>" : "") + "</div>" +
         '<div class="tx"><span class="t">' + esc(it.title) + "</span>" +
         '<span class="s">' + (l && l.face ? '<img src="' + esc(S.img(l.face, 40)) + '" alt="">' : "") + esc(l ? l.name : x.slug) + "・" + ymd(it.ts, it.approx) +
-        x.tags.slice(0, 3).map(function (t) { return '<span class="tg">' + esc(t) + "</span>"; }).join("") + "</span></div></a>" +
-        '<div class="ops"><button class="no" data-act="no">' + esc(cfg.label) + "ではない</button></div></article>";
+        (cfg.collab && x.co ? '<span class="tg co">コラボ</span>' : "") + x.tags.slice(0, 3).map(function (t) { return '<span class="tg">' + esc(t) + "</span>"; }).join("") + "</span></div></a>" +
+        '<div class="ops"><button class="no" data-act="no">' + esc(cfg.label) + "ではない</button>" +
+        (cfg.collab ? '<button data-act="co">' + (x.co ? "ソロにする" : "コラボにする") + "</button>" : "") + "</div></article>";
     }
     function renderCand(xs, pool) {
-      var mine = xs.filter(function (x) { return pool.indexOf(x.slug) >= 0; });
+      var mine = xs.filter(function (x) { return pass(x, "", pool); });
       var cand = mine.filter(function (x) { return x.j === "cand" || (showOff && x.j === "off"); }).sort(function (a, b) { return b.it.ts - a.it.ts; });
       $("sp-cand-n").textContent = mine.filter(function (x) { return x.j === "cand"; }).length + " 件";
       $("sp-cand-list").innerHTML = cand.map(function (x) {
@@ -123,13 +161,14 @@
 
     // ── 保存（整理データ classify の videos[id][cfg.field]）──
     function saveMsg(t, ng) { var e = $("sp-save"); e.textContent = t; e.className = "save" + (ng ? " ng" : ""); }
-    function setFlag(ids, v) {
+    function setFlag(ids, v, field) {
+      field = field || cfg.field;
       saveMsg("保存中…");
       return C.update("classify", function (d) {
         d.videos = d.videos || {};
         ids.forEach(function (id) {
           var e = d.videos[id] || {};
-          if (v === null) delete e[cfg.field]; else e[cfg.field] = v;
+          if (v === null) delete e[field]; else e[field] = v;
           if (Object.keys(e).length) d.videos[id] = e; else delete d.videos[id];
         });
       }, cur).then(function (r) {
@@ -142,7 +181,7 @@
     // ── 操作 ──
     function syncUrl() {
       var p = new URLSearchParams();
-      if (st.ls.length) p.set("l", st.ls.join(",")); if (st.all) p.set("all", "1"); if (st.tag) p.set("tag", st.tag); if (st.m) p.set("m", st.m);
+      if (st.ls.length) p.set("l", st.ls.join(",")); if (st.all) p.set("all", "1"); if (st.tag) p.set("tag", st.tag); if (st.m) p.set("m", st.m); if (st.co) p.set("co", st.co);
       if (st.y) p.set("y", st.y); if (st.q) p.set("q", st.q); if (st.sort !== "new") p.set("sort", st.sort);
       history.replaceState(null, "", p.toString() ? "?" + p.toString() : location.pathname);
     }
@@ -153,9 +192,10 @@
       if (b.dataset.more) { st.all = !st.all; return upd(); }  // 隠していても選択中の人は出したまま
       var s = b.dataset.l;
       if (!s) st.ls = []; else { var i = st.ls.indexOf(s); if (i >= 0) st.ls.splice(i, 1); else st.ls.push(s); }
-      st.y = ""; upd();
+      upd();
     });
     $("sp-tags").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.tag = st.tag === b.dataset.t ? "" : b.dataset.t; upd(); });
+    if (cfg.collab) $("sp-collab").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.co = b.dataset.v; setSeg("sp-collab", st.co); upd(); });
     $("sp-members").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.m = b.dataset.v; setSeg("sp-members", st.m); upd(); });
     $("sp-year").addEventListener("change", function () { st.y = this.value; upd(); });
     $("sp-sort").addEventListener("change", function () { st.sort = this.value; upd(); });
@@ -163,7 +203,9 @@
     $("sp-curate").addEventListener("click", function () { curating = !curating; this.setAttribute("aria-pressed", String(curating)); document.body.classList.toggle("is-curating", curating); });
     $("sp-list").addEventListener("click", function (e) {
       var b = e.target.closest("button[data-act]"); if (!b) return; e.preventDefault();
-      setFlag([b.closest("[data-id]").dataset.id], false);
+      var id = b.closest("[data-id]").dataset.id;
+      if (b.dataset.act === "co") { var x = all.filter(function (y) { return y.it.id === id; })[0]; setFlag([id], !(x && x.co), "collab"); return; }
+      setFlag([id], false);
     });
     $("sp-cand-toggle").addEventListener("click", function () { var c = $("sp-cand"); c.hidden = !c.hidden; this.textContent = c.hidden ? "表示する" : "隠す"; });
     $("sp-cand-list").addEventListener("click", function (e) {
@@ -182,7 +224,8 @@
     st.ls = (q.get("l") || "").split(",").filter(Boolean); st.all = q.get("all") === "1"; st.tag = q.get("tag") || "";
     st.m = ["only", "none"].indexOf(q.get("m")) >= 0 ? q.get("m") : ""; st.y = q.get("y") || ""; st.q = q.get("q") || "";
     st.sort = ["old", "long"].indexOf(q.get("sort")) >= 0 ? q.get("sort") : "new";
-    $("sp-q").value = st.q; $("sp-sort").value = st.sort; setSeg("sp-members", st.m);
+    st.co = cfg.collab && ["solo", "collab"].indexOf(q.get("co")) >= 0 ? q.get("co") : "";
+    $("sp-q").value = st.q; $("sp-sort").value = st.sort; setSeg("sp-members", st.m); if (cfg.collab) setSeg("sp-collab", st.co);
     var v = Math.floor(Date.now() / 300000);
     S.loadRoster(function () {
       Promise.all([loadScript(cfg.dataUrl + "?v=" + v), loadScript("../data/nijisanji-activity.js?v=" + v)]).then(function () {

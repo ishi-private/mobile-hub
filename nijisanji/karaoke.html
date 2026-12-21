@@ -9,9 +9,9 @@
   データ: ../data/nijisanji-karaoke.js（scrape/07。週1回）＋最近の活動。判定は下の cfg.judge、手直しは整理データ classify の videos[id].karaoke。
   ライバーは隠さない（ユーザー指示）。
   共通部分は special-list.js（判定以外の画面の動き）・special-list.css（見た目）。ASMR とカラオケで同じものを使う。
-  URL: karaoke.html?l=slug1,slug2&all=1&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
+  URL: karaoke.html?l=slug1,slug2&all=1&co=solo|collab&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
 -->
-<link rel="stylesheet" href="special-list.css?v=20261222d">
+<link rel="stylesheet" href="special-list.css?v=20261222e">
 <style>
   :root { --glow: #3a1d3c; --accent: #ff7eb6; --accent2: #ffb86b; --card2: #2c1f38; }
 </style>
@@ -36,6 +36,7 @@
   <p class="livers-hint" id="sp-livers-hint"></p>
 
   <div class="bar" id="sp-bar">
+    <div class="seg" id="sp-collab"><button data-v="">ソロ・コラボ</button><button data-v="solo">ソロ</button><button data-v="collab">コラボ</button></div>
     <div class="seg" id="sp-members"><button data-v="">すべて</button><button data-v="only">🔒 メン限</button><button data-v="none">メン限以外</button></div>
     <select id="sp-year" aria-label="年"><option value="">すべての年</option></select>
     <select id="sp-sort" aria-label="並べ替え"><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option></select>
@@ -67,15 +68,16 @@
   </div>
 </div>
 
-<script src="oshi-store.js?v=20261222d"></script>
-<script src="classify.js?v=20261222d"></script>
-<script src="curation-store.js?v=20261222d"></script>
-<script src="special-list.js?v=20261222d"></script>
+<script src="oshi-store.js?v=20261222e"></script>
+<script src="classify.js?v=20261222e"></script>
+<script src="curation-store.js?v=20261222e"></script>
+<script src="special-list.js?v=20261222e"></script>
 <script>
 // カラオケ（歌枠）の判定・種類（2026-12-22）。配信だけ（動画タブの歌ってみたは対象外）
 SpecialList.start({
   label: "カラオケ", field: "karaoke", dataUrl: "../data/nijisanji-karaoke.js", dataVar: "NIJISANJI_KARAOKE", tabs: ["live"],
   hideUpTo: 0,  // 隠さない（ユーザー指示）
+  collab: true,  // ソロ／コラボを切り替えられるようにする（ユーザー指示）
   pick: /歌枠|うた枠|うたわく|カラオケ|karaoke|singing|\bsing\b|歌配信|お歌|【歌】|歌雑談|歌謡曲|歌リレー|歌うよ|歌います|歌う配信|歌ってく|歌っていく|弾き語り|アカペラ|uta ?waku/i,
   judge: function (it, c, t, v) {
     if (v.kind === "歌枠") return "yes";
@@ -87,7 +89,7 @@ SpecialList.start({
   },
   tags: [
     ["耐久", /耐久|まで歌|まで終われない|目標|endurance/i], ["リクエスト", /リクエスト|request|リク/i], ["アニソン", /アニソン|anime ?song/i],
-    ["ボカロ", /ボカロ|vocaloid/i], ["誕生日・記念", /誕生日|生誕|記念|周年|birthday|anniversary|万人/i], ["コラボ", /コラボ|collab|w\/|with|×|リレー|合同/i],
+    ["ボカロ", /ボカロ|vocaloid/i], ["誕生日・記念", /誕生日|生誕|記念|周年|birthday|anniversary|万人/i], ["リレー・企画", /リレー|合同|企画|祭/i],
     ["3D・オフ", /3d|オフ|スタジオ/i], ["弾き語り・アカペラ", /弾き語り|ギター|ピアノ|アカペラ|acapella/i], ["英語・洋楽", /english|洋楽|en ?song|英語/i],
     ["懐メロ", /昭和|平成|懐メロ|年代/i], ["初見・練習", /初見|練習|はじめて|初めて/i], ["雑談まじり", /雑談|おしゃべり|chat/i]
   ]
