@@ -2,6 +2,7 @@
 # 2026-12-22 作成（当初は推しライバーの ASMR だけ・毎日 → 同日ユーザー指示で推しユニットのメンバーも対象・カラオケも追加・週1回に）。
 # 推しユニットのメンバー全員＋推しライバーのチャンネルを全期間見直すので時間がかかる（1回の全件取得から両方を作る）。
 # 新しい配信は「最近の活動」の30分ごとの更新でページに先に出る。
+# 動画1本ずつの正確な日時はここでは取らない（GitHub のサーバーからは YouTube に拒否される。2026-12-22）。過去分は PC で取って cache に入れる。
 # スクリプトの正本は F:\運用\mobile-hub\scrape\07_fetch_oshi_asmr_karaoke.py（build.ps1 が _updater/ にコピー。04 を読み込むので同じフォルダ）。
 name: nijisanji-asmr-karaoke
 
@@ -34,6 +35,7 @@ jobs:
           --roster data/nijisanji-roster.js
           --out-dir data
           --cache _updater/cache
+          --max-exact 0
       - name: commit と push（データだけ）
         run: |
           git config user.name "github-actions[bot]"

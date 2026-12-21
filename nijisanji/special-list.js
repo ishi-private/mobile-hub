@@ -12,7 +12,9 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function th(id) { return "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; }
   function yt(id) { return "https://www.youtube.com/watch?v=" + id; }
-  function ymd(ts, approx) { var d = new Date(ts * 1000); return approx ? d.getFullYear() + "/" + (d.getMonth() + 1) + "頃" : d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); }
+  // 概算の日付: 「◯日前」から出したもの（ここ45日）は日単位で合っているので月日まで、それより前は月まで
+  function ymd(ts, approx) { var d = new Date(ts * 1000), ymd_ = d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate();
+    return !approx ? ymd_ : Date.now() / 1000 - ts < 45 * 86400 ? ymd_ + "頃" : d.getFullYear() + "/" + (d.getMonth() + 1) + "頃"; }
   function dur(s) { if (!s) return ""; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ":" + ("0" + m).slice(-2) : m + "分"; }
   function loadScript(src) { return new Promise(function (ok) { var s = document.createElement("script"); s.src = src; s.onload = s.onerror = ok; document.head.appendChild(s); }); }
 

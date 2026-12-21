@@ -7,7 +7,8 @@ mobile-hub nijisanji/asmr.html・karaoke.html 用（2026-12-22。当初は推し
 - 抜き出し: タイトルに ASMR らしい語／歌枠らしい語があるもの（広めに拾う。本当にそうか・候補かはページ側で判定し、手直しは整理データ）。
   カラオケは配信（/streams）だけ（動画タブの歌ってみたは別物）
 - 正確な公開日時: 抜き出したものだけ1件ずつ yt-dlp で取り cache（video-times.json）に保存。1回 --max-exact 件まで、残りは次回
-  （メン限は取れないので概算のまま）
+  （メン限は取れないので概算のまま）。**GitHub Actions のサーバーからは1件ずつの取得が拒否される**（2026-12-22、300件すべて失敗）ので
+  Actions では --max-exact 0。過去分は PC で取る。新しいものは「◯日前」からの日単位の概算で足りる
 - GitHub Actions（deploy/.github/workflows/nijisanji-asmr-karaoke.yml、正本 templates/updater/）が週に1回実行する
   （2026-12-22 ユーザー指示: 対象が増えたときの YouTube 側の制限を避けるため週1回。チャンネルごとに --wait 秒空ける）。
   build.ps1 が deploy/_updater/ にコピーする（04 と同じフォルダに置くこと: targets() などを 04 から読み込む）
@@ -139,11 +140,19 @@ def main():
     for k in THEMES:
         for rec in res[k].values():
             for it in rec["items"]:
-                if it["id"] not in times and not it["members"] and it["id"] not in seen:
+                if not times.get(it["id"]) and not it["members"] and it["id"] not in seen:
                     seen.add(it["id"]); todo.append(it)
     todo.sort(key=lambda it: -it["ts"])
+    fails = 0
     for n, it in enumerate(todo[:args.max_exact]):
-        times[it["id"]] = exact_time(it["id"]) or 0
+        ts = exact_time(it["id"])
+        if ts:
+            times[it["id"]], fails = ts, 0
+        else:  # 失敗は記録しない（次回また試す）。続けて失敗するなら拒否されているので止める
+            fails += 1
+            if fails >= 5:
+                print("[warn] 正確な日時の取得が5回続けて失敗したので止める（YouTube に拒否されている可能性）", file=sys.stderr)
+                break
         if n % 50 == 49:
             times_path.write_text(json.dumps(times, ensure_ascii=False, indent=0), encoding="utf-8")
             print(f"[time] {n + 1}/{min(len(todo), args.max_exact)}", flush=True)
