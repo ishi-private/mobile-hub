@@ -31,8 +31,27 @@
     return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, ms); })]);
   }
 
+  // 既定値に後から足した推しを、保存済みの端末・クラウドにも1回だけ足す（後で外したら再び足さない。2026-12-21〜）
+  var MIGRATIONS = [{ key: "2026-12-21-rindou-sakura", livers: ["mikoto-rindou", "ritsuki-sakura"] }];
+  var MIG_KEY = "nijisanji-oshi-migrations";
+  function migrate(r) {
+    if (r.source === "default") return r;  // 既定値ならもう入っている
+    var done; try { done = JSON.parse(localStorage.getItem(MIG_KEY) || "{}"); } catch (e) { done = {}; }
+    var changed = false;
+    MIGRATIONS.forEach(function (m) {
+      if (done[m.key]) return;
+      (m.livers || []).forEach(function (sl) { if (r.livers.indexOf(sl) < 0) { r.livers.push(sl); changed = true; } });
+      (m.units || []).forEach(function (u) { if (r.units.indexOf(u) < 0) { r.units.push(u); changed = true; } });
+      done[m.key] = 1;
+    });
+    try { localStorage.setItem(MIG_KEY, JSON.stringify(done)); } catch (e) { /* 無視 */ }
+    if (changed) save({ units: r.units, livers: r.livers });  // 端末とクラウドに書き戻す（クラウドに繋がらなければ端末だけ）
+    return r;
+  }
+
   /** @returns Promise<{units, livers, updatedAt, source: "cloud"|"local"|"default", cloudOk: boolean}> */
-  function load() {
+  function load() { return loadRaw().then(migrate); }
+  function loadRaw() {
     return withTimeout(fetch(SYNC_URL, { cache: "no-store" }), 6000).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
