@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>画像集｜にじさんじ｜mobile-hub</title>
+<!--
+  にじさんじ ライバー画像集（2026-12-22。ユーザー指示「表示するライバー画像は画像集からランダム表示、画像集は mobile-hub のにじさんじページに」）。
+  画像集 = 公式画像（../data/nijisanji-gallery.js。scrape/09 が公式の個別ページから顔・全身を集める。上半身 cropped は2026-12時点で公式に無いが、出てきたら入る）
+         ＋ 自分で追加した画像 − 外した画像（クラウドの整理データ part=gallery: { added: {slug: [{url, addedAt}]}, hidden: {URL: true} }）
+  使うところ: My Blocker（F:\Tools\Chrome\my-blocker 0.4.3〜）の YouTube 広告の覆い。動画のライバーごとに、ここに出ている画像からランダムに1枚。
+    拡張は公開版の data/nijisanji-gallery.js とクラウドの整理データを6時間ごとに読み直す。
+  画像は公式の配信元（images.microcms-assets.io）や追加した URL を直接表示（ホットリンク）。ダウンロード・再配布はしない。
+  URL: gallery.html?all=1（全員）&l=slug（1人だけ）&q=…
+-->
+<style>
+  :root { color-scheme: dark; --bg: #0d0e1a; --ink: #f2f2f7; --sub: #a9abc4; --line: rgba(255,255,255,0.1); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif;
+    background:
+      radial-gradient(1100px 600px at 10% -10%, rgba(240, 98, 146, 0.18), transparent 60%),
+      radial-gradient(900px 600px at 100% 10%, rgba(92, 124, 250, 0.2), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 56px; }
+  nav.top { display: flex; gap: 14px; align-items: center; font-size: 0.82rem; padding: 12px 0; color: var(--sub); flex-wrap: wrap; }
+  nav.top a { text-decoration: none; color: var(--sub); }
+  nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  nav.top .spacer { flex: 1; }
+  h1 { font-size: 1.6rem; margin: 18px 0 6px; }
+  h1 small { font-size: 0.8rem; color: var(--sub); font-weight: 400; }
+  .lead { color: var(--sub); font-size: 0.86rem; line-height: 1.7; margin: 0 0 14px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 18px; position: sticky; top: 0; z-index: 5;
+         padding: 8px 0; background: rgba(13,14,26,0.92); backdrop-filter: blur(6px); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { background: none; border: 0; color: var(--sub); padding: 5px 12px; font-size: 0.8rem; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: rgba(124,140,255,0.3); color: #fff; }
+  input[type=search], input[type=url] { background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 6px 10px; font-size: 0.85rem; }
+  input[type=search] { min-width: 180px; }
+  button.btn { background: rgba(255,255,255,0.08); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; }
+  button.btn:hover { background: rgba(255,255,255,0.16); }
+  button.btn[aria-pressed="true"] { background: linear-gradient(90deg, #f06292, #7c8cff); border-color: transparent; color: #fff; }
+  .save { font-size: 0.76rem; color: var(--sub); }
+  .save.err { color: #ff8a80; }
+  .sum { margin-left: auto; font-size: 0.76rem; color: var(--sub); }
+
+  .liver { border: 1px solid var(--line); border-radius: 16px; margin: 0 0 16px; background: rgba(255,255,255,0.03); overflow: hidden; }
+  .liver > header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line);
+                    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 35%, transparent), transparent 70%); }
+  .liver .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
+  .liver .nm { font-weight: 700; font-size: 1.02rem; }
+  .liver .en { font-size: 0.7rem; letter-spacing: 0.18em; color: var(--sub); text-transform: uppercase; }
+  .liver .cnt { margin-left: auto; font-size: 0.74rem; color: var(--sub); }
+  .imgs { display: flex; gap: 10px; padding: 12px 14px; overflow-x: auto; align-items: flex-end; }
+  .im { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .im a.v { display: block; height: 220px; border-radius: 10px; overflow: hidden; text-decoration: none;
+            background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--c) 45%, transparent), rgba(255,255,255,0.03)); }
+  .im img { height: 100%; width: auto; max-width: 260px; display: block; object-fit: contain; }
+  .im img.sq { width: 220px; object-fit: cover; }
+  .im .lb { font-size: 0.68rem; color: var(--sub); }
+  .im.off a.v { opacity: 0.25; filter: grayscale(1); }
+  .im.off .lb::after { content: "（外し中）"; color: #ff8a80; }
+  .im .ops { display: none; gap: 4px; }
+  body.editing .im .ops { display: flex; }
+  .im .ops button { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: rgba(8,9,20,0.8); color: #fff; cursor: pointer; }
+  .im.broken a.v { display: grid; place-items: center; width: 140px; font-size: 0.72rem; color: var(--sub); }
+  body:not(.editing) .im.off { display: none; }
+  .add { display: none; gap: 6px; padding: 0 14px 12px; flex-wrap: wrap; }
+  body.editing .add { display: flex; }
+  .add input { flex: 1 1 260px; }
+  .empty { color: var(--sub); font-size: 0.86rem; padding: 18px; border: 1px dashed var(--line); border-radius: 14px; }
+  .more { display: block; margin: 10px auto; }
+  @media (max-width: 560px) { .liver .en { display: none; } .im a.v { height: 180px; } .im img.sq { width: 180px; } .im img { max-width: 200px; } }
+  .liver .cnt { white-space: nowrap; }
+  .foot { margin-top: 30px; font-size: 0.72rem; color: var(--sub); line-height: 1.8; border-top: 1px solid var(--line); padding-top: 14px; }
+  .foot a { color: #c5d3ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="activity.html">最近の活動</a>
+    <a href="asmr.html">ASMR</a>
+    <a href="karaoke.html">カラオケ</a>
+    <a href="articles.html">まとめ記事</a>
+    <a href="gallery.html" aria-current="page">画像集</a>
+    <a href="edit.html">推しを編集</a>
+    <span class="spacer"></span>
+  </nav>
+
+  <h1>画像集 <small id="g-count"></small></h1>
+  <p class="lead">ライバーごとの画像。公式サイトの顔・全身に、自分で画像を追加したり、使わない画像を外したりできます（「✎ 編集」）。<br>
+    YouTube の広告スキップ中の覆い（My Blocker）には、動画に出ているライバーの画像を<b>ここに出ている画像からランダムに1枚</b>表示します（拡張への反映は最大6時間後）。</p>
+
+  <div class="bar">
+    <div class="seg" id="g-scope"><button data-v="oshi">推し</button><button data-v="all">全員</button></div>
+    <input type="search" id="g-q" placeholder="名前で絞り込み">
+    <button class="btn" id="g-edit" aria-pressed="false">✎ 編集</button>
+    <span class="save" id="g-save"></span>
+    <span class="sum" id="g-sum"></span>
+  </div>
+
+  <section id="g-list"><div class="empty">読み込み中…</div></section>
+
+  <div class="foot">
+    公式画像: <a href="https://www.nijisanji.jp/talents" target="_blank" rel="noopener">にじさんじ公式サイト</a>（© ANYCOLOR, Inc.）の画像を直接表示しています。
+    追加した画像は、その URL の配信元から直接表示しています（保存・再配布はしません）。追加・外した内容はクラウドに保存され、全端末と My Blocker に反映されます。
+    <span id="g-date"></span>
+  </div>
+</div>
+
+<script src="oshi-store.js?v=20261222b"></script>
+<script src="curation-store.js?v=20261222f"></script>
+<script>
+(function () {
+  var S = window.OshiStore, C = window.NijiCuration;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var LABEL = { head: "顔", cropped: "上半身", fullbody: "全身" };
+  var params = new URLSearchParams(location.search);
+  var st = { scope: params.get("all") === "1" ? "all" : "oshi", q: params.get("q") || "", only: params.get("l") || "", shown: 40 };
+  var G = null, oshi = null, cur = { data: {}, rev: "" };
+
+  function loadGallery(cb) {
+    var d = new Date(), v = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    var s = document.createElement("script");
+    s.src = "../data/nijisanji-gallery.js?v=" + v;
+    s.onload = s.onerror = function () { G = window.NIJISANJI_GALLERY || { livers: {} }; cb(); };
+    document.head.appendChild(s);
+  }
+  function data() { var d = cur.data || {}; d.added = d.added || {}; d.hidden = d.hidden || {}; return d; }
+
+  /** ライバー1人の画像一覧（外したものも含む。off で区別） */
+  function images(slug) {
+    var o = (G.livers || {})[slug] || {}, d = data(), out = [], seen = {};
+    ["head", "cropped", "fullbody"].forEach(function (k) {
+      if (o[k] && !seen[o[k]]) { seen[o[k]] = 1; out.push({ url: o[k], label: LABEL[k], official: true, off: !!d.hidden[o[k]] }); }
+    });
+    (d.added[slug] || []).forEach(function (a) {
+      if (a && a.url && !seen[a.url]) { seen[a.url] = 1; out.push({ url: a.url, label: "追加", official: false, off: !!d.hidden[a.url] }); }
+    });
+    return out;
+  }
+  function thumb(url) { return /^https:\/\/images\.microcms-assets\.io\//.test(url) && url.indexOf("?") < 0 ? url + "?h=440&fm=webp" : url; }
+
+  function order() {
+    var R = S.roster();
+    if (st.only) return R.livers.filter(function (l) { return l.slug === st.only; });
+    if (st.scope === "all") return R.livers.slice();
+    var out = [], seen = {};
+    function add(l) { if (l && !seen[l.slug]) { seen[l.slug] = 1; out.push(l); } }
+    (oshi.livers || []).forEach(function (s) { add(S.liver(s)); });
+    (oshi.units || []).forEach(function (u) { var uu = S.unit(u); ((uu && uu.members) || []).forEach(function (m) { add(S.liverByName(m)); }); });
+    return out;
+  }
+
+  function card(l) {
+    var ims = images(l.slug), on = ims.filter(function (x) { return !x.off; }).length;
+    var color = /^#[0-9a-f]{3,8}$/i.test(l.color || "") ? l.color : "#7c8cff";
+    var h = '<article class="liver" style="--c:' + color + '" data-slug="' + esc(l.slug) + '"><header><span class="dot"></span>' +
+      '<span class="nm">' + esc(l.name) + '</span><span class="en">' + esc(l.enName || "") + '</span>' +
+      '<span class="cnt">' + on + "枚" + (on < ims.length ? "（外し中 " + (ims.length - on) + "）" : "") + "</span></header><div class=\"imgs\">";
+    if (!ims.length) h += '<span class="empty" style="padding:8px 12px">画像がありません。「✎ 編集」から追加できます</span>';
+    ims.forEach(function (x) {
+      h += '<div class="im' + (x.off ? " off" : "") + '" data-url="' + esc(x.url) + '">' +
+        '<a class="v" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" alt="' + esc(l.name + " " + x.label) + '" src="' + esc(thumb(x.url)) + '"></a>' +
+        '<span class="lb">' + esc(x.label) + "</span>" +
+        '<div class="ops"><button data-op="toggle">' + (x.off ? "戻す" : "外す") + "</button>" + (x.official ? "" : '<button data-op="del">削除</button>') + "</div></div>";
+    });
+    h += '</div><form class="add"><input type="url" placeholder="画像の URL（https://…）を貼って追加" required><button class="btn" type="submit">＋ 追加</button></form></article>';
+    return h;
+  }
+
+  function render() {
+    var q = st.q.trim().toLowerCase();
+    var list = order().filter(function (l) { return !q || (l.name + " " + (l.enName || "") + " " + l.slug).toLowerCase().indexOf(q) >= 0; });
+    var html = list.slice(0, st.shown).map(card).join("");
+    if (list.length > st.shown) html += '<button class="btn more" id="g-more">さらに表示（残り ' + (list.length - st.shown) + "人）</button>";
+    $("g-list").innerHTML = html || '<div class="empty">該当するライバーがいません</div>';
+    var total = 0; list.forEach(function (l) { total += images(l.slug).filter(function (x) { return !x.off; }).length; });
+    $("g-sum").textContent = list.length + "人・" + total + "枚";
+    $("g-count").textContent = st.only ? "" : (st.scope === "all" ? "全員" : "推し");
+    [].forEach.call($("g-scope").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === st.scope && !st.only)); });
+    [].forEach.call(document.querySelectorAll(".im img"), function (img) {
+      img.addEventListener("error", function () { var im = img.closest(".im"); im.classList.add("broken"); img.closest("a").textContent = "表示できない画像"; }, { once: true });
+    });
+    var u = new URL(location.href);
+    ["all", "q", "l"].forEach(function (k) { u.searchParams.delete(k); });
+    if (st.scope === "all") u.searchParams.set("all", "1");
+    if (st.q) u.searchParams.set("q", st.q);
+    if (st.only) u.searchParams.set("l", st.only);
+    history.replaceState(null, "", u);
+  }
+
+  function saving(p, okMsg) {
+    $("g-save").className = "save"; $("g-save").textContent = "保存中…";
+    return C.update("gallery", p, cur).then(function (r) {
+      cur = { data: r.data, rev: r.rev };
+      $("g-save").textContent = r.where === "cloud" ? okMsg + "（クラウドに保存）" : okMsg + "（この端末だけに保存。クラウドに接続できません）";
+      if (r.where !== "cloud") $("g-save").className = "save err";
+      render();
+    }).catch(function (e) { $("g-save").className = "save err"; $("g-save").textContent = "保存できませんでした: " + e.message; });
+  }
+
+  $("g-list").addEventListener("click", function (e) {
+    if (e.target.id === "g-more") { st.shown += 40; render(); return; }
+    var b = e.target.closest("button[data-op]"); if (!b) return;
+    var url = b.closest(".im").dataset.url, slug = b.closest(".liver").dataset.slug;
+    if (b.dataset.op === "toggle") {
+      saving(function (d) { d.hidden = d.hidden || {}; if (d.hidden[url]) delete d.hidden[url]; else d.hidden[url] = true; }, "変更しました");
+    } else if (b.dataset.op === "del") {
+      saving(function (d) {
+        d.added = d.added || {}; d.added[slug] = (d.added[slug] || []).filter(function (a) { return a.url !== url; });
+        if (!d.added[slug].length) delete d.added[slug];
+        if (d.hidden) delete d.hidden[url];
+      }, "削除しました");
+    }
+  });
+  $("g-list").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = e.target, inp = form.querySelector("input"), url = inp.value.trim(), slug = form.closest(".liver").dataset.slug;
+    if (!/^https:\/\/[^\s"'<>]+$/.test(url)) { $("g-save").className = "save err"; $("g-save").textContent = "https:// で始まる画像の URL を入れてください"; return; }
+    if (images(slug).some(function (x) { return x.url === url; })) { $("g-save").className = "save err"; $("g-save").textContent = "この画像はもう入っています"; return; }
+    // 画像として表示できるかを先に確かめる（ページの URL などを入れたとき用）
+    $("g-save").className = "save"; $("g-save").textContent = "画像を確認中…";
+    var probe = new Image(); probe.referrerPolicy = "no-referrer";
+    probe.onload = function () {
+      saving(function (d) {
+        d.added = d.added || {}; d.added[slug] = d.added[slug] || [];
+        if (!d.added[slug].some(function (a) { return a.url === url; })) d.added[slug].push({ url: url, addedAt: new Date().toISOString() });
+      }, "追加しました");
+    };
+    probe.onerror = function () { $("g-save").className = "save err"; $("g-save").textContent = "画像を読み込めませんでした（画像そのものの URL か確認してください）"; };
+    probe.src = url;
+  });
+  $("g-scope").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.scope = b.dataset.v; st.only = ""; st.shown = 40; render(); });
+  var qt; $("g-q").value = st.q;
+  $("g-q").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { st.q = $("g-q").value; st.shown = 40; render(); }, 200); });
+  $("g-edit").addEventListener("click", function () {
+    var on = !document.body.classList.contains("editing");
+    document.body.classList.toggle("editing", on); $("g-edit").setAttribute("aria-pressed", String(on));
+  });
+
+  S.loadRoster(function () {
+    loadGallery(function () {
+      Promise.all([S.load(), C.load("gallery")]).then(function (r) {
+        oshi = r[0]; cur = { data: r[1].data, rev: r[1].rev };
+        if (!r[1].cloudOk) { $("g-save").className = "save err"; $("g-save").textContent = "クラウドに接続できません（この端末の控えを表示中）"; }
+        $("g-date").textContent = G.fetchedAt ? "公式画像の取得: " + G.fetchedAt.slice(0, 10).replace(/-/g, ".") : "";
+        render();
+      });
+    });
+  });
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>
