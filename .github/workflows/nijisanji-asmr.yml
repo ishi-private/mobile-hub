@@ -1,11 +1,11 @@
-# にじさんじ「ASMR」（nijisanji/asmr.html のデータ data/nijisanji-asmr.js）を1日1回作り直す。2026-12-22
+# にじさんじ「ASMR」（nijisanji/asmr.html のデータ data/nijisanji-asmr.js）を週に1回作り直す。2026-12-22（当初は毎日。対象が増えたときの YouTube 側の制限を避けるため、同日ユーザー指示で週1回に）
 # 推しライバーのチャンネルを全期間見直すので約8分かかる（新しい ASMR は「最近の活動」の30分ごとの更新でページに先に出る）。
 # スクリプトの正本は F:\運用\mobile-hub\scrape\07_fetch_oshi_asmr.py（build.ps1 が _updater/ にコピー）。
 name: nijisanji-asmr
 
 on:
   schedule:
-    - cron: "23 18 * * *"   # 毎日 3:23（日本時間）
+    - cron: "23 18 * * 0"   # 毎週月曜 3:23（日本時間）
   workflow_dispatch:
 
 permissions:

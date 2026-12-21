@@ -4,7 +4,7 @@
 - 取得（APIキー不要）: yt-dlp --flat-playlist でチャンネルの /streams・/videos を全件（日付は youtubetab:approximate_date の概算）
 - 抜き出し: タイトルに ASMR らしい語があるもの（広めに拾う。ASMR か候補かの判定と手直しはページ側＝classify の整理データ）
 - 正確な公開日時: 抜き出したものだけ1件ずつ yt-dlp で取り、cache に保存して2回目以降は取らない（メン限は取れないので概算のまま）
-- GitHub Actions（deploy/.github/workflows/nijisanji-asmr.yml、正本 templates/updater/）が1日1回実行する（約8分）。build.ps1 が deploy/_updater/ にコピーする
+- GitHub Actions（deploy/.github/workflows/nijisanji-asmr.yml、正本 templates/updater/）が週に1回実行する（約8分。2026-12-22 ユーザー指示で毎日→週1回。対象が増えても YouTube 側の制限にかからないよう、チャンネルごとに間を空ける）。build.ps1 が deploy/_updater/ にコピーする
 
 使い方: python scrape/07_fetch_oshi_asmr.py [--max-age-hours 20] [--out ...] [--cache ...]
 出力: templates/data/nijisanji-asmr.js（window.NIJISANJI_ASMR = {...}）
@@ -79,6 +79,7 @@ def main():
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--cache", type=Path, default=CACHE, help="nijisanji-channels.json と asmr-times.json を置くフォルダ")
     ap.add_argument("--max-exact", type=int, default=60, help="1回で正確な日時を取りに行く最大件数（残りは次回）")
+    ap.add_argument("--wait", type=float, default=5, help="チャンネルごとに空ける秒数（YouTube 側の制限よけ）")
     args = ap.parse_args()
     out = args.out
     old = load_js(out, PREFIX)
@@ -117,12 +118,13 @@ def main():
             continue
         livers[slug] = {"channelId": cid, "scanned": total, "items": items}
         print(f"[ok] {slug}: 全 {total} 件から {len(items)} 件")
+        time.sleep(args.wait)
 
     # 正確な日時（キャッシュに無い・メン限でないものだけ。取れなかったものも0で記録して毎回は取りに行かない）
     todo = [it for rec in livers.values() for it in rec["items"] if it["id"] not in times and not it["members"]]
     for it in todo[:args.max_exact]:
         times[it["id"]] = exact_time(it["id"]) or 0
-        time.sleep(1)
+        time.sleep(2)
     for rec in livers.values():
         for it in rec["items"]:
             if times.get(it["id"]):
