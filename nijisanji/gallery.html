@@ -10,8 +10,11 @@
          ＋ 自分で追加した画像 − 外した画像（クラウドの整理データ part=gallery: { added: {slug: [{url, addedAt}]}, hidden: {URL: true} }）
   使うところ: My Blocker（F:\Tools\Chrome\my-blocker 0.4.3〜）の YouTube 広告の覆い。動画のライバーごとに、ここに出ている画像からランダムに1枚。
     拡張は公開版の data/nijisanji-gallery.js とクラウドの整理データを6時間ごとに読み直す。
-  画像は公式の配信元（images.microcms-assets.io）や追加した URL を直接表示（ホットリンク）。ダウンロード・再配布はしない。
-  URL: gallery.html?all=1（全員）&l=slug（1人だけ）&q=…
+  番組・コラボ（2026-12-22 追加。ユーザー指示「公式番組では専用の画像、大人数コラボではコラボに応じた画像。ふさわしい画像が無ければ直前の一時停止」）:
+    公式番組 = ../data/nijisanji-programs.js（scrape/10。公式サイトの番組一覧と各番組の動画一覧・判定キーワード）。キーワードの追加は整理データ programKeys {番組ID: [語]}
+    コラボ画像 = 整理データ collabs [{id, name, keys: [語], url, addedAt}]。タイトルにキーワードが入っていればその画像
+  画像は公式の配信元（images.microcms-assets.io・i.ytimg.com）や追加した URL を直接表示（ホットリンク）。ダウンロード・再配布はしない。
+  URL: gallery.html?all=1（全員）&l=slug（1人だけ）&q=…&tab=sp（番組・コラボ）
 -->
 <style>
   :root { color-scheme: dark; --bg: #0d0e1a; --ink: #f2f2f7; --sub: #a9abc4; --line: rgba(255,255,255,0.1); }
@@ -39,7 +42,7 @@
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
   .seg button { background: none; border: 0; color: var(--sub); padding: 5px 12px; font-size: 0.8rem; cursor: pointer; }
   .seg button[aria-pressed="true"] { background: rgba(124,140,255,0.3); color: #fff; }
-  input[type=search], input[type=url] { background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 6px 10px; font-size: 0.85rem; }
+  input[type=search], input[type=url], .add input, .newcollab input { background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 6px 10px; font-size: 0.85rem; }
   input[type=search] { min-width: 180px; }
   button.btn { background: rgba(255,255,255,0.08); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; }
   button.btn:hover { background: rgba(255,255,255,0.16); }
@@ -76,6 +79,18 @@
   .more { display: block; margin: 10px auto; }
   @media (max-width: 560px) { .liver .en { display: none; } .im a.v { height: 180px; } .im img.sq { width: 180px; } .im img { max-width: 200px; } }
   .liver .cnt { white-space: nowrap; }
+  .im img.wide { max-width: 420px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 14px 12px; font-size: 0.74rem; color: var(--sub); }
+  .key { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid var(--line); color: var(--ink); }
+  .key.mine { border-color: rgba(124,140,255,0.6); }
+  .key button { display: none; background: none; border: 0; color: #ff8a80; cursor: pointer; padding: 0; font-size: 0.8rem; }
+  body.editing .key.mine button { display: inline; }
+  .note { font-size: 0.8rem; color: var(--sub); line-height: 1.7; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 0 0 16px; background: rgba(255,255,255,0.03); }
+  h2.grp { font-size: 1rem; margin: 22px 0 10px; }
+  h2.grp small { font-size: 0.74rem; color: var(--sub); font-weight: 400; }
+  .newcollab { display: none; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+  body.editing .newcollab { display: flex; }
+  .newcollab input { flex: 1 1 200px; }
   .foot { margin-top: 30px; font-size: 0.72rem; color: var(--sub); line-height: 1.8; border-top: 1px solid var(--line); padding-top: 14px; }
   .foot a { color: #c5d3ff; }
 </style>
@@ -95,9 +110,11 @@
 
   <h1>画像集 <small id="g-count"></small></h1>
   <p class="lead">ライバーごとの画像。公式サイトの顔・全身に、自分で画像を追加したり、使わない画像を外したりできます（「✎ 編集」）。<br>
-    YouTube の広告スキップ中の覆い（My Blocker）には、動画に出ているライバーの画像を<b>ここに出ている画像からランダムに1枚</b>表示します（拡張への反映は最大6時間後）。</p>
+    YouTube の広告スキップ中の覆い（My Blocker）には、動画に出ているライバーの画像を<b>ここに出ている画像からランダムに1枚</b>表示します（拡張への反映は最大6時間後）。<br>
+    「番組・コラボ」では、公式番組の動画で出す番組の画像と、大人数コラボで出す画像（キーワードで当てる）を管理します。</p>
 
   <div class="bar">
+    <div class="seg" id="g-tab"><button data-v="livers">ライバー</button><button data-v="sp">番組・コラボ</button></div>
     <div class="seg" id="g-scope"><button data-v="oshi">推し</button><button data-v="all">全員</button></div>
     <input type="search" id="g-q" placeholder="名前で絞り込み">
     <button class="btn" id="g-edit" aria-pressed="false">✎ 編集</button>
@@ -116,6 +133,7 @@
 
 <script src="oshi-store.js?v=20261222b"></script>
 <script src="curation-store.js?v=20261222f"></script>
+<script src="../data/nijisanji-programs.js?v=20261222a"></script>
 <script>
 (function () {
   var S = window.OshiStore, C = window.NijiCuration;
@@ -123,7 +141,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var LABEL = { head: "顔", cropped: "上半身", fullbody: "全身" };
   var params = new URLSearchParams(location.search);
-  var st = { scope: params.get("all") === "1" ? "all" : "oshi", q: params.get("q") || "", only: params.get("l") || "", shown: 40 };
+  var st = { tab: params.get("tab") === "sp" ? "sp" : "livers", scope: params.get("all") === "1" ? "all" : "oshi", q: params.get("q") || "", only: params.get("l") || "", shown: 40 };
+  var PG = window.NIJISANJI_PROGRAMS || { channels: [], programs: [] };
   var G = null, oshi = null, cur = { data: {}, rev: "" };
 
   function loadGallery(cb) {
@@ -176,7 +195,55 @@
     return h;
   }
 
+  // ── 番組・コラボ ──
+  function keyChips(auto, mine, kind, id) {
+    return auto.map(function (k) { return '<span class="key">' + esc(k) + "</span>"; }).join("") +
+      mine.map(function (k) { return '<span class="key mine">' + esc(k) + '<button data-op="delkey" data-kind="' + kind + '" data-id="' + esc(id) + '" data-key="' + esc(k) + '" title="このキーワードを消す">×</button></span>'; }).join("");
+  }
+  function spImage(url, label, deletable) {
+    var off = !!data().hidden[url];
+    return '<div class="im' + (off ? " off" : "") + '" data-url="' + esc(url) + '"><a class="v" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+      '<img class="wide" loading="lazy" referrerpolicy="no-referrer" alt="' + esc(label) + '" src="' + esc(thumb(url)) + '"></a><span class="lb">' + esc(label) + "</span>" +
+      '<div class="ops"><button data-op="toggle">' + (off ? "戻す" : "外す") + "</button>" + (deletable ? '<button data-op="delcollab">削除</button>' : "") + "</div></div>";
+  }
+  function renderSpecial() {
+    var q = st.q.trim().toLowerCase(), d = data(), extra = d.programKeys || {};
+    var hit = function (name, keys) { return !q || (name + " " + keys.join(" ")).toLowerCase().indexOf(q) >= 0; };
+    var chName = {}; (PG.channels || []).forEach(function (c) { chName[c.slug] = c.name; });
+    var collabs = (d.collabs || []).filter(function (c) { return hit(c.name || "", c.keys || []); });
+    var progs = (PG.programs || []).filter(function (p) { return hit(p.name, (p.keys || []).concat(extra[p.id] || [])); });
+    var h = '<div class="note">広告の覆い（My Blocker）で出す画像の決め方: ①<b>公式番組</b>の動画（番組の動画一覧に入っている、またはタイトルにキーワードがある）→ 番組の画像。' +
+      '②タイトルに<b>コラボ画像</b>のキーワードがある → その画像。③ライバーが4人以上の<b>大人数コラボ</b>や公式チャンネルの動画で、①②が無い → 画像は出さず、<b>直前の一時停止の画面</b>だけ（動画の前の広告はサムネイル）。④それ以外 → ライバーの画像（最大3人）。' +
+      '外した画像は使いません（番組の画像を外すと、その番組は③と同じ扱い）。</div>';
+    h += '<h2 class="grp">コラボ画像 <small>自分で追加（' + (d.collabs || []).length + "件）</small></h2>" +
+      '<form class="newcollab" data-kind="collab"><input name="name" placeholder="名前（例: にじ鯖 大型企画）" required><input name="keys" placeholder="キーワード（「、」区切り。タイトルに入っていれば当たる）" required>' +
+      '<input name="url" type="url" placeholder="画像の URL（https://…）" required><button class="btn" type="submit">＋ 追加</button></form>';
+    if (!collabs.length) h += '<div class="empty">' + ((d.collabs || []).length ? "該当なし" : "まだありません。「✎ 編集」から、名前・キーワード・画像の URL を入れて追加できます") + "</div>";
+    collabs.forEach(function (c) {
+      h += '<article class="liver" style="--c:#f06292" data-cid="' + esc(c.id) + '"><header><span class="dot"></span><span class="nm">' + esc(c.name || "") + '</span><span class="cnt">追加</span></header>' +
+        '<div class="imgs">' + spImage(c.url, "コラボ画像", true) + '</div><div class="keys">キーワード: ' + keyChips([], c.keys || [], "collab", c.id) + "</div>" +
+        '<form class="add" data-kind="ckey" data-id="' + esc(c.id) + '"><input placeholder="キーワードを追加"><button class="btn" type="submit">＋</button></form></article>';
+    });
+    h += '<h2 class="grp">公式番組 <small>にじさんじ公式サイトの番組一覧（' + (PG.programs || []).length + "番組" + (PG.fetchedAt ? "・" + PG.fetchedAt.slice(0, 10).replace(/-/g, ".") + " 取得" : "") + "）</small></h2>";
+    progs.forEach(function (p) {
+      h += '<article class="liver" style="--c:#7c8cff" data-pid="' + esc(p.id) + '"><header><span class="dot"></span><span class="nm">' + esc(p.name) + '</span><span class="en">' + esc(chName[p.channel] || "") + "</span>" +
+        '<span class="cnt">動画' + (p.videos || []).length + "本" + (p.playlist ? ' · <a href="' + esc(p.playlist) + '" target="_blank" rel="noopener">再生リスト</a>' : "") + "</span></header>" +
+        '<div class="imgs">' + (p.image ? spImage(p.image, "番組の画像", false) : '<span class="empty" style="padding:8px 12px">画像がありません</span>') + "</div>" +
+        '<div class="keys">キーワード: ' + keyChips(p.keys || [], extra[p.id] || [], "prog", p.id) + "</div>" +
+        '<form class="add" data-kind="pkey" data-id="' + esc(p.id) + '"><input placeholder="キーワードを追加（新しい回のタイトルの番組名など）"><button class="btn" type="submit">＋</button></form></article>';
+    });
+    if (!progs.length) h += '<div class="empty">該当する番組がありません</div>';
+    $("g-list").innerHTML = h;
+    $("g-sum").textContent = "番組" + progs.length + "・コラボ画像" + collabs.length;
+    $("g-count").textContent = "番組・コラボ";
+  }
+  function splitKeys(v) { return String(v || "").split(/[、,，\n]/).map(function (k) { return k.trim(); }).filter(function (k) { return k.length >= 3; }); }
+
   function render() {
+    [].forEach.call($("g-tab").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === st.tab)); });
+    $("g-scope").style.display = st.tab === "sp" ? "none" : "";
+    $("g-q").placeholder = st.tab === "sp" ? "番組名・キーワードで絞り込み" : "名前で絞り込み";
+    if (st.tab === "sp") { renderSpecial(); bindImgErrors(); syncUrl(); return; }
     var q = st.q.trim().toLowerCase();
     var list = order().filter(function (l) { return !q || (l.name + " " + (l.enName || "") + " " + l.slug).toLowerCase().indexOf(q) >= 0; });
     var html = list.slice(0, st.shown).map(card).join("");
@@ -186,12 +253,18 @@
     $("g-sum").textContent = list.length + "人・" + total + "枚";
     $("g-count").textContent = st.only ? "" : (st.scope === "all" ? "全員" : "推し");
     [].forEach.call($("g-scope").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === st.scope && !st.only)); });
+    bindImgErrors(); syncUrl();
+  }
+  function bindImgErrors() {
     [].forEach.call(document.querySelectorAll(".im img"), function (img) {
       img.addEventListener("error", function () { var im = img.closest(".im"); im.classList.add("broken"); img.closest("a").textContent = "表示できない画像"; }, { once: true });
     });
+  }
+  function syncUrl() {
     var u = new URL(location.href);
-    ["all", "q", "l"].forEach(function (k) { u.searchParams.delete(k); });
-    if (st.scope === "all") u.searchParams.set("all", "1");
+    ["all", "q", "l", "tab"].forEach(function (k) { u.searchParams.delete(k); });
+    if (st.tab === "sp") u.searchParams.set("tab", "sp");
+    else if (st.scope === "all") u.searchParams.set("all", "1");
     if (st.q) u.searchParams.set("q", st.q);
     if (st.only) u.searchParams.set("l", st.only);
     history.replaceState(null, "", u);
@@ -210,6 +283,19 @@
   $("g-list").addEventListener("click", function (e) {
     if (e.target.id === "g-more") { st.shown += 40; render(); return; }
     var b = e.target.closest("button[data-op]"); if (!b) return;
+    if (b.dataset.op === "delkey") {
+      var kind = b.dataset.kind, id = b.dataset.id, key = b.dataset.key;
+      saving(function (d) {
+        if (kind === "prog") { d.programKeys = d.programKeys || {}; d.programKeys[id] = (d.programKeys[id] || []).filter(function (k) { return k !== key; }); if (!d.programKeys[id].length) delete d.programKeys[id]; }
+        else (d.collabs || []).forEach(function (c) { if (c.id === id) c.keys = (c.keys || []).filter(function (k) { return k !== key; }); });
+      }, "キーワードを消しました");
+      return;
+    }
+    if (b.dataset.op === "delcollab") {
+      var cid = b.closest(".liver").dataset.cid, curl = b.closest(".im").dataset.url;
+      saving(function (d) { d.collabs = (d.collabs || []).filter(function (c) { return c.id !== cid; }); if (d.hidden) delete d.hidden[curl]; }, "削除しました");
+      return;
+    }
     var url = b.closest(".im").dataset.url, slug = b.closest(".liver").dataset.slug;
     if (b.dataset.op === "toggle") {
       saving(function (d) { d.hidden = d.hidden || {}; if (d.hidden[url]) delete d.hidden[url]; else d.hidden[url] = true; }, "変更しました");
@@ -223,21 +309,44 @@
   });
   $("g-list").addEventListener("submit", function (e) {
     e.preventDefault();
-    var form = e.target, inp = form.querySelector("input"), url = inp.value.trim(), slug = form.closest(".liver").dataset.slug;
+    var form = e.target, fk = form.dataset.kind;
+    if (fk === "pkey" || fk === "ckey") {
+      var keys = splitKeys(form.querySelector("input").value), fid = form.dataset.id;
+      if (!keys.length) { $("g-save").className = "save err"; $("g-save").textContent = "キーワードは3文字以上で入れてください"; return; }
+      saving(function (d) {
+        if (fk === "pkey") { d.programKeys = d.programKeys || {}; var a = d.programKeys[fid] = d.programKeys[fid] || []; keys.forEach(function (k) { if (a.indexOf(k) < 0) a.push(k); }); }
+        else (d.collabs || []).forEach(function (c) { if (c.id === fid) { c.keys = c.keys || []; keys.forEach(function (k) { if (c.keys.indexOf(k) < 0) c.keys.push(k); }); } });
+      }, "キーワードを足しました");
+      return;
+    }
+    if (fk === "collab") {
+      var nm = form.elements.name.value.trim(), ks = splitKeys(form.elements.keys.value), cu = form.elements.url.value.trim();
+      if (!nm || !ks.length) { $("g-save").className = "save err"; $("g-save").textContent = "名前と、3文字以上のキーワードを入れてください"; return; }
+      if (!/^https:\/\/[^\s"'<>]+$/.test(cu)) { $("g-save").className = "save err"; $("g-save").textContent = "https:// で始まる画像の URL を入れてください"; return; }
+      probeImage(cu, function () {
+        saving(function (d) { d.collabs = d.collabs || []; d.collabs.push({ id: "c" + Date.now().toString(36), name: nm, keys: ks, url: cu, addedAt: new Date().toISOString() }); }, "コラボ画像を追加しました");
+      });
+      return;
+    }
+    var inp = form.querySelector("input"), url = inp.value.trim(), slug = form.closest(".liver").dataset.slug;
     if (!/^https:\/\/[^\s"'<>]+$/.test(url)) { $("g-save").className = "save err"; $("g-save").textContent = "https:// で始まる画像の URL を入れてください"; return; }
     if (images(slug).some(function (x) { return x.url === url; })) { $("g-save").className = "save err"; $("g-save").textContent = "この画像はもう入っています"; return; }
-    // 画像として表示できるかを先に確かめる（ページの URL などを入れたとき用）
-    $("g-save").className = "save"; $("g-save").textContent = "画像を確認中…";
-    var probe = new Image(); probe.referrerPolicy = "no-referrer";
-    probe.onload = function () {
+    probeImage(url, function () {
       saving(function (d) {
         d.added = d.added || {}; d.added[slug] = d.added[slug] || [];
         if (!d.added[slug].some(function (a) { return a.url === url; })) d.added[slug].push({ url: url, addedAt: new Date().toISOString() });
       }, "追加しました");
-    };
+    });
+  });
+  // 画像として表示できるかを先に確かめる（ページの URL などを入れたとき用）
+  function probeImage(url, ok) {
+    $("g-save").className = "save"; $("g-save").textContent = "画像を確認中…";
+    var probe = new Image(); probe.referrerPolicy = "no-referrer";
+    probe.onload = ok;
     probe.onerror = function () { $("g-save").className = "save err"; $("g-save").textContent = "画像を読み込めませんでした（画像そのものの URL か確認してください）"; };
     probe.src = url;
-  });
+  }
+  $("g-tab").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.tab = b.dataset.v; st.shown = 40; render(); });
   $("g-scope").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.scope = b.dataset.v; st.only = ""; st.shown = 40; render(); });
   var qt; $("g-q").value = st.q;
   $("g-q").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { st.q = $("g-q").value; st.shown = 40; render(); }, 200); });
