@@ -15,7 +15,7 @@
   var LS_KEY = "nijisanji-oshi";
   var DEFAULTS = {
     units: ["Speciale", "Idios", "SMC組", "黒夢町", "RRR", "ぷぎゃりて", "Y4T4"],
-    livers: ["toko-inui", "furen-e-lustario"]
+    livers: ["toko-inui", "furen-e-lustario", "mikoto-rindou", "ritsuki-sakura"]
   };
 
   function valid(s) {

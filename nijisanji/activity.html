@@ -38,8 +38,9 @@
 
   /* メンバー */
   .members { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 6px; scrollbar-width: thin; }
-  .mem { flex: none; width: 82px; text-align: center; font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0; }
-  .mem .av { position: relative; width: 58px; height: 58px; margin: 0 auto 4px; }
+  /* 画像・名前・件数は左揃え（2026-12-21 ユーザー指示。以前は .av がインラインのため画像だけ左、文字は中央でずれていた） */
+  .mem { flex: none; width: 82px; text-align: left; font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0; }
+  .mem .av { display: block; position: relative; width: 58px; height: 58px; margin: 0 0 4px; }
   .mem img, .mem .ini { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid var(--c, #444); background: #2a2e4d; display: grid; place-items: center; }
   .mem .dot { position: absolute; right: -2px; top: -2px; background: var(--live); color: #fff; font-size: 0.56rem; font-weight: 800; padding: 1px 5px; border-radius: 6px; }
   .mem .nm { display: block; font-size: 0.7rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

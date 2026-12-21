@@ -39,7 +39,7 @@ OFFICIAL = "https://www.nijisanji.jp"
 OSHI_SYNC_URL = "https://anime-favorites-sync.kazitayoshiki.workers.dev/nijisanji-oshi"
 # ページ側の既定の推し（templates/nijisanji/oshi-store.js の DEFAULTS と同じ）
 DEFAULT_UNITS = ["Speciale", "Idios", "SMC組", "黒夢町", "RRR", "ぷぎゃりて", "Y4T4"]
-DEFAULT_LIVERS = ["toko-inui", "furen-e-lustario"]
+DEFAULT_LIVERS = ["toko-inui", "furen-e-lustario", "mikoto-rindou", "ritsuki-sakura"]
 YTDLP = ["yt-dlp", "--no-update", "--no-warnings", "--flat-playlist", "--extractor-args", "youtubetab:approximate_date", "-J"]
 
 
@@ -157,28 +157,27 @@ def main():
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--cache", type=Path, default=CHANNEL_CACHE)
     args = ap.parse_args()
-    global OUT, ROSTER, CHANNEL_CACHE
-    OUT, ROSTER, CHANNEL_CACHE = args.out, args.roster, args.cache
-    old = load_js(OUT, PREFIX)
+    out, roster_path, channel_cache = args.out, args.roster, args.cache
+    old = load_js(out, PREFIX)
     if old and args.max_age_hours is not None:
         age = (datetime.now(JST) - datetime.fromisoformat(old["fetchedAt"])).total_seconds() / 3600
         if age < args.max_age_hours:
             print(f"[skip] {age:.1f} 時間前に取得済み")
             return 0
-    roster = load_js(ROSTER, "window.NIJISANJI_ROSTER = ")
+    roster = load_js(roster_path, "window.NIJISANJI_ROSTER = ")
     if not roster:
         print("[error] 名簿（scrape/03 の出力）がありません", file=sys.stderr)
         return 1
     slugs = targets(roster)
-    cache = json.loads(CHANNEL_CACHE.read_text(encoding="utf-8")) if CHANNEL_CACHE.exists() else {}
+    cache = json.loads(channel_cache.read_text(encoding="utf-8")) if channel_cache.exists() else {}
     cids = {}
     for s in slugs:
         try:
             cids[s] = channel_id(s, cache)
         except Exception as e:  # noqa: BLE001
             print(f"[warn] チャンネルID {s}: {e}", file=sys.stderr)
-    CHANNEL_CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CHANNEL_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    channel_cache.parent.mkdir(parents=True, exist_ok=True)
+    channel_cache.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
 
     since = int(time.time()) - args.days * 86400
     livers = dict((old or {}).get("livers", {}))  # 失敗したチャンネルは前回分を残す
@@ -194,9 +193,9 @@ def main():
                 ok += 1
             print(f"[ok] {s}: {len(items)} 件")
     data = {"fetchedAt": datetime.now(JST).isoformat(timespec="seconds"), "days": args.days, "targets": slugs, "livers": livers}
-    OUT.write_text(PREFIX + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    CHANNEL_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[write] {OUT} {ok}/{len(slugs)} チャンネル ({OUT.stat().st_size:,} bytes)")
+    out.write_text(PREFIX + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    channel_cache.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[write] {out} {ok}/{len(slugs)} チャンネル ({out.stat().st_size:,} bytes)")
     return 0 if ok else 1
 
 
