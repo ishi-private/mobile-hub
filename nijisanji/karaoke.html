@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カラオケ｜にじさんじ｜mobile-hub</title>
+<!--
+  推しユニットのメンバー全員＋推しライバーのカラオケ（歌枠）配信のまとめ（2026-12-22）。配信だけ（動画タブの歌ってみたは対象外）。
+  データ: ../data/nijisanji-karaoke.js（scrape/07。週1回）＋最近の活動。判定は下の cfg.judge、手直しは整理データ classify の videos[id].karaoke。
+  ライバーは隠さない（ユーザー指示）。
+  共通部分は special-list.js（判定以外の画面の動き）・special-list.css（見た目）。ASMR とカラオケで同じものを使う。
+  URL: karaoke.html?l=slug1,slug2&all=1&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
+-->
+<link rel="stylesheet" href="special-list.css?v=20261222c">
+<style>
+  :root { --glow: #3a1d3c; --accent: #ff7eb6; --accent2: #ffb86b; --card2: #2c1f38; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="activity.html">最近の活動</a>
+    <a href="asmr.html">ASMR</a>
+    <a href="karaoke.html" aria-current="page">カラオケ</a>
+    <a href="articles.html">まとめ記事</a>
+    <a href="edit.html">推しを編集</a>
+    <span class="spacer"></span>
+    <span class="upd" id="sp-updated"></span>
+  </nav>
+
+  <h1 id="sp-title">カラオケ <small id="sp-count"></small></h1>
+  <p class="lead">推しユニットのメンバーと推しライバーのカラオケ（歌枠）配信（チャンネルの全期間）。種類はタイトルから自動で付けています。</p>
+
+  <div class="livers" id="sp-livers" aria-label="ライバー"></div>
+  <p class="livers-hint" id="sp-livers-hint"></p>
+
+  <div class="bar" id="sp-bar">
+    <div class="seg" id="sp-members"><button data-v="">すべて</button><button data-v="only">🔒 メン限</button><button data-v="none">メン限以外</button></div>
+    <select id="sp-year" aria-label="年"><option value="">すべての年</option></select>
+    <select id="sp-sort" aria-label="並べ替え"><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option></select>
+    <input type="search" id="sp-q" placeholder="タイトルで絞り込み">
+    <button class="curate" id="sp-curate" aria-pressed="false" title="カラオケかどうかを手で直す">✎ 整理</button>
+    <span class="save" id="sp-save"></span>
+    <span class="sum" id="sp-sum"></span>
+  </div>
+  <div class="tags" id="sp-tags"></div>
+
+  <section id="sp-list"></section>
+
+  <section id="sp-cand-sec">
+    <h2 class="grp" id="sp-cand-h">カラオケか確認が必要な候補 <small id="sp-cand-n"></small> <button class="curate" id="sp-cand-toggle" style="font-size:0.72rem;padding:3px 10px">表示する</button></h2>
+    <div class="cand" id="sp-cand" hidden>
+      <p class="hint">「歌雑談」「弾き語り」「歌うよ」など歌が中心か分からないもの、またはゲーム配信と判定されたもの。「入れる」で上の一覧に入り、「違う」でここから消えます（クラウドに保存・全端末に反映）。</p>
+      <div class="tools">
+        <button id="sp-auto-game" title="候補のうち、ゲーム配信と判定されているものをまとめて「違う」にする">🪄 ゲーム配信の候補をまとめて「違う」に</button>
+        <button id="sp-show-off" aria-pressed="false">「違う」にしたものも表示</button>
+      </div>
+      <ul id="sp-cand-list"></ul>
+    </div>
+  </section>
+
+  <div class="foot" id="sp-credits">
+    配信・動画: 各ライバーの YouTube チャンネル（サムネイルは YouTube の画像を直接表示）。🔒 はメンバー限定（見るにはメンバーシップが必要）。
+    日付はメン限以外は正確な公開日時（取得が追いついていないものは概算）、メン限は「◯年前」などからの概算です。毎週1回（月曜）、全期間を見直して更新します（新しい配信は「最近の活動」から30分ごとに入ります）。
+    顔画像: にじさんじ公式サイト（© ANYCOLOR, Inc.）。
+  </div>
+</div>
+
+<script src="oshi-store.js?v=20261222c"></script>
+<script src="classify.js?v=20261222c"></script>
+<script src="curation-store.js?v=20261222c"></script>
+<script src="special-list.js?v=20261222c"></script>
+<script>
+// カラオケ（歌枠）の判定・種類（2026-12-22）。配信だけ（動画タブの歌ってみたは対象外）
+SpecialList.start({
+  label: "カラオケ", field: "karaoke", dataUrl: "../data/nijisanji-karaoke.js", dataVar: "NIJISANJI_KARAOKE", tabs: ["live"],
+  hideUpTo: 0,  // 隠さない（ユーザー指示）
+  pick: /歌枠|うた枠|うたわく|カラオケ|karaoke|singing|\bsing\b|歌配信|お歌|【歌】|歌雑談|歌謡曲|歌リレー|歌うよ|歌います|歌う配信|歌ってく|歌っていく|弾き語り|アカペラ|uta ?waku/i,
+  judge: function (it, c, t, v) {
+    if (v.kind === "歌枠") return "yes";
+    if (c.kind === "同時視聴") return "cand";  // 歌謡祭の同時視聴など
+    // はっきり書いてあればゲーム判定でも入れる（【Nornis】【スナック戌亥】など冒頭の【】をゲーム名と見なしてしまうため）
+    if (/【[^】]*(歌うよ|歌います)[^】]*】/.test(t)) return "yes";  // 【歌うよ！】ボカロしばり など
+    if (c.kind === "歌枠" || /歌枠|うた枠|うたわく|カラオケ|karaoke|singing|\bsing\b|歌配信|お歌|【歌】|歌リレー|歌う配信|uta ?waku/i.test(t)) return "yes";
+    return "cand";  // 歌雑談・弾き語り・「歌うよ」など、歌が中心か分からないもの
+  },
+  tags: [
+    ["耐久", /耐久|まで歌|まで終われない|目標|endurance/i], ["リクエスト", /リクエスト|request|リク/i], ["アニソン", /アニソン|anime ?song/i],
+    ["ボカロ", /ボカロ|vocaloid/i], ["誕生日・記念", /誕生日|生誕|記念|周年|birthday|anniversary|万人/i], ["コラボ", /コラボ|collab|w\/|with|×|リレー|合同/i],
+    ["3D・オフ", /3d|オフ|スタジオ/i], ["弾き語り・アカペラ", /弾き語り|ギター|ピアノ|アカペラ|acapella/i], ["英語・洋楽", /english|洋楽|en ?song|英語/i],
+    ["懐メロ", /昭和|平成|懐メロ|年代/i], ["初見・練習", /初見|練習|はじめて|初めて/i], ["雑談まじり", /雑談|おしゃべり|chat/i]
+  ]
+});
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

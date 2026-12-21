@@ -1,0 +1,198 @@
+/* にじさんじ「ASMR」「カラオケ」ページの共通部分（2026-12-22）。ページ側で SpecialList.start(cfg) を呼ぶ。
+ *
+ * 対象: 推しユニットのメンバー全員＋推しライバー（データ側＝scrape/07 が targets() で決めた人。最近の活動の対象と同じ）
+ * データ: cfg.dataUrl（scrape/07。全期間・週1回）＋ ../data/nijisanji-activity.js（最近の活動。30分ごと。新しいものを先に拾う）
+ * 判定: cfg.judge(it, c, t) が "yes"（一覧に出す）か "cand"（確認が必要な候補）を返す。拾う語は cfg.pick
+ * 手直し: 整理データ classify（curation-store.js）の videos[動画ID][cfg.field] = true（入れる）／false（違う）
+ * ライバー: 件数の少ない順。複数選べる（何も選ばない＝全員）。cfg.hideUpTo 件以下の人は最初は隠す（0 なら隠さない）
+ * URL: ?l=slug1,slug2&all=1&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
+ * 必要な要素の id は ASMR・カラオケ共通で sp-*（asmr.html・karaoke.html を参照）
+ */
+(function () {
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function th(id) { return "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; }
+  function yt(id) { return "https://www.youtube.com/watch?v=" + id; }
+  function ymd(ts, approx) { var d = new Date(ts * 1000); return approx ? d.getFullYear() + "/" + (d.getMonth() + 1) + "頃" : d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); }
+  function dur(s) { if (!s) return ""; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ":" + ("0" + m).slice(-2) : m + "分"; }
+  function loadScript(src) { return new Promise(function (ok) { var s = document.createElement("script"); s.src = src; s.onload = s.onerror = ok; document.head.appendChild(s); }); }
+
+  function start(cfg) {
+    var S = window.OshiStore, C = window.NijiCuration, NC = window.NijiClassify, $ = function (id) { return document.getElementById(id); };
+    var cur = { data: {}, rev: "" }, all = [], D = null, A = null, slugsAll = [];
+    var st = { ls: [], all: false, tag: "", m: "", y: "", q: "", sort: "new" }, curating = false, showOff = false;
+
+    function judge(x) {  // "yes" | "cand" | "off"（候補を「違う」にしたもの）| null（対象外）
+      var it = x.it, v = (cur.data.videos || {})[it.id] || {}, t = it.title.normalize("NFKC");
+      if (v[cfg.field] === true) return "yes";
+      if (v[cfg.field] === false) return "off";
+      if (!cfg.pick.test(t)) return null;
+      return cfg.judge(it, x.c, t, v);
+    }
+    function tagsOf(t) { t = t.normalize("NFKC"); return cfg.tags.filter(function (x) { return x[1].test(t); }).map(function (x) { return x[0]; }); }
+
+    function build() {
+      var seen = {}, out = [];
+      function add(slug, it) { if (seen[it.id]) return; seen[it.id] = 1; out.push({ it: it, l: S.liver(slug), slug: slug }); }
+      slugsAll.forEach(function (slug) {
+        ((D.livers[slug] || {}).items || []).forEach(function (it) { add(slug, it); });
+        ((A && A.livers[slug] || {}).items || []).forEach(function (it) {
+          if (!it.status && cfg.tabs.indexOf(it.kind) >= 0 && cfg.pick.test(it.title.normalize("NFKC"))) add(slug, it);
+        });
+      });
+      if (A) out.forEach(function (x) {  // 最近の活動の方が日時が正確なことがある
+        var r = (A.livers[x.slug] || {}).items || [];
+        for (var i = 0; i < r.length; i++) if (r[i].id === x.it.id && !r[i].approx && x.it.approx) { x.it = Object.assign({}, x.it, { ts: r[i].ts, approx: false }); break; }
+      });
+      all = out;
+    }
+    function judged() {
+      return all.map(function (x) {
+        x.c = NC.applyCuration(NC.classify(x.it, x.l), x.it, cur.data);
+        x.j = judge(x); x.tags = tagsOf(x.it.title); return x;
+      }).filter(function (x) { return x.j; });
+    }
+
+    function render() {
+      var xs = judged(), yes = xs.filter(function (x) { return x.j === "yes"; }), now = Date.now() / 1000;
+      // ライバー（件数の少ない順。同数は名簿の順）
+      var byL = {}; slugsAll.forEach(function (s) { byL[s] = 0; }); yes.forEach(function (x) { byL[x.slug] = (byL[x.slug] || 0) + 1; });
+      var order = slugsAll.filter(function (s) { return S.liver(s); }).map(function (s, i) { return [s, i]; })
+        .sort(function (a, b) { return byL[a[0]] - byL[b[0]] || a[1] - b[1]; }).map(function (a) { return a[0]; });
+      var few = cfg.hideUpTo > 0 ? order.filter(function (s) { return byL[s] <= cfg.hideUpTo; }) : [];
+      var shown = order.filter(function (s) { return st.all || few.indexOf(s) < 0 || st.ls.indexOf(s) >= 0; });
+      var pool = st.ls.length ? st.ls : shown;  // 何も選んでいない＝表示中のライバー全員
+      var inL = yes.filter(function (x) { return pool.indexOf(x.slug) >= 0; });
+      $("sp-livers").innerHTML = '<button class="all" data-l="" aria-pressed="' + (!st.ls.length) + '">すべて <span class="n">' +
+        yes.filter(function (x) { return shown.indexOf(x.slug) >= 0; }).length + "</span></button>" +
+        shown.map(function (slug) {
+          var l = S.liver(slug);
+          return '<button data-l="' + esc(slug) + '" aria-pressed="' + (st.ls.indexOf(slug) >= 0) + '" class="' + (byL[slug] ? "" : "zero") + '" style="--c:' + esc(l.color || "#444") + '">' +
+            (l.face ? '<img src="' + esc(S.img(l.face, 64)) + '" alt="">' : '<span class="ini">' + esc(l.name.charAt(0)) + "</span>") +
+            esc(l.name) + ' <span class="n">' + byL[slug] + "</span></button>";
+        }).join("") +
+        (few.length ? '<button class="more" data-more="1">' + (st.all ? cfg.hideUpTo + " 件以下の人を隠す" : "ほか " + few.filter(function (s) { return shown.indexOf(s) < 0; }).length + " 人（" + cfg.hideUpTo + " 件以下）を表示") + "</button>" : "");
+      $("sp-livers-hint").textContent = "件数の少ない順。押すと絞り込み（複数選べます）" + (st.ls.length ? "・選択中 " + st.ls.length + " 人" : "");
+      // 年
+      var years = {}; inL.forEach(function (x) { years[new Date(x.it.ts * 1000).getFullYear()] = 1; });
+      $("sp-year").innerHTML = '<option value="">すべての年</option>' + Object.keys(years).sort().reverse().map(function (y) { return '<option value="' + y + '"' + (y === st.y ? " selected" : "") + ">" + y + "年</option>"; }).join("");
+      // 種類
+      var tc = {}; inL.forEach(function (x) { x.tags.forEach(function (t) { tc[t] = (tc[t] || 0) + 1; }); });
+      $("sp-tags").innerHTML = cfg.tags.filter(function (t) { return tc[t[0]]; }).map(function (t) {
+        return '<button data-t="' + esc(t[0]) + '" aria-pressed="' + (st.tag === t[0]) + '">' + esc(t[0]) + '<span class="n">' + tc[t[0]] + "</span></button>";
+      }).join("");
+      // 絞り込み（並びは日付順のまま。ライバーで分けない）
+      var q = NC.norm(st.q);
+      var list = inL.filter(function (x) {
+        if (st.m === "only" && !x.it.members) return false;
+        if (st.m === "none" && x.it.members) return false;
+        if (st.y && String(new Date(x.it.ts * 1000).getFullYear()) !== st.y) return false;
+        if (st.tag && x.tags.indexOf(st.tag) < 0) return false;
+        if (q && NC.norm(x.it.title).indexOf(q) < 0) return false;
+        return true;
+      });
+      list.sort(st.sort === "old" ? function (a, b) { return a.it.ts - b.it.ts; } : st.sort === "long" ? function (a, b) { return (b.it.dur || 0) - (a.it.dur || 0); } : function (a, b) { return b.it.ts - a.it.ts; });
+      var sec = list.reduce(function (a, x) { return a + (x.it.dur || 0); }, 0);
+      $("sp-count").textContent = yes.length + " 件・" + order.length + " 人";
+      $("sp-sum").textContent = list.length + " 件・計 " + Math.round(sec / 3600) + " 時間";
+      $("sp-list").innerHTML = list.length ? '<div class="grid" id="sp-grid">' + list.map(function (x) { return card(x, now); }).join("") + "</div>" : '<div class="empty">条件に合う' + esc(cfg.label) + "はありません。</div>";
+      renderCand(xs, pool);
+    }
+    function card(x, now) {
+      var it = x.it, l = x.l;
+      return '<article class="item" data-id="' + esc(it.id) + '"><a class="v" href="' + yt(it.id) + '" target="_blank" rel="noopener" title="' + esc(it.title) + '">' +
+        '<div class="thumb"><img src="' + th(it.id) + '" alt="">' + (it.members ? '<span class="lk">🔒 メン限</span>' : "") +
+        (now - it.ts < 14 * 86400 ? '<span class="new">NEW</span>' : "") + (it.dur ? '<span class="du">' + dur(it.dur) + "</span>" : "") + "</div>" +
+        '<div class="tx"><span class="t">' + esc(it.title) + "</span>" +
+        '<span class="s">' + (l && l.face ? '<img src="' + esc(S.img(l.face, 40)) + '" alt="">' : "") + esc(l ? l.name : x.slug) + "・" + ymd(it.ts, it.approx) +
+        x.tags.slice(0, 3).map(function (t) { return '<span class="tg">' + esc(t) + "</span>"; }).join("") + "</span></div></a>" +
+        '<div class="ops"><button class="no" data-act="no">' + esc(cfg.label) + "ではない</button></div></article>";
+    }
+    function renderCand(xs, pool) {
+      var mine = xs.filter(function (x) { return pool.indexOf(x.slug) >= 0; });
+      var cand = mine.filter(function (x) { return x.j === "cand" || (showOff && x.j === "off"); }).sort(function (a, b) { return b.it.ts - a.it.ts; });
+      $("sp-cand-n").textContent = mine.filter(function (x) { return x.j === "cand"; }).length + " 件";
+      $("sp-cand-list").innerHTML = cand.map(function (x) {
+        var why = x.c.kind === "ゲーム" ? "ゲーム配信（" + (x.c.series || "") + "）" : "「" + (x.it.title.normalize("NFKC").match(cfg.pick) || [""])[0] + "」を含む";
+        return '<li data-id="' + esc(x.it.id) + '" class="' + (x.j === "off" ? "off" : "") + '"><img src="' + th(x.it.id) + '" alt=""><span class="tt"><a href="' + yt(x.it.id) + '" target="_blank" rel="noopener">' +
+          (x.it.members ? "🔒 " : "") + esc(x.it.title) + '</a><span class="why">' + esc(x.l ? x.l.name : x.slug) + "・" + ymd(x.it.ts, x.it.approx) + "・" + esc(why) + "</span></span>" +
+          '<span class="ops" style="display:flex"><button class="yes" data-act="yes">入れる</button>' + (x.j === "off" ? '<button data-act="undo">戻す</button>' : '<button class="no" data-act="no">違う</button>') + "</span></li>";
+      }).join("") || '<li style="color:var(--sub)">確認が必要な候補はありません。</li>';
+    }
+
+    // ── 保存（整理データ classify の videos[id][cfg.field]）──
+    function saveMsg(t, ng) { var e = $("sp-save"); e.textContent = t; e.className = "save" + (ng ? " ng" : ""); }
+    function setFlag(ids, v) {
+      saveMsg("保存中…");
+      return C.update("classify", function (d) {
+        d.videos = d.videos || {};
+        ids.forEach(function (id) {
+          var e = d.videos[id] || {};
+          if (v === null) delete e[cfg.field]; else e[cfg.field] = v;
+          if (Object.keys(e).length) d.videos[id] = e; else delete d.videos[id];
+        });
+      }, cur).then(function (r) {
+        cur = { data: r.data, rev: r.rev };
+        saveMsg(r.where === "cloud" ? "保存しました（全端末に反映）" : "この端末だけに保存しました（クラウドに接続できません）", r.where !== "cloud");
+        render();
+      }).catch(function (e) { saveMsg(String(e.message || e), true); });
+    }
+
+    // ── 操作 ──
+    function syncUrl() {
+      var p = new URLSearchParams();
+      if (st.ls.length) p.set("l", st.ls.join(",")); if (st.all) p.set("all", "1"); if (st.tag) p.set("tag", st.tag); if (st.m) p.set("m", st.m);
+      if (st.y) p.set("y", st.y); if (st.q) p.set("q", st.q); if (st.sort !== "new") p.set("sort", st.sort);
+      history.replaceState(null, "", p.toString() ? "?" + p.toString() : location.pathname);
+    }
+    function setSeg(id, v) { Array.prototype.forEach.call($(id).querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }
+    function upd() { render(); syncUrl(); }
+    $("sp-livers").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.more) { st.all = !st.all; return upd(); }  // 隠していても選択中の人は出したまま
+      var s = b.dataset.l;
+      if (!s) st.ls = []; else { var i = st.ls.indexOf(s); if (i >= 0) st.ls.splice(i, 1); else st.ls.push(s); }
+      st.y = ""; upd();
+    });
+    $("sp-tags").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.tag = st.tag === b.dataset.t ? "" : b.dataset.t; upd(); });
+    $("sp-members").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.m = b.dataset.v; setSeg("sp-members", st.m); upd(); });
+    $("sp-year").addEventListener("change", function () { st.y = this.value; upd(); });
+    $("sp-sort").addEventListener("change", function () { st.sort = this.value; upd(); });
+    $("sp-q").addEventListener("input", function () { st.q = this.value; upd(); });
+    $("sp-curate").addEventListener("click", function () { curating = !curating; this.setAttribute("aria-pressed", String(curating)); document.body.classList.toggle("is-curating", curating); });
+    $("sp-list").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-act]"); if (!b) return; e.preventDefault();
+      setFlag([b.closest("[data-id]").dataset.id], false);
+    });
+    $("sp-cand-toggle").addEventListener("click", function () { var c = $("sp-cand"); c.hidden = !c.hidden; this.textContent = c.hidden ? "表示する" : "隠す"; });
+    $("sp-cand-list").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-act]"); if (!b) return;
+      setFlag([b.closest("[data-id]").dataset.id], b.dataset.act === "yes" ? true : b.dataset.act === "no" ? false : null);
+    });
+    $("sp-show-off").addEventListener("click", function () { showOff = !showOff; this.setAttribute("aria-pressed", String(showOff)); this.textContent = showOff ? "「違う」にしたものを隠す" : "「違う」にしたものも表示"; render(); });
+    $("sp-auto-game").addEventListener("click", function () {
+      var ids = judged().filter(function (x) { return x.j === "cand" && x.c.kind === "ゲーム"; }).map(function (x) { return x.it.id; });
+      if (!ids.length) { saveMsg("ゲーム配信の候補はありません"); return; }
+      setFlag(ids, false).then(function () { saveMsg("ゲーム配信の候補 " + ids.length + " 件を「違う」にしました（「違う」にしたものも表示 → 戻す で取り消せます）"); });
+    });
+
+    // ── 起動 ──
+    var q = new URLSearchParams(location.search);
+    st.ls = (q.get("l") || "").split(",").filter(Boolean); st.all = q.get("all") === "1"; st.tag = q.get("tag") || "";
+    st.m = ["only", "none"].indexOf(q.get("m")) >= 0 ? q.get("m") : ""; st.y = q.get("y") || ""; st.q = q.get("q") || "";
+    st.sort = ["old", "long"].indexOf(q.get("sort")) >= 0 ? q.get("sort") : "new";
+    $("sp-q").value = st.q; $("sp-sort").value = st.sort; setSeg("sp-members", st.m);
+    var v = Math.floor(Date.now() / 300000);
+    S.loadRoster(function () {
+      Promise.all([loadScript(cfg.dataUrl + "?v=" + v), loadScript("../data/nijisanji-activity.js?v=" + v)]).then(function () {
+        D = window[cfg.dataVar]; A = window.NIJISANJI_ACTIVITY || null;
+        if (!D) { $("sp-list").innerHTML = '<div class="empty">' + esc(cfg.label) + "のデータを読み込めませんでした。</div>"; return; }
+        var f = new Date(D.fetchedAt); $("sp-updated").textContent = "全期間の見直し " + (f.getMonth() + 1) + "/" + f.getDate();
+        slugsAll = (D.targets || Object.keys(D.livers)).slice();
+        if (A) Object.keys(A.livers).forEach(function (s) { if (slugsAll.indexOf(s) < 0) slugsAll.push(s); });
+        return C.load("classify").then(function (r) { cur = r; build(); render(); });
+      });
+    });
+    window.SpecialPage = { judged: judged, state: st };  // 確認用
+  }
+  window.SpecialList = { start: start };
+})();
