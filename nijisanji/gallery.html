@@ -212,8 +212,8 @@
     var chName = {}; (PG.channels || []).forEach(function (c) { chName[c.slug] = c.name; });
     var collabs = (d.collabs || []).filter(function (c) { return hit(c.name || "", c.keys || []); });
     var progs = (PG.programs || []).filter(function (p) { return hit(p.name, (p.keys || []).concat(extra[p.id] || [])); });
-    var h = '<div class="note">広告の覆い（My Blocker）で出す画像の決め方: ①<b>公式番組</b>の動画（番組の動画一覧に入っている、またはタイトルにキーワードがある）→ 番組の画像。' +
-      '②タイトルに<b>コラボ画像</b>のキーワードがある → その画像。③ライバーが4人以上の<b>大人数コラボ</b>や公式チャンネルの動画で、①②が無い → 画像は出さず、<b>直前の一時停止の画面</b>だけ（動画の前の広告はサムネイル）。④それ以外 → ライバーの画像（最大3人）。' +
+    var h = '<div class="note">広告の覆い（My Blocker）で出す画像の決め方: ①タイトルに<b>コラボ画像</b>のキーワードがある → その画像（自分で足したものが一番先。番組の画像の差し替えにも使えます）。' +
+      '②<b>公式番組</b>の動画（番組の動画一覧に入っている、またはタイトルにキーワードがある）→ 番組の画像。③ライバーが4人以上の<b>大人数コラボ</b>や公式チャンネルの動画で、①②が無い → 画像は出さず、<b>直前の一時停止の画面</b>だけ（動画の前の広告はサムネイル）。④それ以外 → ライバーの画像（最大3人）。' +
       '外した画像は使いません（番組の画像を外すと、その番組は③と同じ扱い）。</div>';
     h += '<h2 class="grp">コラボ画像 <small>自分で追加（' + (d.collabs || []).length + "件）</small></h2>" +
       '<form class="newcollab" data-kind="collab"><input name="name" placeholder="名前（例: にじ鯖 大型企画）" required><input name="keys" placeholder="キーワード（「、」区切り。タイトルに入っていれば当たる）" required>' +
