@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>まとめ記事｜にじさんじ｜mobile-hub</title>
+<!--
+  にじさんじ 推しごとのまとめ記事（2026-12-21）。手で書くのが基本。
+  - 記事 = 推しユニット／推しライバーごとに、タイトル・本文・注目配信（YouTube の動画）を並べたもの
+  - 注目配信は「最近の活動」（activity.html）の整理モードから「★ 追加」でも足せる
+  - 🪄 下書きを作る: 期間内の活動（分類の手直し込み）から、件数・よく遊んだゲーム・コラボ・新しく始めたゲームなどを書き出した下書きを作る
+  保存: curation-store.js の articles（クラウド。全端末で共有。公開ページなので個人情報は書かない）
+  URL: articles.html?scope=unit:Idios ／ scope=liver:toko-inui ／ #art-<記事ID>
+-->
+<style>
+  :root { color-scheme: dark; --bg: #0f1020; --card: #171a2e; --card2: #1f2340; --ink: #eef0fa; --sub: #9ea2c2; --line: #2a2e4d; --accent: #f06292; --accent2: #7c8cff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.6; }
+  a { color: #b9c4ff; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 14px 60px; }
+  nav.top { display: flex; gap: 14px; align-items: center; font-size: 0.82rem; padding: 12px 0; flex-wrap: wrap; }
+  nav.top a { text-decoration: none; color: var(--sub); }
+  nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  h1 { font-size: 1.5rem; margin: 6px 0 2px; }
+  .lead { color: var(--sub); font-size: 0.82rem; margin: 0 0 12px; }
+  .scopes { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px; }
+  .scopes button { flex: none; font: inherit; font-size: 0.82rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--sub); cursor: pointer; }
+  .scopes button[aria-pressed="true"] { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; border-color: transparent; font-weight: 700; }
+  .scopes .n { font-size: 0.68rem; opacity: 0.8; margin-left: 3px; }
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 14px; }
+  button.btn, select.btn { font: inherit; font-size: 0.8rem; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); cursor: pointer; }
+  button.btn.pri { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; font-weight: 700; }
+  button.btn:disabled { opacity: 0.5; cursor: default; }
+  .status { font-size: 0.74rem; color: var(--sub); margin-left: auto; }
+  .status.ng { color: #ff8a9b; }
+  .empty { color: var(--sub); font-size: 0.86rem; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; }
+
+  article.art { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+  article.art h2 { font-size: 1.1rem; margin: 0; }
+  article.art .meta { font-size: 0.72rem; color: var(--sub); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 2px 0 8px; }
+  article.art .meta .sp { flex: 1; }
+  article.art .meta button { font: inherit; font-size: 0.72rem; background: none; border: 1px solid var(--line); color: var(--sub); border-radius: 6px; padding: 1px 8px; cursor: pointer; }
+  article.art .meta button.danger { color: #ff8a9b; border-color: #6b2b39; }
+  .body { font-size: 0.9rem; white-space: pre-wrap; word-break: break-word; margin: 0 0 10px; }
+  ul.items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  ul.items li { background: var(--card2); border-radius: 10px; overflow: hidden; }
+  ul.items a.v { display: flex; gap: 8px; text-decoration: none; color: var(--ink); padding: 6px; align-items: center; }
+  ul.items img.th { width: 112px; height: 63px; object-fit: cover; border-radius: 6px; flex: none; background: #2a2e4d; }
+  ul.items .tx { min-width: 0; font-size: 0.76rem; }
+  ul.items .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  ul.items .s { font-size: 0.66rem; color: var(--sub); }
+  ul.items .note { font-size: 0.74rem; padding: 0 8px 6px; color: #ffd9a8; white-space: pre-wrap; }
+
+  /* 編集 */
+  .ed label { display: block; font-size: 0.74rem; color: var(--sub); margin: 8px 0 3px; }
+  .ed input[type=text], .ed textarea { width: 100%; font: inherit; font-size: 0.88rem; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: #0f1020; color: var(--ink); }
+  .ed textarea.body-in { min-height: 180px; line-height: 1.6; }
+  .ed ul.eitems { list-style: none; margin: 0; padding: 0; }
+  .ed ul.eitems li { display: grid; grid-template-columns: 80px 1fr auto; gap: 8px; align-items: start; padding: 6px 0; border-top: 1px solid var(--line); }
+  .ed ul.eitems img { width: 80px; height: 45px; object-fit: cover; border-radius: 6px; }
+  .ed ul.eitems .t { font-size: 0.74rem; }
+  .ed ul.eitems input { margin-top: 3px; font-size: 0.76rem !important; }
+  .ed ul.eitems .ops { display: flex; gap: 3px; }
+  .ed ul.eitems .ops button { font: inherit; font-size: 0.74rem; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); cursor: pointer; }
+  .ed .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .gen { background: #1b1a2a; border: 1px solid #4a3f1c; border-radius: 14px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.8rem; }
+  .gen[hidden] { display: none; }
+  .gen p { margin: 0 0 8px; color: var(--sub); font-size: 0.76rem; }
+  .foot { margin-top: 26px; font-size: 0.72rem; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="activity.html">最近の活動</a>
+    <a href="articles.html" aria-current="page">まとめ記事</a>
+    <a href="edit.html">推しを編集</a>
+  </nav>
+
+  <h1 id="art-title">まとめ記事</h1>
+  <p class="lead">推しユニット・推しライバーごとの手書きのまとめ。注目の配信は「最近の活動」の「✎ 整理」からも追加できます。</p>
+
+  <div class="scopes" id="art-scopes" role="tablist" aria-label="対象"></div>
+
+  <div class="bar" id="art-bar">
+    <button class="btn" id="art-new">＋ 新しい記事</button>
+    <button class="btn" id="art-gen-open" title="期間内の活動から下書きを自動で作る">🪄 下書きを作る</button>
+    <span class="status" id="art-status"></span>
+  </div>
+
+  <section class="gen" id="art-gen" hidden>
+    <p>「最近の活動」のデータ（分類の手直し込み）から、件数・よく遊んだゲーム・コラボ・新しく始めたゲームなどを書き出した下書きを作ります。作った後は自由に直せます。</p>
+    <div class="bar" style="margin:0">
+      <select class="btn" id="gen-days"><option value="7">直近7日</option><option value="14" selected>直近14日</option><option value="30">直近30日</option></select>
+      <button class="btn pri" id="gen-run">下書きを作る</button>
+      <button class="btn" id="gen-close">閉じる</button>
+    </div>
+  </section>
+
+  <section id="art-list"></section>
+
+  <p class="foot">記事はクラウドに保存され、PC・スマホで共有されます（公開ページなので、個人情報は書かないでください）。サムネイル: YouTube。配信の一覧は「最近の活動」と同じデータです。</p>
+</div>
+
+<script src="oshi-store.js"></script>
+<script src="classify.js"></script>
+<script src="curation-store.js"></script>
+<script>
+(function () {
+  var S = window.OshiStore, C = window.NijiCuration, NC = window.NijiClassify, $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function linkify(s) { return esc(s).replace(/https?:\/\/[^\s<]+/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>"; }); }
+  function md(ts) { var d = new Date(ts * 1000); return (d.getMonth() + 1) + "/" + d.getDate(); }
+  function ymd(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); }
+  function dur(s) { if (!s) return ""; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ":" + ("0" + m).slice(-2) : m + "分"; }
+  function hours(s) { return s >= 3600 ? Math.round(s / 360) / 10 + "時間" : Math.round(s / 60) + "分"; }
+  function th(id) { return "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; }
+
+  var oshi, arts = { data: {}, rev: "" }, cls = { data: {} }, A = null, scope = "all", editing = null, confirmDel = null;
+
+  function scopes() {
+    var out = [{ k: "all", label: "すべて" }];
+    oshi.units.forEach(function (u) { out.push({ k: "unit:" + u, label: u, sc: { type: "unit", key: u } }); });
+    oshi.livers.forEach(function (sl) { var l = S.liver(sl); out.push({ k: "liver:" + sl, label: l ? l.name : sl, sc: { type: "liver", key: sl } }); });
+    return out;
+  }
+  function scKey(sc) { return sc.type + ":" + sc.key; }
+  function scLabel(sc) { if (sc.type === "unit") return sc.key; var l = S.liver(sc.key); return l ? l.name : sc.key; }
+  function list() { return (arts.data.list || []); }
+  function status(t, ng) { var e = $("art-status"); e.textContent = t; e.className = "status" + (ng ? " ng" : ""); }
+
+  function render() {
+    var sc = scopes();
+    if (!sc.some(function (x) { return x.k === scope; })) {
+      // 推しから外した対象の記事も見られるように、記事がある対象はタブに残す
+      list().forEach(function (a) { var k = scKey(a.scope); if (!sc.some(function (x) { return x.k === k; })) sc.push({ k: k, label: scLabel(a.scope), sc: a.scope }); });
+      if (!sc.some(function (x) { return x.k === scope; })) scope = "all";
+    }
+    var counts = {}; list().forEach(function (a) { var k = scKey(a.scope); counts[k] = (counts[k] || 0) + 1; });
+    $("art-scopes").innerHTML = sc.map(function (x) {
+      var n = x.k === "all" ? list().length : counts[x.k] || 0;
+      return '<button data-k="' + esc(x.k) + '" aria-pressed="' + (x.k === scope) + '">' + esc(x.label) + (n ? '<span class="n">' + n + "</span>" : "") + "</button>";
+    }).join("");
+    $("art-gen-open").disabled = scope === "all";
+    $("art-gen-open").title = scope === "all" ? "上で推しユニットか推しライバーを選んでください" : "期間内の活動から下書きを自動で作る";
+    var shown = list().filter(function (a) { return scope === "all" || scKey(a.scope) === scope; });
+    if (!shown.length) { $("art-list").innerHTML = '<div class="empty">まだ記事がありません。「＋ 新しい記事」か「🪄 下書きを作る」から始めてください。</div>'; return; }
+    $("art-list").innerHTML = shown.map(function (a) { return editing === a.id ? editHtml(draft || a) : viewHtml(a); }).join("");
+  }
+
+  function itemHtml(it) {
+    var l = S.liver(it.slug);
+    return '<li><a class="v" href="https://www.youtube.com/watch?v=' + esc(it.id) + '" target="_blank" rel="noopener"><img class="th" src="' + th(it.id) + '" alt="">' +
+      '<span class="tx"><span class="t">' + esc(it.title) + '</span><span class="s">' + (it.ts ? md(it.ts) + "・" : "") + esc(l ? l.name : it.slug || "") +
+      (it.series ? "・" + esc(it.series) : "") + (it.dur ? "・" + dur(it.dur) : "") + "</span></span></a>" +
+      (it.note ? '<div class="note">' + linkify(it.note) + "</div>" : "") + "</li>";
+  }
+  function viewHtml(a) {
+    return '<article class="art" id="art-' + esc(a.id) + '" data-id="' + esc(a.id) + '"><h2>' + esc(a.title || "（無題）") + "</h2>" +
+      '<div class="meta"><span>' + esc(scLabel(a.scope)) + "</span><span>" + (a.updatedAt ? "更新 " + ymd(a.updatedAt) : "") + "</span>" + (a.auto ? "<span>🪄 自動の下書きから</span>" : "") +
+      '<span class="sp"></span><button data-act="edit">編集</button><button data-act="del" class="danger">' + (confirmDel === a.id ? "本当に削除する" : "削除") + "</button></div>" +
+      (a.body ? '<div class="body">' + linkify(a.body) + "</div>" : "") +
+      ((a.items || []).length ? '<ul class="items">' + a.items.map(itemHtml).join("") + "</ul>" : "") + "</article>";
+  }
+  function editHtml(a) {
+    return '<article class="art ed" id="art-' + esc(a.id) + '" data-id="' + esc(a.id) + '">' +
+      '<label>タイトル</label><input type="text" class="title-in" value="' + esc(a.title) + '">' +
+      '<label>本文（URL は自動でリンクになります）</label><textarea class="body-in">' + esc(a.body) + "</textarea>" +
+      "<label>注目配信（" + (a.items || []).length + "件。「最近の活動」の整理モードから追加できます）</label>" +
+      '<ul class="eitems">' + (a.items || []).map(function (it, i) {
+        return '<li data-i="' + i + '"><img src="' + th(it.id) + '" alt=""><div><div class="t">' + (it.ts ? md(it.ts) + " " : "") + esc(it.title) + '</div>' +
+          '<input type="text" class="note-in" placeholder="ひとことメモ" value="' + esc(it.note || "") + '"></div>' +
+          '<div class="ops"><button data-act="up" title="上へ">↑</button><button data-act="down" title="下へ">↓</button><button data-act="rm" title="外す">×</button></div></li>';
+      }).join("") + "</ul>" +
+      '<div class="row"><button class="btn pri" data-act="save">保存</button><button class="btn" data-act="cancel">やめる</button></div></article>';
+  }
+
+  // 編集中の入力をデータに写す（並べ替え・保存の前）
+  function readForm(el, a) {
+    a.title = el.querySelector(".title-in").value.trim();
+    a.body = el.querySelector(".body-in").value;
+    Array.prototype.forEach.call(el.querySelectorAll(".eitems li"), function (li) { a.items[+li.dataset.i].note = li.querySelector(".note-in").value; });
+  }
+  var draft = null;  // 編集中の記事（保存するまでクラウドには書かない）
+  function persist(mutate, okText) {
+    status("保存中…");
+    return C.update("articles", mutate, arts).then(function (r) {
+      arts = { data: r.data, rev: r.rev };
+      status(r.where === "cloud" ? okText || "保存しました" : "この端末だけに保存しました（クラウドに接続できません）", r.where !== "cloud");
+    }).catch(function (e) { status(String(e.message || e), true); });
+  }
+
+  $("art-scopes").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    scope = b.dataset.k; editing = null; $("art-gen").hidden = true; render();
+    history.replaceState(null, "", scope === "all" ? location.pathname : "?scope=" + encodeURIComponent(scope));
+  });
+  $("art-list").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var el = b.closest("article"), id = el.dataset.id, act = b.dataset.act;
+    var a = editing === id && draft ? draft : list().filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    if (act === "edit") { editing = id; draft = JSON.parse(JSON.stringify(a)); draft.items = draft.items || []; confirmDel = null; render(); return; }
+    if (act === "del") {
+      if (confirmDel !== id) { confirmDel = id; render(); return; }
+      confirmDel = null;
+      persist(function (d) { d.list = (d.list || []).filter(function (x) { return x.id !== id; }); }, "削除しました").then(render);
+      return;
+    }
+    if (act === "cancel") { editing = null; draft = null; render(); return; }
+    readForm(el, draft);
+    if (act === "up" || act === "down" || act === "rm") {
+      var i = +b.closest("li").dataset.i, j = act === "up" ? i - 1 : i + 1;
+      if (act === "rm") draft.items.splice(i, 1);
+      else if (j >= 0 && j < draft.items.length) { var t = draft.items[i]; draft.items[i] = draft.items[j]; draft.items[j] = t; }
+      render(); return;
+    }
+    if (act === "save") {
+      var d0 = draft; d0.updatedAt = new Date().toISOString();
+      persist(function (d) {
+        d.list = d.list || [];
+        var k = d.list.map(function (x) { return x.id; }).indexOf(d0.id);
+        if (k >= 0) d.list[k] = d0; else d.list.unshift(d0);
+      }).then(function () { editing = null; draft = null; render(); });
+    }
+  });
+  function curScope() { var x = scopes().filter(function (s) { return s.k === scope; })[0]; return x && x.sc; }
+  $("art-new").addEventListener("click", function () {
+    var sc = curScope() || (oshi.units[0] ? { type: "unit", key: oshi.units[0] } : oshi.livers[0] ? { type: "liver", key: oshi.livers[0] } : null);
+    if (!sc) { status("先に推しを選んでください", true); return; }
+    var now = new Date().toISOString(), a = { id: "a" + Date.now().toString(36), scope: sc, title: scLabel(sc) + "のまとめ", body: "", items: [], createdAt: now, updatedAt: now };
+    scope = scKey(sc);
+    // 新しい記事は保存するまでクラウドに書かない（やめたら消える）
+    arts.data.list = [a].concat(list()); editing = a.id; draft = JSON.parse(JSON.stringify(a)); render();
+    persistOnCancel(a.id);
+  });
+  function persistOnCancel(id) {  // 新規のまま「やめる」を押したら一覧からも外す
+    var off = function (e) {
+      var b = e.target.closest("button[data-act]"); if (!b || b.closest("article").dataset.id !== id) return;
+      if (b.dataset.act === "cancel") { arts.data.list = list().filter(function (x) { return x.id !== id; }); render(); }
+      if (b.dataset.act === "cancel" || b.dataset.act === "save") $("art-list").removeEventListener("click", off, true);
+    };
+    $("art-list").addEventListener("click", off, true);
+  }
+
+  // ── 🪄 下書きを作る ─────────────────────────────
+  $("art-gen-open").addEventListener("click", function () { $("art-gen").hidden = false; });
+  $("gen-close").addEventListener("click", function () { $("art-gen").hidden = true; });
+  function membersOf(sc) {
+    if (sc.type === "liver") return [sc.key];
+    var u = S.unit(sc.key); if (!u) return [];
+    return u.members.map(function (m) { var l = S.liverByName(m); return l && l.slug; }).filter(Boolean);
+  }
+  function buildDraft(sc, days) {
+    var slugs = membersOf(sc), now = Date.now() / 1000, since = now - days * 86400, all = [];
+    slugs.forEach(function (slug) {
+      var rec = A.livers[slug], l = S.liver(slug); if (!rec) return;
+      rec.items.forEach(function (it) {
+        if (it.status) return;
+        var c = NC.applyCuration(NC.classify(it, l), it, cls.data); if (c.hidden) return;
+        all.push({ it: it, l: l, slug: slug, c: c });
+      });
+    });
+    var inR = all.filter(function (x) { return x.it.ts >= since; });
+    if (!inR.length) return null;
+    var lives = inR.filter(function (x) { return x.it.kind === "live"; }), vids = inR.filter(function (x) { return x.it.kind !== "live"; });
+    var sec = lives.reduce(function (a, x) { return a + (x.it.dur || 0); }, 0);
+    // シリーズ（ゲーム・企画）
+    var ser = {};
+    inR.forEach(function (x) { if (!NC.GROUPED[x.c.kind] || !x.c.series) return; var s = ser[x.c.series] = ser[x.c.series] || { name: x.c.series, kind: x.c.kind, n: 0, sec: 0, who: {}, items: [] }; s.n++; s.sec += x.it.dur || 0; s.who[x.slug] = 1; s.items.push(x); });
+    var top = Object.keys(ser).map(function (k) { return ser[k]; }).sort(function (a, b) { return b.sec - a.sec || b.n - a.n; });
+    // 期間より前（取得してある範囲）に無かったゲーム＝新しく始めた
+    var before = {}; all.forEach(function (x) { if (x.it.ts < since && NC.GROUPED[x.c.kind]) before[x.c.series] = 1; });
+    var fresh = top.filter(function (s) { return s.kind === "ゲーム" && !before[s.name]; });
+    var dataStart = Math.min.apply(null, all.map(function (x) { return x.it.ts; }));
+    // コラボ（同じ日・同じシリーズに2人以上）
+    var collab = [];
+    if (sc.type === "unit") {
+      var byDay = {};
+      inR.forEach(function (x) { if (!NC.GROUPED[x.c.kind]) return; var k = md(x.it.ts) + "|" + x.c.series; (byDay[k] = byDay[k] || []).push(x); });
+      Object.keys(byDay).forEach(function (k) {
+        var xs = byDay[k], who = {}; xs.forEach(function (x) { who[x.slug] = x.l ? x.l.name : x.slug; });
+        if (Object.keys(who).length >= 2) collab.push({ ts: xs[0].it.ts, series: xs[0].c.series, names: Object.keys(who).map(function (s) { return who[s]; }), x: xs[0] });
+      });
+      collab.sort(function (a, b) { return b.ts - a.ts; });
+    }
+    var special = inR.filter(function (x) { return /歌枠|記念・告知|新衣装・お披露目|歌ってみた・MV/.test(x.c.kind); }).sort(function (a, b) { return b.it.ts - a.it.ts; });
+    // 本文
+    var L = [];
+    L.push("期間: " + md(since) + "〜" + md(now) + "（" + days + "日）");
+    L.push("配信 " + lives.length + " 件（計 " + hours(sec) + "）・動画 " + vids.length + " 件");
+    if (top.length) {
+      L.push(""); L.push("■ よく遊んだゲーム・企画");
+      top.slice(0, 6).forEach(function (s) { L.push("・" + s.name + "（" + s.n + "件・" + hours(s.sec) + (sc.type === "unit" ? "・" + Object.keys(s.who).length + "人" : "") + "）"); });
+    }
+    if (fresh.length && dataStart < since) { L.push(""); L.push("■ 新しく始めたゲーム"); fresh.slice(0, 6).forEach(function (s) { L.push("・" + s.name); }); }
+    if (collab.length) { L.push(""); L.push("■ メンバー同士の配信（同じ日に同じゲーム）"); collab.slice(0, 8).forEach(function (c) { L.push("・" + md(c.ts) + " " + c.series + "（" + c.names.join("・") + "）"); }); }
+    if (special.length) { L.push(""); L.push("■ 歌・記念など"); special.slice(0, 8).forEach(function (x) { L.push("・" + md(x.it.ts) + " " + x.c.kind + "：" + x.it.title.slice(0, 60)); }); }
+    if (sc.type === "unit") {
+      L.push(""); L.push("■ メンバー別");
+      slugs.forEach(function (sl) {
+        var mine = inR.filter(function (x) { return x.slug === sl; }), l = S.liver(sl); if (!l) return;
+        var fav = {}; mine.forEach(function (x) { if (NC.GROUPED[x.c.kind]) fav[x.c.series] = (fav[x.c.series] || 0) + (x.it.dur || 1); });
+        var f = Object.keys(fav).sort(function (a, b) { return fav[b] - fav[a]; })[0];
+        L.push("・" + l.name + "：" + mine.length + "件" + (f ? "（主に " + f + "）" : ""));
+      });
+    }
+    L.push(""); L.push("（ここに感想・メモを書く）");
+    // 注目配信: 各シリーズの一番長い配信・コラボ・歌や記念
+    var picks = [], seen = {};
+    function pick(x) { if (!x || seen[x.it.id] || picks.length >= 12) return; seen[x.it.id] = 1;
+      picks.push({ id: x.it.id, title: x.it.title, slug: x.slug, ts: x.it.ts, dur: x.it.dur || 0, series: NC.GROUPED[x.c.kind] ? x.c.series : x.c.kind, note: "" }); }
+    top.slice(0, 5).forEach(function (s) { pick(s.items.slice().sort(function (a, b) { return (b.it.dur || 0) - (a.it.dur || 0); })[0]); });
+    collab.slice(0, 3).forEach(function (c) { pick(c.x); });
+    special.slice(0, 4).forEach(pick);
+    var iso = new Date().toISOString();
+    return { id: "a" + Date.now().toString(36), scope: sc, title: scLabel(sc) + " " + md(since) + "〜" + md(now) + " のまとめ", body: L.join("\n"), items: picks, createdAt: iso, updatedAt: iso, auto: true };
+  }
+  $("gen-run").addEventListener("click", function () {
+    var sc = curScope(); if (!sc) return;
+    var a = buildDraft(sc, +$("gen-days").value);
+    if (!a) { status("この期間の活動データがありません", true); return; }
+    persist(function (d) { d.list = d.list || []; d.list.unshift(a); }, "下書きを作りました（編集で直せます）").then(function () {
+      $("art-gen").hidden = true; editing = a.id; draft = JSON.parse(JSON.stringify(a)); render();
+      var el = $("art-" + a.id); if (el) el.scrollIntoView();
+    });
+  });
+
+  // ── 起動 ──
+  var q = new URLSearchParams(location.search); scope = q.get("scope") || "all";
+  S.loadRoster(function () {
+    var s = document.createElement("script");
+    s.src = "../data/nijisanji-activity.js?v=" + Math.floor(Date.now() / 300000);
+    s.onload = s.onerror = function () {
+      A = window.NIJISANJI_ACTIVITY || { livers: {} };
+      Promise.all([S.load(), C.load("articles"), C.load("classify")]).then(function (r) {
+        oshi = r[0]; arts = r[1]; cls = r[2];
+        if (!r[1].cloudOk) status("クラウドに接続できないため、この端末の保存分を表示しています", true);
+        render();
+        if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+      });
+    };
+    document.head.appendChild(s);
+  });
+  window.ArticlesPage = { buildDraft: function (sc, d) { return buildDraft(sc, d); } };  // 確認用
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

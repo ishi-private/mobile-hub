@@ -10,6 +10,8 @@
   データ: ../data/nijisanji-activity.js（scrape/04。yt-dlp の配信・動画一覧＋RSS。日付は直近15件以外は日単位の概算）
   分類はこのページの classify()（タイトルの【】等から判定。表記ゆれは GAME_ALIASES で吸収）。規則を直してもデータの取り直しは不要。
   URL: activity.html?unit=Idios ／ activity.html?unit=推しライバー ／ &days=14&view=series|timeline&m=<slug>
+  2026-12-21: データは GitHub Actions が30分ごとに更新（「今すぐ更新」ボタンで即時起動）。分類規則は classify.js に切り出し、
+  「整理」モードで手直し（シリーズ名の統合・種類の変更・非表示・まとめ記事への追加）ができる。手直しは curation-store.js でクラウドに保存。
 -->
 <style>
   :root { color-scheme: dark; --bg: #0f1020; --card: #171a2e; --card2: #1f2340; --ink: #eef0fa; --sub: #9ea2c2; --line: #2a2e4d;
@@ -100,6 +102,48 @@
   .empty { color: var(--sub); font-size: 0.86rem; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; }
   .foot { margin-top: 26px; font-size: 0.72rem; color: var(--sub); line-height: 1.8; }
   .foot a { color: #b9c4ff; }
+
+  /* 今すぐ更新 */
+  button.refresh { font: inherit; font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  button.refresh:disabled { opacity: 0.6; cursor: default; }
+  .rmsg { font-size: 0.7rem; color: #ffd479; }
+  .rmsg.ok { color: #9ee6a8; } .rmsg.ng { color: #ff8a9b; }
+
+  /* 整理モード */
+  button.curate { font: inherit; font-size: 0.78rem; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--sub); cursor: pointer; }
+  button.curate[aria-pressed="true"] { background: #3a2f12; color: #ffd479; border-color: #7a6320; font-weight: 700; }
+  .curpanel { background: #1b1a2a; border: 1px solid #4a3f1c; border-radius: 14px; padding: 10px 12px; margin: 0 0 14px; font-size: 0.8rem; }
+  .curpanel[hidden] { display: none; }
+  .curpanel .hint { color: var(--sub); font-size: 0.74rem; margin: 0 0 8px; }
+  .curpanel .tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .curpanel .tools button, .dlg button, .sug button { font: inherit; font-size: 0.76rem; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); cursor: pointer; }
+  .curpanel .save { font-size: 0.72rem; color: var(--sub); margin-left: auto; }
+  .curpanel .save.ng { color: #ff8a9b; }
+  .sug { margin-top: 10px; }
+  .sug ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 360px; overflow: auto; }
+  .sug li { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .sug li .from { color: var(--sub); text-decoration: line-through; }
+  .sug li .to { font-weight: 700; }
+  .sug li .n { font-size: 0.68rem; color: var(--sub); }
+  .sug li .sp { flex: 1; }
+  .is-curating ul.rows li a, .is-curating .tl a { outline: 1px dashed rgba(255,212,121,0.25); cursor: pointer; }
+  .card .ed { display: none; font: inherit; font-size: 0.7rem; border: 1px solid #7a6320; background: #3a2f12; color: #ffd479; border-radius: 6px; padding: 1px 7px; cursor: pointer; margin-left: 4px; }
+  .is-curating .card .ed { display: inline-block; }
+  .gone { opacity: 0.35; text-decoration: line-through; }
+  .edited::after { content: "✎"; color: #ffd479; font-size: 0.66rem; margin-left: 3px; }
+  dialog.dlg { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; width: min(520px, 94vw); padding: 14px 16px; }
+  dialog.dlg::backdrop { background: rgba(0,0,0,0.55); }
+  .dlg h3 { margin: 0 0 4px; font-size: 0.95rem; }
+  .dlg .vt { font-size: 0.76rem; color: var(--sub); margin: 0 0 10px; word-break: break-word; }
+  .dlg label { display: block; font-size: 0.76rem; color: var(--sub); margin: 8px 0 3px; }
+  .dlg input[type=text], .dlg select, .dlg textarea { width: 100%; font: inherit; font-size: 0.86rem; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: #0f1020; color: var(--ink); }
+  .dlg .chk { display: flex; gap: 6px; align-items: center; color: var(--ink); font-size: 0.8rem; }
+  .dlg .row { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .dlg .row .sp { flex: 1; }
+  .dlg button.pri { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; font-weight: 700; }
+  .dlg fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 12px 0 0; padding: 6px 10px 10px; }
+  .dlg legend { font-size: 0.74rem; color: var(--sub); }
+  .dlg .msg { font-size: 0.74rem; color: #9ee6a8; min-height: 1em; margin-top: 6px; }
   @media (max-width: 560px) {
     .card .hd img.th { width: 88px; height: 50px; }
     .now img.th, .tl img.th { width: 80px; height: 45px; }
@@ -111,9 +155,12 @@
   <nav class="top" id="site-nav" data-hub-slot>
     <a href="index.html">にじさんじ</a>
     <a href="activity.html" aria-current="page">最近の活動</a>
+    <a href="articles.html">まとめ記事</a>
     <a href="edit.html">推しを編集</a>
     <span class="spacer"></span>
+    <span class="rmsg" id="act-refresh-msg"></span>
     <span class="upd" id="act-updated"></span>
+    <button class="refresh" id="act-refresh" title="サーバー（GitHub Actions）で今すぐ取り直す。反映まで数分">⟳ 今すぐ更新</button>
   </nav>
 
   <div class="units" id="act-units" role="tablist" aria-label="ユニット"></div>
@@ -124,9 +171,21 @@
   <div class="bar" id="act-bar">
     <div class="seg" id="act-days"><button data-v="7">7日</button><button data-v="14">14日</button><button data-v="30">30日</button></div>
     <div class="seg" id="act-view"><button data-v="series">シリーズ別</button><button data-v="timeline">新着順</button></div>
+    <button class="curate" id="act-curate" aria-pressed="false" title="分類の手直し・非表示・まとめ記事への追加">✎ 整理</button>
     <button class="reset" id="act-reset" hidden>メンバーの絞り込みを解除</button>
     <span class="sum" id="act-sum"></span>
   </div>
+
+  <section class="curpanel" id="act-curpanel" hidden>
+    <p class="hint">整理モード: 行を押すと、その配信のシリーズ名・種類・非表示を直したり、まとめ記事に追加したりできます。カードの「✎」でシリーズ名をまとめて統合できます。直した分はクラウドに保存され、全端末に反映されます。</p>
+    <div class="tools">
+      <button id="cur-suggest" title="似た名前のシリーズ（表記ゆれ）を探して統合候補を出す">🪄 表記ゆれの候補</button>
+      <button id="cur-unclassified" title="種類が「その他」「動画」のままのもの">未分類を一覧</button>
+      <button id="cur-hidden" title="非表示にしたものも薄く表示する" aria-pressed="false">非表示も表示</button>
+      <span class="save" id="cur-save"></span>
+    </div>
+    <div class="sug" id="cur-sug" hidden></div>
+  </section>
 
   <section id="act-now-section" hidden>
     <div class="now" id="act-now"></div>
@@ -139,122 +198,54 @@
   </div>
 </div>
 
+<dialog class="dlg" id="cur-dlg">
+  <form method="dialog" id="cur-form">
+    <h3 id="dlg-title"></h3>
+    <p class="vt" id="dlg-vt"></p>
+    <div id="dlg-video">
+      <label for="dlg-kind">種類</label>
+      <select id="dlg-kind"></select>
+      <label for="dlg-series">シリーズ名（ゲーム・企画のとき）</label>
+      <input type="text" id="dlg-series" list="dlg-series-list" autocomplete="off">
+      <label class="chk"><input type="checkbox" id="dlg-alias"> 元のシリーズ名「<span id="dlg-alias-from"></span>」の配信も全部ここへまとめる</label>
+      <label class="chk"><input type="checkbox" id="dlg-hidden"> この一覧から外す（非表示）</label>
+    </div>
+    <div id="dlg-series-box" hidden>
+      <label for="dlg-merge">新しいシリーズ名（既存の名前を選ぶと統合）</label>
+      <input type="text" id="dlg-merge" list="dlg-series-list" autocomplete="off">
+    </div>
+    <datalist id="dlg-series-list"></datalist>
+    <div class="row">
+      <button type="button" class="pri" id="dlg-save">保存</button>
+      <button type="button" id="dlg-clear" title="この配信・シリーズの手直しを消して自動の判定に戻す">自動に戻す</button>
+      <span class="sp"></span>
+      <button type="button" id="dlg-close">閉じる</button>
+    </div>
+    <fieldset id="dlg-article">
+      <legend>まとめ記事に追加</legend>
+      <select id="dlg-art"></select>
+      <div class="row" style="margin-top:6px"><button type="button" id="dlg-art-add">★ 追加</button><a href="articles.html" style="font-size:0.74rem;align-self:center">まとめ記事を開く</a></div>
+    </fieldset>
+    <div class="msg" id="dlg-msg"></div>
+  </form>
+</dialog>
+
 <script src="oshi-store.js"></script>
+<script src="classify.js"></script>
+<script src="curation-store.js"></script>
 <script>
 (function () {
   var S = window.OshiStore, A, $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function norm(s) { return String(s || "").normalize("NFKC").toLowerCase().replace(/[\s・･:：\-_!！?？'"’.,、。~〜]/g, ""); }
 
-  // ── 分類 ───────────────────────────────────────────
-  // ゲーム名の表記ゆれ（norm した文字列 → 表示名）。イベントのハッシュタグ（#にじイカ祭り など）もゲームに寄せる
-  var GAME_ALIASES = {
-    "lol": "League of Legends", "leagueoflegends": "League of Legends", "ltk": "League of Legends", "ltk4": "League of Legends",
-    "apex": "Apex Legends", "apexlegends": "Apex Legends",
-    "スプラトゥーン3": "スプラトゥーン3", "スプラ3": "スプラトゥーン3", "スプラ": "スプラトゥーン3", "splatoon3": "スプラトゥーン3", "#にじイカ祭り2026": "スプラトゥーン3", "#nijiikafestival2026": "スプラトゥーン3",
-    "時オカリメイク": "ゼルダの伝説 時のオカリナ", "ゼルダの伝説時のオカリナリメイク": "ゼルダの伝説 時のオカリナ", "ゼルダの伝説時のオカリナ": "ゼルダの伝説 時のオカリナ",
-    "vcrstory": "VCR STORY（GTA）", "#vcrstory": "VCR STORY（GTA）", "gta": "VCR STORY（GTA）",
-    "マイクラ": "Minecraft", "minecraft": "Minecraft",
-    "ow2": "Overwatch", "overwatch2": "Overwatch", "overwatch": "Overwatch",
-    "スト6": "STREET FIGHTER 6", "streetfighter6": "STREET FIGHTER 6", "sf6": "STREET FIGHTER 6",
-    "valorant": "VALORANT", "ヴァロ": "VALORANT",
-    "にじさんじdayzonelife": "DayZ（にじONELIFE）", "#にじonelife": "DayZ（にじONELIFE）", "dayz": "DayZ（にじONELIFE）",
-    "onepiece海のごちそうレストラン": "ONE PIECE 海のごちそうレストラン",
-    "雀魂": "雀魂", "じゃんたま": "雀魂", "mahjongsoul": "雀魂", "マスターデュエル": "遊戯王マスターデュエル", "遊戯王マスターデュエル": "遊戯王マスターデュエル",
-    "恐怖診断": "恐応研式 恐怖診断", "恐応研式恐怖診断": "恐応研式 恐怖診断", "deathmomotaro": "デス桃太郎", "cursedshopping": "呪ショッピング",
-    "インボキア": "インボキア-呪いのダイスゲーム-", "グラブル": "グランブルーファンタジー", "ミリしらスプラトゥーン": "スプラトゥーン3", "absoluteobedience": "絶対遵守", "これって浮気判定シート": "浮気判定シート"
-  };
-  // タイトル本文からゲームを拾う（【】に無いとき用）
-  var GAME_WORDS = [[/スプラ|splatoon/i, "スプラトゥーン3"], [/マイクラ|minecraft/i, "Minecraft"], [/\bapex\b/i, "Apex Legends"], [/valorant|ヴァロ/i, "VALORANT"], [/\blol\b|league of legends/i, "League of Legends"]];
-  // ゲーム以外の種類（上から優先）。kc はカードの種類ラベルの色
-  var KINDS = [
-    { k: "メン限", re: /メン限|メンバー限定|メンバーシップ|membership/i, kc: "#ffd479" },
-    { k: "同時視聴", re: /同時視聴|watch[\s-]?along/i, kc: "#8fd3ff" },
-    { k: "歌枠", re: /歌枠|カラオケ|karaoke|singing/i, kc: "#ff9ec4" },
-    { k: "ASMR", re: /asmr/i, kc: "#c6a8ff" },
-    { k: "歌ってみた・MV", re: /歌ってみた|cover|covered|\bmv\b|original song|オリジナル曲/i, kc: "#ff9ec4", videoOnly: true },
-    { k: "切り抜き", re: /切り抜き/, kc: "#9ea2c2" },
-    { k: "新衣装・お披露目", re: /新衣装|お披露目|outfit|reveal|3d配信/i, kc: "#7ee0c3" },
-    { k: "記念・告知", re: /誕生日|生誕祭|記念|周年|お知らせ|告知|予定表|配信予定|schedule|グッズ|ボイス販売|販売開始/i, kc: "#7ee0c3" }
-  ];
-  var TALK = /雑談|ざつだん|chat|talk|ラジオ|おはろこ|ふりーちゃっと|フリーチャット|freechat|朝活|昼活|昼雑|休憩|おはよう|作業/i;
-  var TALK_WORDS = /雑談|ざつだん|昼雑|朝活|昼活|休憩|おはろこ|ラジオ|朝|昼|夜|深夜|定期|突発|作業|フリー|ふりー|ちゃっと|チャット|\b(just |casual |free ?)?(chat(ting)?|talk(ing)?)\b|\bcasual\b|\bfree\b/gi;
-  var KIND_COLOR = { "ゲーム": "#8fa2ff", "雑談": "#9ee6a8", "企画": "#ffb38a", "動画": "#9ea2c2", "その他": "#9ea2c2" };
-  // 先頭・末尾の絵文字や飾り記号（🦑 ୨୧ ⊹˚₊ ✣ など）を落とす
-  function trimDeco(s) {
-    return String(s).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/^[^\p{L}\p{N}#＃]+|[^\p{L}\p{N}!！?？)）」』\]]+$/gu, "").trim();
-  }
-  KINDS.forEach(function (x) { KIND_COLOR[x.k] = x.kc; });
-
-  var BRACKET = /[【\[《𓊆〖]\s*([^】\]》𓊇〗]+?)\s*[】\]》𓊇〗]/g;
-  function liverTag(seg, liver) {  // 【戌亥とこ/にじさんじ】のようなライバー名の【】か（#タグ・ゲーム名は違う）
-    var n = norm(seg);
-    if (/^[#＃]/.test(seg.trim()) || aliasOf(seg)) return false;
-    return /にじさんじ|nijisanji/.test(n) || (liver && (n.indexOf(norm(liver.name)) >= 0 || (liver.enName && n.indexOf(norm(liver.enName)) >= 0)));
-  }
-  function aliasOf(s) {
-    var n = norm(s);
-    if (GAME_ALIASES[n] || GAME_ALIASES[n.replace(/^#/, "")]) return GAME_ALIASES[n] || GAME_ALIASES[n.replace(/^#/, "")];
-    for (var k in GAME_ALIASES) if (k.length >= 4 && n.indexOf(k) === 0) return GAME_ALIASES[k];  // 前方一致（時オカリメイク.5 など）
-    return null;
-  }
-  // 「完結！」「放送事故!?」のような感嘆だけの【】はゲーム名にしない
-  function looksLikeShout(s) { return (/[!！?？]$/.test(s) && s.replace(/[!！?？]/g, "").length <= 5) || /^(live|late night|話題の|お知らせ)$/i.test(s); }
-
-  /** @returns {kind, series, tags[], rest} rest = 表示用に整えたタイトル */
-  function classify(it, liver) {
-    var title = it.title, segs = [], tags = [], m;
-    BRACKET.lastIndex = 0;
-    while ((m = BRACKET.exec(title))) segs.push(m[1]);
-    var parts = [];
-    segs.forEach(function (sg) {
-      if (liverTag(sg, liver) && !/メン限|歌枠|雑談/.test(sg)) return;
-      sg.split(/[\/／|｜┊￤]/).forEach(function (p) {
-        p = p.trim(); if (!p || liverTag(p, liver)) return;
-        p.normalize("NFKC").split(/\s+(?=#)/).forEach(function (q) { q = trimDeco(q); if (!q) return; if (q.charAt(0) === "#") { if (!/^#(\d+|最終回|初見|切り抜き)$/.test(q)) tags.push(q); } else parts.push(q); });
-      });
-    });
-    var head = "";
-    if (!parts.length && !tags.length) {  // 【】を使わない「ゲーム名┊︎副題【ライバー名】」の書き方
-      head = trimDeco(title.replace(BRACKET, "").split(/┊|｜|\|/)[0]);
-      if (head && head.length <= 40 && head !== trimDeco(title.replace(BRACKET, ""))) parts.push(head); else head = "";
-    }
-    var hay = segs.join(" ") + " " + title, kind = null, series = null;
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i];
-      if (K.k === "メン限" ? (it.members || K.re.test(segs.join(" "))) : K.re.test(K.videoOnly ? title : segs.join(" ") || title)) {
-        if (K.videoOnly && it.kind !== "video") continue;
-        kind = K.k; break;
-      }
-    }
-    if (!kind) {
-      for (var j = 0; j < parts.length && !series; j++) {
-        var a = aliasOf(parts[j]);
-        if (a) { series = a; break; }
-        var rest = trimDeco(parts[j].replace(TALK_WORDS, "").replace(/(完全)?初見|#\d+|part ?\d+|その\d+|day ?\d+|\d+日目|最終回|ネタバレ(注意|あり)?|コラボ|参加型/gi, ""));
-        if (rest.length >= 2 && /\p{L}.*\p{L}|\p{L}{1}\p{N}/u.test(rest) && !looksLikeShout(rest)) series = aliasOf(rest) || rest.replace(/\s+/g, " ");
-      }
-      if (!series) tags.forEach(function (t) { if (!series && aliasOf(t)) series = aliasOf(t); });
-      if (series) kind = "ゲーム";
-      else if (TALK.test(hay)) kind = "雑談";
-      else if (tags.length) { kind = "企画"; series = tags[0].replace(/^#/, ""); }  // 【#にじクアドラ】など企画のタグだけのもの
-      else {
-        for (var g = 0; g < GAME_WORDS.length; g++) if (GAME_WORDS[g][0].test(title)) { kind = "ゲーム"; series = GAME_WORDS[g][1]; break; }
-        if (!kind) kind = it.kind === "video" ? "動画" : "その他";
-      }
-    }
-    // 表示用タイトル: ライバー名の【】とシリーズ名の【】を外す
-    var shown = title.replace(BRACKET, function (all, inner) {
-      if (liverTag(inner, liver)) return "";
-      if (series && (aliasOf(inner) === series || norm(inner).indexOf(norm(series)) >= 0)) return "";
-      return all;
-    }).replace(/\s{2,}/g, " ").trim();
-    if (head && series) { var cut = shown.split(/[┊｜|]\uFE0E?/); if (cut.length > 1 && trimDeco(cut[0]) === head) shown = cut.slice(1).join(" ").trim(); }
-    return { kind: kind, series: (kind === "ゲーム" || kind === "企画") ? series : kind, tags: tags, shown: shown || title };
-  }
+  var NC = window.NijiClassify, KIND_COLOR = NC.KIND_COLOR, C = window.NijiCuration;
+  // 整理データ（手直し）。cur.data = {aliases, videos, dismissed}
+  var cur = { data: {}, rev: "" }, curating = false, showHidden = false, lastGroup = null;
+  function classify(it, liver) { return NC.applyCuration(NC.classify(it, liver), it, cur.data); }
 
   // ── 表示 ───────────────────────────────────────────
-  var state = { unit: "", days: 14, view: "series", only: null }, oshi = null;
+  var state = { unit: "", days: 14, view: "series", only: null }, oshi = null, byVid = {};
   var DAY = 86400;
   function th(id) { return "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; }
   function yt(id) { return "https://www.youtube.com/watch?v=" + id; }
@@ -292,12 +283,16 @@
     var since = Date.now() / 1000 - state.days * DAY;
     // メンバーごとの項目を集める
     var all = [], missing = [];
+    lastGroup = g; byVid = {};
     g.slugs.forEach(function (slug) {
       var rec = A.livers[slug], l = S.liver(slug);
       if (!rec) { missing.push(l ? l.name : slug); return; }
       rec.items.forEach(function (it) {
         var c = classify(it, l);
-        all.push({ it: it, l: l, slug: slug, c: c });
+        var x = { it: it, l: l, slug: slug, c: c };
+        byVid[it.id] = x;
+        if (c.hidden && !(curating && showHidden)) return;
+        all.push(x);
       });
     });
     var inRange = all.filter(function (x) { return !x.it.status && x.it.ts >= since; });
@@ -351,7 +346,9 @@
   function rowHtml(r, hidden) {
     var x = r.x, ls = [x.l].concat(r.others.map(function (o) { return o.l; }));
     var seen = {}; ls = ls.filter(function (l) { if (!l || seen[l.slug]) return false; seen[l.slug] = 1; return true; });
-    return "<li" + (hidden ? " hidden" : "") + '><a href="' + yt(x.it.id) + '" target="_blank" rel="noopener" title="' + esc(x.it.title) + '">' +
+    var vids = [x.it.id].concat(r.others.map(function (o) { return o.it.id; }));
+    var cls = (x.c.hidden ? "gone" : "") + (x.c.edited ? " edited" : "");
+    return "<li" + (hidden ? " hidden" : "") + ' data-vids="' + esc(vids.join(",")) + '"><a class="' + cls + '" href="' + yt(x.it.id) + '" target="_blank" rel="noopener" title="' + esc(x.it.title) + '">' +
       '<span class="d">' + md(x.it.ts) + (x.it.approx ? "" : " " + hm(x.it.ts)).replace(/ .*/, "") + "</span>" +
       '<span class="faces">' + ls.map(function (l) { return face(l); }).join("") + "</span>" +
       '<span class="rt">' + (x.it.members ? '<span class="lock">🔒</span> ' : "") + (r.prefix ? '<b class="pre">' + esc(r.prefix) + "</b> " : "") + esc(x.c.shown) + "</span>" +
@@ -382,7 +379,8 @@
       var seen = {}, ls = s.items.map(function (x) { return x.l; }).filter(function (l) { if (!l || seen[l.slug]) return false; seen[l.slug] = 1; return true; });
       return '<article class="card" id="act-card-' + idx + '" style="--kc:' + (KIND_COLOR[s.kind] || "#9ea2c2") + '">' +
         '<div class="hd"><a href="' + yt(first.it.id) + '" target="_blank" rel="noopener"><img class="th" src="' + th(first.it.id) + '" alt=""></a>' +
-        '<div class="tx"><div class="kind">' + esc(s.kind === "ゲーム" ? "GAME" : s.kind) + '</div><div class="nm">' + esc(s.kind === "ゲーム" || s.kind === "企画" ? s.name : s.kind) + "</div>" +
+        '<div class="tx"><div class="kind">' + esc(s.kind === "ゲーム" ? "GAME" : s.kind) + '</div><div class="nm">' + esc(s.kind === "ゲーム" || s.kind === "企画" ? s.name : s.kind) +
+        ((s.kind === "ゲーム" || s.kind === "企画") && !s.single ? '<button class="ed" type="button" data-series="' + esc(s.name) + '" title="シリーズ名を変更・統合">✎</button>' : "") + "</div>" +
         '<div class="meta"><span class="faces">' + ls.map(function (l) { return face(l); }).join("") + "</span>" +
         "<span>" + s.items.length + "件" + (s.sec ? "・計" + (s.sec >= 3600 ? Math.round(s.sec / 360) / 10 + "時間" : Math.round(s.sec / 60) + "分") : "") + "・" + ago(s.latest) + "</span>" +
         Object.keys(s.tags).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div></div>" +
@@ -401,7 +399,7 @@
     var html = '<div class="tl" id="act-timeline">', cur = "";
     items.forEach(function (x) {
       var d = md(x.it.ts); if (d !== cur) { html += "<h3>" + d + "（" + ago(x.it.ts) + "）</h3>"; cur = d; }
-      html += '<a href="' + yt(x.it.id) + '" target="_blank" rel="noopener"><img class="th" src="' + th(x.it.id) + '" alt="">' +
+      html += '<a data-vids="' + esc(x.it.id) + '" class="' + (x.c.hidden ? "gone" : "") + (x.c.edited ? " edited" : "") + '" href="' + yt(x.it.id) + '" target="_blank" rel="noopener"><img class="th" src="' + th(x.it.id) + '" alt="">' +
         '<span class="tx"><span class="t">' + (x.it.members ? "🔒 " : "") + esc(x.c.shown) + "</span>" +
         '<span class="s"><span class="faces">' + face(x.l) + "</span>" + esc(x.l ? x.l.name : "") + "・" +
         esc(x.c.kind === "ゲーム" ? x.c.series : x.c.kind) + (x.it.dur ? "・" + dur(x.it.dur) : "") + "</span></span></a>";
@@ -422,9 +420,290 @@
   $("act-days").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; state.days = +b.dataset.v; setSeg("act-days", state.days); render(); syncUrl(); });
   $("act-view").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; state.view = b.dataset.v; setSeg("act-view", state.view); render(); syncUrl(); });
   $("act-body").addEventListener("click", function (e) {
+    if (curating) {
+      var ed = e.target.closest(".ed");
+      if (ed) { e.preventDefault(); openSeriesEditor(ed.dataset.series); return; }
+      var row = e.target.closest("[data-vids]");
+      if (row) { e.preventDefault(); openVideoEditor(row.dataset.vids.split(",")); return; }
+    }
     var b = e.target.closest(".more"); if (!b) return;
     Array.prototype.forEach.call($("act-card-" + b.dataset.card).querySelectorAll("li[hidden]"), function (li) { li.hidden = false; });
     b.remove();
+  });
+
+  // ── 活動データの読み込み（今すぐ更新の後にも使う）──
+  function loadActivity(query, done) {
+    var s = document.createElement("script");
+    s.src = "../data/nijisanji-activity.js?" + query;
+    s.onload = s.onerror = function () {
+      A = window.NIJISANJI_ACTIVITY;
+      if (A) showUpdated();
+      done();
+    };
+    document.head.appendChild(s);
+  }
+  function showUpdated() {
+    var f = new Date(A.fetchedAt), min = Math.max(0, Math.round((Date.now() - f) / 60000));
+    $("act-updated").textContent = "更新 " + md(f / 1000) + " " + hm(f / 1000) + "（" + (min < 60 ? min + "分前" : Math.round(min / 60) + "時間前") + "）";
+  }
+
+  // ── 今すぐ更新（Worker → GitHub Actions → GitHub Pages に反映されたら読み直す）──
+  function rmsg(t, cls) { var m = $("act-refresh-msg"); m.textContent = t; m.className = "rmsg" + (cls ? " " + cls : ""); }
+  $("act-refresh").addEventListener("click", function () {
+    var btn = this, before = A ? A.fetchedAt : "", t0 = Date.now();
+    btn.disabled = true; rmsg("起動しています…");
+    C.refresh.start().then(function (r) {
+      if (r.httpStatus === 429) throw new Error("少し前に更新したばかりです（あと " + r.retryAfterSec + " 秒）");
+      if (r.httpStatus === 503 || r.httpStatus === 404) throw new Error("サーバー側の準備がまだです（Worker・GitHub のトークン未設定）");
+      if (!r.ok) throw new Error((r.error || "起動できませんでした") + "（HTTP " + r.httpStatus + "）");
+      rmsg("取得中…（2〜4分）");
+      return waitRun(t0);
+    }).then(function (run) {
+      if (run.conclusion !== "success") throw new Error("取得に失敗しました（" + (run.conclusion || run.status) + "）");
+      rmsg("公開ページへの反映を待っています…");
+      return waitPages(before);
+    }).then(function () {
+      loadActivity("nc=" + Date.now(), function () { render(); rmsg("最新にしました", "ok"); btn.disabled = false; });
+    }).catch(function (e) { rmsg(String(e.message || e), "ng"); btn.disabled = false; });
+  });
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function waitRun(t0) {  // 押した後に始まった実行が終わるまで（最大10分）
+    var until = Date.now() + 600000;
+    function poll() {
+      return sleep(10000).then(C.refresh.status).then(function (run) {
+        var started = run.createdAt && new Date(run.createdAt).getTime() >= t0 - 60000;
+        if (started && run.status === "completed") return run;
+        if (Date.now() > until) throw new Error("時間がかかっています。しばらくして開き直してください");
+        return poll();
+      });
+    }
+    return poll();
+  }
+  function waitPages(before) {  // GitHub Pages のデータが新しくなるまで（最大5分）
+    var until = Date.now() + 300000;
+    function poll() {
+      return C.refresh.activityFetchedAt().then(function (f) {
+        if (f && f !== before) return;
+        if (Date.now() > until) throw new Error("取得は済みました。反映に時間がかかっているので、少しして開き直してください");
+        return sleep(15000).then(poll);
+      });
+    }
+    return poll();
+  }
+
+  // ── 整理モード ──
+  var KIND_CHOICES = ["ゲーム", "企画", "雑談"].concat(NC.KINDS.map(function (k) { return k.k; })).concat(["動画", "その他"]);
+  function saveMsg(t, ng) { var e = $("cur-save"); e.textContent = t; e.className = "save" + (ng ? " ng" : ""); }
+  function curSave(mutate) {
+    saveMsg("保存中…");
+    return C.update("classify", mutate, cur).then(function (r) {
+      cur = { data: r.data, rev: r.rev };
+      saveMsg(r.where === "cloud" ? "保存しました（全端末に反映）" : "この端末だけに保存しました（クラウドに接続できません）", r.where !== "cloud");
+      render(); if (!$("cur-sug").hidden && $("cur-sug").dataset.mode) showSuggest($("cur-sug").dataset.mode);
+    }).catch(function (e) { saveMsg(String(e.message || e), true); });
+  }
+  $("act-curate").addEventListener("click", function () {
+    curating = !curating;
+    this.setAttribute("aria-pressed", String(curating));
+    $("act-curpanel").hidden = !curating;
+    document.body.classList.toggle("is-curating", curating);
+    if (!curating) { $("cur-sug").hidden = true; }
+    render();
+  });
+  $("cur-hidden").addEventListener("click", function () { showHidden = !showHidden; this.setAttribute("aria-pressed", String(showHidden)); this.textContent = showHidden ? "非表示を隠す" : "非表示も表示"; render(); });
+
+  function seriesNames() {  // いま見ている推しの範囲のシリーズ名（件数付き）
+    var cnt = {};
+    Object.keys(byVid).forEach(function (id) { var c = byVid[id].c; if (NC.GROUPED[c.kind] && c.series) cnt[c.series] = (cnt[c.series] || 0) + 1; });
+    return cnt;
+  }
+  function fillDatalist() {
+    var cnt = seriesNames();
+    $("dlg-series-list").innerHTML = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
+  }
+  var dlg = { vids: [], series: "" };
+  function dmsg(t) { $("dlg-msg").textContent = t || ""; }
+  function openVideoEditor(vids) {
+    var x = byVid[vids[0]]; if (!x) return;
+    dlg = { vids: vids, series: "" };
+    var raw = NC.classify(x.it, x.l), v = (cur.data.videos || {})[x.it.id] || {};
+    $("dlg-title").textContent = (x.l ? x.l.name + "・" : "") + md(x.it.ts) + (vids.length > 1 ? "（同じ日の " + vids.length + " 件をまとめて）" : "");
+    $("dlg-vt").textContent = x.it.title;
+    $("dlg-video").hidden = false; $("dlg-series-box").hidden = true; $("dlg-article").hidden = false;
+    $("dlg-kind").innerHTML = '<option value="">自動のまま（' + esc(raw.kind) + "）</option>" + KIND_CHOICES.map(function (k) { return '<option' + (v.kind === k ? " selected" : "") + ">" + esc(k) + "</option>"; }).join("");
+    $("dlg-series").value = NC.GROUPED[x.c.kind] ? x.c.series || "" : "";
+    $("dlg-alias").checked = false;
+    $("dlg-alias-from").textContent = NC.GROUPED[raw.kind] ? raw.series : "";
+    $("dlg-alias").parentNode.hidden = !NC.GROUPED[raw.kind];
+    $("dlg-hidden").checked = !!v.hidden;
+    fillDatalist(); dmsg(""); fillArticles(x);
+    $("cur-dlg").showModal();
+  }
+  function openSeriesEditor(name) {
+    dlg = { vids: [], series: name };
+    $("dlg-title").textContent = "シリーズ「" + name + "」";
+    $("dlg-vt").textContent = "名前を変えると、このシリーズに入っている配信がすべて新しい名前にまとまります。既にある名前を選ぶとそのシリーズに統合されます。";
+    $("dlg-video").hidden = true; $("dlg-series-box").hidden = false; $("dlg-article").hidden = true;
+    $("dlg-merge").value = name;
+    fillDatalist(); dmsg("");
+    $("cur-dlg").showModal();
+  }
+  $("dlg-close").addEventListener("click", function () { $("cur-dlg").close(); });
+  $("dlg-save").addEventListener("click", function () {
+    if (dlg.series) {
+      var to = $("dlg-merge").value.trim(), from = dlg.series;
+      if (!to || to === from) { $("cur-dlg").close(); return; }
+      curSave(function (d) {
+        d.aliases = d.aliases || {};
+        d.aliases[NC.norm(from)] = to;
+        delete d.aliases[NC.norm(to)];  // 統合先が元の名前を指していたら輪にならないよう外す
+      });
+    } else {
+      var kind = $("dlg-kind").value, series = $("dlg-series").value.trim(), hid = $("dlg-hidden").checked, alias = $("dlg-alias").checked;
+      var from = $("dlg-alias-from").textContent;
+      curSave(function (d) {
+        d.videos = d.videos || {}; d.aliases = d.aliases || {};
+        // 「元のシリーズ名の配信も全部」なら名前の統合（aliases）で済ませる
+        if (alias && from && series && from !== series) { d.aliases[NC.norm(from)] = series; delete d.aliases[NC.norm(series)]; }
+        dlg.vids.forEach(function (id) {
+          var x = byVid[id]; if (!x) return;
+          var auto = NC.applyCuration(NC.classify(x.it, x.l), x.it, { aliases: d.aliases }), v = {};
+          if (kind && kind !== auto.kind) v.kind = kind;
+          // 統合や自動の判定で既にその名前になるなら、動画ごとには記録しない
+          if (series && NC.GROUPED[kind || auto.kind] && series !== auto.series) v.series = series;
+          if (hid) v.hidden = true;
+          if (Object.keys(v).length) d.videos[id] = v; else delete d.videos[id];
+        });
+      });
+    }
+    $("cur-dlg").close();
+  });
+  $("dlg-clear").addEventListener("click", function () {
+    curSave(function (d) {
+      if (dlg.series) { ["aliases", "prefixes"].forEach(function (m) { Object.keys(d[m] || {}).forEach(function (k) { if (d[m][k] === dlg.series) delete d[m][k]; }); }); }
+      else dlg.vids.forEach(function (id) { if (d.videos) delete d.videos[id]; });
+    });
+    $("cur-dlg").close();
+  });
+
+  // まとめ記事へ追加（記事は articles.html で編集。ここでは選んだ記事の末尾に足すだけ）
+  var arts = null;
+  function scopeOf(x) { return lastGroup.key === "推しライバー" ? { type: "liver", key: x.slug } : { type: "unit", key: lastGroup.key }; }
+  function scopeLabel(sc) { if (sc.type === "unit") return sc.key; var l = S.liver(sc.key); return l ? l.name : sc.key; }
+  function fillArticles(x) {
+    var sc = scopeOf(x), sel = $("dlg-art");
+    sel.innerHTML = "<option>読み込み中…</option>";
+    (arts ? Promise.resolve(arts) : C.load("articles")).then(function (r) {
+      arts = r;
+      var list = ((r.data || {}).list || []).filter(function (a) { return a.scope && a.scope.type === sc.type && a.scope.key === sc.key; });
+      sel.innerHTML = list.map(function (a) { return '<option value="' + esc(a.id) + '">' + esc(a.title || "（無題）") + "</option>"; }).join("") +
+        '<option value="__new">＋ 新しい記事（' + esc(scopeLabel(sc)) + "）</option>";
+    });
+  }
+  $("dlg-art-add").addEventListener("click", function () {
+    var x = byVid[dlg.vids[0]]; if (!x) return;
+    var sc = scopeOf(x), id = $("dlg-art").value, now = new Date().toISOString();
+    var item = { id: x.it.id, title: x.it.title, slug: x.slug, ts: x.it.ts, dur: x.it.dur || 0, series: NC.GROUPED[x.c.kind] ? x.c.series : x.c.kind, note: "" };
+    dmsg("追加しています…");
+    C.update("articles", function (d) {
+      d.list = d.list || [];
+      var a = d.list.filter(function (y) { return y.id === id; })[0];
+      if (!a) { a = { id: "a" + Date.now().toString(36), scope: sc, title: scopeLabel(sc) + "の注目配信", body: "", items: [], createdAt: now }; d.list.unshift(a); id = a.id; }
+      if (!a.items.some(function (y) { return y.id === item.id; })) a.items.push(item);
+      a.updatedAt = now;
+    }, arts && arts.rev !== undefined ? arts : null).then(function (r) {
+      arts = { data: r.data, rev: r.rev };
+      dmsg((r.where === "cloud" ? "追加しました" : "この端末だけに保存しました") + "（" + ((r.data.list || []).filter(function (a) { return a.id === id; })[0] || {}).title + "）");
+      fillArticles(x);
+    }).catch(function (e) { dmsg(String(e.message || e)); });
+  });
+
+  // 🪄 表記ゆれの候補（推し全員の配信から、似た名前のシリーズを探す）
+  function allSeries() {
+    var cnt = {};
+    Object.keys(A.livers).forEach(function (slug) {
+      var l = S.liver(slug);
+      A.livers[slug].items.forEach(function (it) { var c = classify(it, l); if (NC.GROUPED[c.kind] && c.series && !c.hidden) cnt[c.series] = (cnt[c.series] || 0) + 1; });
+    });
+    return cnt;
+  }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { var q = [i]; for (j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
+    return p[b.length];
+  }
+  function core(n) { return n.replace(/(\d+|[ⅰ-ⅻⅠ-Ⅻ]+|remake|リメイク|hd|dx|完全版|体験版|demo)$/gi, ""); }
+  // 似た名前をグループにまとめ、グループごとに件数の一番多い名前へ寄せる候補を出す
+  function suggestions() {
+    var cnt = allSeries(), names = Object.keys(cnt), dis = cur.data.dismissed || {}, par = {};
+    function find(x) { while (par[x] !== x) x = par[x] = par[par[x]]; return x; }
+    names.forEach(function (n) { par[n] = n; });
+    for (var i = 0; i < names.length; i++) for (var j = i + 1; j < names.length; j++) {
+      var na = NC.norm(names[i]), nb = NC.norm(names[j]);
+      var short = na.length < nb.length ? na : nb, long = short === na ? nb : na;
+      var hit = na === nb || (short.length >= 3 && long.indexOf(short) === 0) || (short.length >= 4 && long.indexOf(short) >= 0) ||
+                (core(na) && core(na) === core(nb)) || (short.length >= 5 && lev(na, nb) <= 1);
+      if (hit) par[find(names[i])] = find(names[j]);
+    }
+    var groups = {};
+    names.forEach(function (n) { (groups[find(n)] = groups[find(n)] || []).push(n); });
+    var out = [];
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k]; if (g.length < 2) return;
+      g.sort(function (a, b) { return cnt[b] - cnt[a] || a.length - b.length; });
+      var to = g[0];
+      g.slice(1).forEach(function (from) {
+        var key = NC.norm(from) + ">" + NC.norm(to); if (dis[key]) return;
+        out.push({ from: from, to: to, nf: cnt[from], nt: cnt[to], key: key, group: to });
+      });
+    });
+    return out.sort(function (x, y) { return x.group === y.group ? y.nf - x.nf : 0; });
+  }
+  // 統合を保存する。統合先が元の名前の先頭部分なら前方一致の規則にする（今後の回も自動で入る）
+  function addMerge(d, from, to) {
+    var nf = NC.norm(from), nt = NC.norm(to);
+    d.aliases = d.aliases || {}; d.prefixes = d.prefixes || {};
+    if (nt.length >= 3 && nf.indexOf(nt) === 0 && nf !== nt) d.prefixes[nt] = to; else d.aliases[nf] = to;
+    delete d.aliases[nt];
+  }
+  function showSuggest(mode) {
+    var box = $("cur-sug"); box.hidden = false; box.dataset.mode = mode;
+    if (mode === "alias") {
+      var list = suggestions();
+      box.innerHTML = "<b>表記ゆれの候補 " + list.length + " 件</b>（推し全員の取得済みの配信から。件数の多いほうへ統合します。違うものは「別物」で今後出さない）" +
+        (list.length ? ' <button type="button" id="sug-all">すべて統合</button>' : "") +
+        "<ul>" + list.map(function (x, i) {
+          var hd = i === 0 || list[i - 1].group !== x.group ? '<li style="border:0;padding-top:10px;color:var(--sub);font-size:0.72rem">▼ 「' + esc(x.group) + "」にまとめる候補</li>" : "";
+          return hd + '<li data-i="' + i + '"><span class="from">' + esc(x.from) + '</span><span class="n">' + x.nf + "件</span> → <span class=\"to\">" + esc(x.to) + '</span><span class="n">' + x.nt + "件</span>" +
+            '<span class="sp"></span><button type="button" data-act="swap" title="統合する向きを逆にする">⇄</button><button type="button" data-act="merge">統合</button><button type="button" data-act="no">別物</button></li>';
+        }).join("") + "</ul>";
+      box._list = list;
+    } else {
+      var since = Date.now() / 1000 - state.days * DAY, rows = [];
+      Object.keys(byVid).forEach(function (id) { var x = byVid[id]; if (!x.it.status && x.it.ts >= since && (x.c.kind === "その他" || x.c.kind === "動画") && !x.c.hidden) rows.push(x); });
+      rows.sort(function (a, b) { return b.it.ts - a.it.ts; });
+      box.innerHTML = "<b>未分類 " + rows.length + " 件</b>（" + esc(lastGroup.label) + "・" + state.days + "日。押すと手直しの画面を開きます）<ul>" + rows.map(function (x) {
+        return '<li data-vids="' + esc(x.it.id) + '" style="cursor:pointer"><span class="n">' + md(x.it.ts) + "</span> " + esc(x.l ? x.l.name : "") + "：" + esc(x.it.title) + "</li>";
+      }).join("") + "</ul>";
+    }
+  }
+  $("cur-suggest").addEventListener("click", function () { showSuggest("alias"); });
+  $("cur-unclassified").addEventListener("click", function () { showSuggest("unclassified"); });
+  $("cur-sug").addEventListener("click", function (e) {
+    var box = this, row = e.target.closest("[data-vids]");
+    if (row && box.dataset.mode === "unclassified") { openVideoEditor([row.dataset.vids]); return; }
+    if (e.target.id === "sug-all") {
+      var list = box._list;
+      curSave(function (d) { list.forEach(function (x) { addMerge(d, x.from, x.to); }); });
+      return;
+    }
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var li = b.closest("li"), x = box._list[+li.dataset.i];
+    if (b.dataset.act === "swap") { var t = x.from; x.from = x.to; x.to = t; t = x.nf; x.nf = x.nt; x.nt = t;
+      li.querySelector(".from").textContent = x.from; li.querySelector(".to").textContent = x.to; li.querySelectorAll(".n")[0].textContent = x.nf + "件"; li.querySelectorAll(".n")[1].textContent = x.nt + "件"; return; }
+    if (b.dataset.act === "merge") curSave(function (d) { addMerge(d, x.from, x.to); });
+    else curSave(function (d) { d.dismissed = d.dismissed || {}; d.dismissed[x.key] = 1; });
   });
 
   // ── 起動 ──
@@ -433,17 +712,10 @@
   state.view = q.get("view") === "timeline" ? "timeline" : "series"; state.only = q.get("m") || null;
   setSeg("act-days", state.days); setSeg("act-view", state.view);
   S.loadRoster(function () {
-    var d = new Date(), v = d.getFullYear() * 1000000 + (d.getMonth() + 1) * 10000 + d.getDate() * 100 + d.getHours();  // 1時間単位でキャッシュを切り替え
-    var s = document.createElement("script");
-    s.src = "../data/nijisanji-activity.js?v=" + v;
-    s.onload = s.onerror = function () {
-      A = window.NIJISANJI_ACTIVITY;
+    loadActivity("v=" + Math.floor(Date.now() / 300000), function () {  // 5分単位でキャッシュを切り替え（データは30分ごとに更新される）
       if (!A || !window.NIJISANJI_ROSTER) { $("act-body").innerHTML = '<div class="empty">活動データを読み込めませんでした。</div>'; return; }
-      var f = new Date(A.fetchedAt);
-      $("act-updated").textContent = "更新 " + md(f / 1000) + " " + hm(f / 1000) + "（" + Math.max(0, Math.round((Date.now() - f) / 3600000)) + "時間前）";
-      S.load().then(function (st) { oshi = st; render(); });
-    };
-    document.head.appendChild(s);
+      Promise.all([S.load(), C.load("classify")]).then(function (r) { oshi = r[0]; cur = r[1]; render(); });
+    });
   });
   window.ActivityPage = { classify: classify };  // 確認用
 })();

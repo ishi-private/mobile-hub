@@ -8,6 +8,8 @@
   にじさんじ Wiki「まとめ」ページの調査結果（2026-12-17〜18 の調査。にじさんじトップ index.html から小さくリンク）。
   wiki の URL は ::cmd/ls2_1（filter が効く）を使う。::cmd/lsx はコマンド形式だと filter を無視するため使わない。
   網羅率ダッシュボード・ページ名検索は ../links.html（2026-12-18 に mobile-hub トップのカードは外し、ここからだけリンク）。
+  2026-12-21: 「まとめページの整理」（#niji-wiki-sort）を追加。まとめページ（第一階層）ごとに 見る／保留／不要・種類・メモを付ける。
+  保存は curation-store.js の wiki（クラウド）。ページ名は ../data/wikiwiki-pages.js、索引の掲載は ../data/matome-index-links.js（scrape/01・02）。
 -->
 <style>
   :root { color-scheme: dark; --bg: #0f1020; --card: #181a2e; --ink: #eef0fa; --sub: #9ea2c2; --line: #2c3050; --accent: #f06292; --accent2: #7c8cff; }
@@ -33,6 +35,34 @@
   ul.inline { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.86rem; }
   code { font-size: 0.78rem; background: #0b0c18; padding: 1px 6px; border-radius: 6px; word-break: break-all; }
   .foot { margin-top: 22px; font-size: 0.72rem; color: var(--sub); }
+
+  /* まとめページの整理 */
+  .ws-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  .ws-bar .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ws-bar .seg button { font: inherit; font-size: 0.76rem; border: 0; padding: 5px 10px; background: #12142a; color: var(--sub); cursor: pointer; }
+  .ws-bar .seg button[aria-pressed="true"] { background: #2a2e52; color: var(--ink); font-weight: 700; }
+  .ws-bar input[type=search], .ws-bar select { font: inherit; font-size: 0.8rem; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: #0f1020; color: var(--ink); }
+  .ws-bar label { font-size: 0.76rem; color: var(--sub); display: inline-flex; gap: 4px; align-items: center; }
+  .ws-bar button.auto { font: inherit; font-size: 0.76rem; padding: 5px 10px; border-radius: 8px; border: 1px solid #7a6320; background: #3a2f12; color: #ffd479; cursor: pointer; }
+  .ws-sum { font-size: 0.76rem; color: var(--sub); }
+  .ws-save { font-size: 0.72rem; color: var(--sub); margin-left: auto; }
+  .ws-save.ng { color: #ff8a9b; }
+  ul.ws { list-style: none; margin: 8px 0 0; padding: 0; }
+  ul.ws li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 0; border-top: 1px solid var(--line); font-size: 0.86rem; }
+  ul.ws li .nm { flex: 1 1 220px; min-width: 0; word-break: break-word; }
+  ul.ws li .chip { font-size: 0.64rem; color: var(--sub); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; }
+  ul.ws li .chip.cat { color: #c6a8ff; border-color: #4a3a6b; cursor: pointer; }
+  ul.ws li .chip.oshi { color: #ff9ec4; border-color: #6b3050; }
+  ul.ws li .st { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  ul.ws li .st button { font: inherit; font-size: 0.7rem; border: 0; padding: 3px 8px; background: #12142a; color: var(--sub); cursor: pointer; }
+  ul.ws li .st button[aria-pressed="true"][data-s="keep"] { background: #1f4a33; color: #9ee6a8; font-weight: 700; }
+  ul.ws li .st button[aria-pressed="true"][data-s="later"] { background: #4a3f1c; color: #ffd479; font-weight: 700; }
+  ul.ws li .st button[aria-pressed="true"][data-s="skip"] { background: #3a2230; color: #ff8a9b; font-weight: 700; }
+  ul.ws li .memo { flex-basis: 100%; font-size: 0.74rem; color: #ffd9a8; cursor: pointer; }
+  ul.ws li .memo:empty::before { content: "＋メモ"; color: var(--sub); opacity: 0.6; }
+  ul.ws li input.memo-in { flex-basis: 100%; font: inherit; font-size: 0.78rem; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: #0f1020; color: var(--ink); }
+  ul.ws li.skip .nm { opacity: 0.5; }
+  .ws-more { display: block; width: 100%; margin-top: 8px; font: inherit; font-size: 0.78rem; padding: 6px; border-radius: 8px; border: 1px dashed var(--line); background: none; color: var(--sub); cursor: pointer; }
 </style>
 </head>
 <body>
@@ -40,12 +70,31 @@
   <nav class="top" id="site-nav" data-hub-slot>
     <a href="index.html">にじさんじ</a>
     <a href="activity.html">最近の活動</a>
+    <a href="articles.html">まとめ記事</a>
     <a href="edit.html">推しを編集</a>
     <a href="matome.html" aria-current="page">Wiki まとめ調査</a>
   </nav>
 
   <h1 id="matome-title">にじさんじ Wiki「まとめ」ページの調査結果</h1>
   <p class="lead">ページ名に「まとめ」を含むページの一覧の出し方と、Wiki の索引ページがそれをどれだけ載せているかの調査（2026-12-17〜18）。</p>
+
+  <section class="block" id="niji-wiki-sort">
+    <h2>まとめページの整理 <small class="ws-sum" id="ws-sum"></small></h2>
+    <p class="note">ページ名に「まとめ」を含むページ（第一階層）を、見る／保留／不要に振り分けて、種類とメモを付けます。クラウドに保存され、全端末で共有されます。種類のラベルを押すと手で変えられます。</p>
+    <div class="ws-bar">
+      <div class="seg" id="ws-status"><button data-v="none">未整理</button><button data-v="keep">見る</button><button data-v="later">保留</button><button data-v="skip">不要</button><button data-v="all">すべて</button></div>
+      <select id="ws-cat"><option value="">種類: すべて</option></select>
+      <input type="search" id="ws-q" placeholder="ページ名で絞り込み">
+      <label><input type="checkbox" id="ws-oshi"> 推しに関係するページだけ</label>
+    </div>
+    <div class="ws-bar">
+      <button class="auto" id="ws-auto-cat" title="種類が空のページに、ゲーム名の索引・名簿の名前・キーワードから種類を付ける">🪄 種類を自動提案</button>
+      <button class="auto" id="ws-auto-oshi" title="未整理のうち、推しのユニット名・ライバー名を含むページを「見る」にする">🪄 推しに関係するページを「見る」に</button>
+      <span class="ws-save" id="ws-save"></span>
+    </div>
+    <ul class="ws" id="ws-list"></ul>
+    <button class="ws-more" id="ws-more" hidden></button>
+  </section>
 
   <section class="block" id="niji-matome-lists">
     <h2>「まとめ」ページの一覧（Wiki の機能で表示）</h2>
@@ -113,6 +162,140 @@
     return "<li>" + a.outerHTML + "</li>";
   }).join("");
 
+})();
+</script>
+<script src="oshi-store.js"></script>
+<script src="curation-store.js"></script>
+<script>
+// ── まとめページの整理（2026-12-21）──
+(function () {
+  var S = window.OshiStore, C = window.NijiCuration, $ = function (id) { return document.getElementById(id); };
+  var W = "https://wikiwiki.jp/nijisanji/";
+  var CATS = ["ゲーム", "ユニット・ライバー", "企画・イベント", "歌・音楽", "グッズ・ボイス", "配信・動画", "その他"];
+  var STATUS = { keep: "見る", later: "保留", skip: "不要" };
+  var pages = [], inIndex = {}, gameIdx = {}, ws = { data: {}, rev: "" }, oshiNames = [], liverNames = [], unitNames = [];
+  var filt = { status: "none", cat: "", q: "", oshi: false }, shownN = 100, editingMemo = null;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function norm(s) { return String(s || "").normalize("NFKC").toLowerCase(); }
+  function rec(p) { return (ws.data.pages || {})[p] || {}; }
+  function save(t, ng) { var e = $("ws-save"); e.textContent = t; e.className = "ws-save" + (ng ? " ng" : ""); }
+  function persist(mutate, ok) {
+    save("保存中…");
+    return C.update("wiki", function (d) { d.pages = d.pages || {}; mutate(d.pages); }, ws).then(function (r) {
+      ws = { data: r.data, rev: r.rev };
+      save(r.where === "cloud" ? ok || "保存しました" : "この端末だけに保存しました（クラウドに接続できません）", r.where !== "cloud");
+      render(true);
+    }).catch(function (e) { save(String(e.message || e), true); });
+  }
+  function isOshi(p) { var n = norm(p); return oshiNames.some(function (x) { return x && n.indexOf(x) >= 0; }); }
+
+  function guessCat(p) {
+    var n = norm(p);
+    if (gameIdx[p]) return "ゲーム";
+    if (/グッズ|ボイス|cd|アルバム|書籍|コラボカフェ|商品|くじ/.test(n)) return "グッズ・ボイス";
+    if (/歌|楽曲|オリジナル曲|カバー|mv|音楽|ライブ|live|カラオケ/.test(n)) return "歌・音楽";
+    if (/大会|杯|祭|フェス|fes|企画|リレー|選手権|運動会|周年|お披露目|3d|イベント|感謝祭|すごろく|流行語/.test(n)) return "企画・イベント";
+    if (liverNames.concat(unitNames).some(function (x) { return x.length >= 2 && n.indexOf(x) >= 0; })) return "ユニット・ライバー";
+    if (/配信|動画|切り抜き|bgm|ショート|shorts|同時視聴|asmr/.test(n)) return "配信・動画";
+    return "その他";
+  }
+
+  function filtered() {
+    var q = norm(filt.q);
+    return pages.filter(function (p) {
+      var r = rec(p);
+      if (filt.status === "none" ? r.status : filt.status !== "all" && r.status !== filt.status) return false;
+      if (filt.cat && (r.cat || "") !== filt.cat) return false;
+      if (q && norm(p).indexOf(q) < 0) return false;
+      if (filt.oshi && !isOshi(p)) return false;
+      return true;
+    });
+  }
+  function render(keep) {
+    if (!keep) shownN = 100;
+    var cnt = { none: 0, keep: 0, later: 0, skip: 0 };
+    pages.forEach(function (p) { cnt[rec(p).status || "none"]++; });
+    $("ws-sum").textContent = pages.length + "件中 見る " + cnt.keep + "・保留 " + cnt.later + "・不要 " + cnt.skip + "・未整理 " + cnt.none;
+    Array.prototype.forEach.call($("ws-status").querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.v === filt.status));
+      b.textContent = (b.dataset.v === "all" ? "すべて" : b.dataset.v === "none" ? "未整理" : STATUS[b.dataset.v]) + (b.dataset.v !== "all" ? " " + cnt[b.dataset.v] : "");
+    });
+    var list = filtered();
+    $("ws-list").innerHTML = list.slice(0, shownN).map(function (p) {
+      var r = rec(p), idx = inIndex[p] || [];
+      return '<li data-p="' + esc(p) + '" class="' + (r.status || "") + '"><span class="nm"><a href="' + W + encodeURIComponent(p) + '" target="_blank" rel="noopener">' + esc(p) + "</a></span>" +
+        (isOshi(p) ? '<span class="chip oshi">推し</span>' : "") +
+        '<span class="chip cat" data-act="cat" title="押すと種類を変える">' + esc(r.cat || "種類なし") + "</span>" +
+        (idx.length ? '<span class="chip" title="このページを載せている Wiki の索引">' + esc(idx.join("・")) + "</span>" : '<span class="chip" title="どの索引にも載っていない">索引なし</span>') +
+        '<span class="st">' + Object.keys(STATUS).map(function (k) { return '<button data-s="' + k + '" aria-pressed="' + (r.status === k) + '">' + STATUS[k] + "</button>"; }).join("") + "</span>" +
+        (editingMemo === p ? '<input class="memo-in" type="text" value="' + esc(r.memo || "") + '" placeholder="メモ（Enter で保存）">' : '<span class="memo" data-act="memo">' + esc(r.memo || "") + "</span>") + "</li>";
+    }).join("") || '<li style="color:var(--sub)">該当するページはありません。</li>';
+    var rest = list.length - shownN;
+    $("ws-more").hidden = rest <= 0; $("ws-more").textContent = "ほか " + rest + " 件を表示";
+    var mi = $("ws-list").querySelector(".memo-in"); if (mi) mi.focus();
+  }
+
+  $("ws-status").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; filt.status = b.dataset.v; render(); });
+  $("ws-cat").addEventListener("change", function () { filt.cat = this.value; render(); });
+  $("ws-q").addEventListener("input", function () { filt.q = this.value; render(); });
+  $("ws-oshi").addEventListener("change", function () { filt.oshi = this.checked; render(); });
+  $("ws-more").addEventListener("click", function () { shownN += 100; render(true); });
+  $("ws-list").addEventListener("click", function (e) {
+    var li = e.target.closest("li[data-p]"); if (!li) return;
+    var p = li.dataset.p, b = e.target.closest("button[data-s]");
+    if (b) { var s = b.dataset.s; persist(function (pg) { pg[p] = pg[p] || {}; if (pg[p].status === s) delete pg[p].status; else pg[p].status = s; }); return; }
+    var act = e.target.closest("[data-act]"); if (!act) return;
+    if (act.dataset.act === "cat") {
+      var cur = rec(p).cat || "", next = CATS[(CATS.indexOf(cur) + 1) % CATS.length];  // 押すたびに次の種類へ
+      persist(function (pg) { pg[p] = pg[p] || {}; pg[p].cat = next; }, "種類: " + next);
+    }
+    if (act.dataset.act === "memo") { editingMemo = p; render(true); }
+  });
+  $("ws-list").addEventListener("keydown", function (e) {
+    if (!e.target.classList.contains("memo-in")) return;
+    if (e.key === "Escape") { editingMemo = null; render(true); return; }
+    if (e.key !== "Enter") return;
+    var p = e.target.closest("li").dataset.p, v = e.target.value.trim(); editingMemo = null;
+    persist(function (pg) { pg[p] = pg[p] || {}; if (v) pg[p].memo = v; else delete pg[p].memo; }, "メモを保存しました");
+  });
+  $("ws-list").addEventListener("focusout", function (e) {
+    if (!e.target.classList.contains("memo-in") || editingMemo === null) return;
+    var p = e.target.closest("li").dataset.p, v = e.target.value.trim(), old = rec(p).memo || ""; editingMemo = null;
+    if (v === old) { render(true); return; }
+    persist(function (pg) { pg[p] = pg[p] || {}; if (v) pg[p].memo = v; else delete pg[p].memo; }, "メモを保存しました");
+  });
+  $("ws-auto-cat").addEventListener("click", function () {
+    var n = 0;
+    persist(function (pg) { pages.forEach(function (p) { if (pg[p] && pg[p].cat) return; pg[p] = pg[p] || {}; pg[p].cat = guessCat(p); n++; }); }, "").then(function () { save("種類を " + n + " 件に付けました（ラベルを押すと直せます）"); });
+  });
+  $("ws-auto-oshi").addEventListener("click", function () {
+    var n = 0;
+    persist(function (pg) { pages.forEach(function (p) { if ((pg[p] || {}).status || !isOshi(p)) return; pg[p] = pg[p] || {}; pg[p].status = "keep"; n++; }); }, "").then(function () { save("推しに関係する " + n + " 件を「見る」にしました"); });
+  });
+
+  // ── 起動: ページ名・索引・名簿・推し・整理データ ──
+  function loadScript(src) { return new Promise(function (ok) { var s = document.createElement("script"); s.src = src; s.onload = s.onerror = ok; document.head.appendChild(s); }); }
+  $("ws-list").innerHTML = '<li style="color:var(--sub)">読み込み中…</li>';
+  CATS.forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; $("ws-cat").appendChild(o); });
+  Promise.all([loadScript("../data/wikiwiki-pages.js"), loadScript("../data/matome-index-links.js"), new Promise(function (ok) { S.loadRoster(ok); })]).then(function () {
+    var wk = ((window.WIKIWIKI_PAGES || {}).wikis || []).filter(function (w) { return w.key === "nijisanji"; })[0];
+    pages = wk ? wk.pages.filter(function (p) { return /まとめ/.test(p) && p.indexOf("/") < 0; }) : [];
+    (((window.MATOME_INDEX_LINKS || {}).indexes) || []).forEach(function (ix) {
+      var label = ix.key === "game" ? "ゲーム索引" : ix.key === "menubar" ? "MenuBar" : "一覧の一覧";
+      (ix.links || []).forEach(function (p) { (inIndex[p] = inIndex[p] || []).push(label); if (ix.key === "game") gameIdx[p] = 1; });
+    });
+    var R = window.NIJISANJI_ROSTER || { livers: [], units: [] };
+    liverNames = R.livers.map(function (l) { return norm(l.name); });
+    unitNames = (R.units || []).filter(function (u) { return u.wiki; }).map(function (u) { return norm(u.name); });
+    return Promise.all([S.load(), C.load("wiki")]);
+  }).then(function (r) {
+    var o = r[0]; ws = r[1];
+    oshiNames = o.units.map(norm).concat(o.livers.map(function (sl) { var l = S.liver(sl); return l ? norm(l.name) : ""; }));
+    // ユニットのメンバーの名前も推しに含める
+    o.units.forEach(function (u) { var x = S.unit(u); if (x) x.members.forEach(function (m) { oshiNames.push(norm(String(m).replace(/^\(|\)$/g, ""))); }); });
+    if (!ws.cloudOk) save("クラウドに接続できないため、この端末の保存分を表示しています", true);
+    render();
+  });
 })();
 </script>
 <script src="/mobile-hub/hub-header.js"></script>
