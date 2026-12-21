@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASMR｜にじさんじ｜mobile-hub</title>
+<!--
+  推しライバーの ASMR 配信・動画のまとめ（2026-12-22）。
+  データ: ../data/nijisanji-asmr.js（scrape/07。チャンネルの全期間から ASMR らしいタイトルを広めに拾ったもの。GitHub Actions が1日1回更新）
+        ＋ ../data/nijisanji-activity.js（最近の活動。30分ごと。新しい ASMR はこちらで先に拾う）
+  判定: 【ASMR】・3Dio・耳かき・咀嚼音などがはっきり書かれ、ゲーム配信ではないもの＝ASMR。それ以外（睡眠導入のゲーム配信・囁き実況など）＝候補。
+  手直し: 整理データ classify（curation-store.js）の videos[動画ID].asmr = true（入れる）／false（違う）。kind:"ASMR" も入れる扱い。
+  URL: asmr.html?l=<slug>&tag=耳かき&m=only|none&y=2025&q=…&sort=new|old|long
+-->
+<style>
+  :root { color-scheme: dark; --bg: #100f1f; --card: #191830; --card2: #221f3e; --ink: #f0eefa; --sub: #a29ec4; --line: #2e2b52;
+          --accent: #b48cff; --accent2: #7cc4ff; --lock: #ffd479; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #2a2150 0%, transparent 60%), var(--bg); color: var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif; min-height: 100vh; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 14px 60px; }
+  nav.top { display: flex; gap: 14px; align-items: center; font-size: 0.82rem; padding: 12px 0; flex-wrap: wrap; }
+  nav.top a { text-decoration: none; color: var(--sub); }
+  nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  nav.top .spacer { flex: 1; }
+  nav.top .upd { font-size: 0.72rem; color: var(--sub); }
+  h1 { font-size: 1.7rem; margin: 8px 0 2px; letter-spacing: 0.04em; }
+  h1 small { font-size: 0.82rem; color: var(--sub); font-weight: 400; margin-left: 8px; letter-spacing: 0; }
+  .lead { color: var(--sub); font-size: 0.8rem; margin: 0 0 12px; }
+
+  /* ライバー */
+  .livers { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; }
+  .livers button { flex: none; display: flex; align-items: center; gap: 8px; font: inherit; font-size: 0.82rem; padding: 4px 14px 4px 4px; border-radius: 999px;
+                   border: 1px solid var(--line); background: var(--card); color: var(--sub); cursor: pointer; }
+  .livers button.all { padding: 6px 14px; }
+  .livers img, .livers .ini { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid var(--c, #444); background: #2e2b52; display: grid; place-items: center; font-size: 0.7rem; }
+  .livers .n { font-size: 0.7rem; opacity: 0.75; }
+  .livers button[aria-pressed="true"] { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; border-color: transparent; font-weight: 700; }
+
+  /* 絞り込み */
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 0.76rem; border: 0; padding: 6px 10px; background: var(--card); color: var(--sub); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--card2); color: var(--ink); font-weight: 700; }
+  .bar select, .bar input[type=search] { font: inherit; font-size: 0.8rem; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .bar input[type=search] { min-width: 160px; flex: 1 1 160px; max-width: 280px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+  .tags button { font: inherit; font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--sub); cursor: pointer; }
+  .tags button[aria-pressed="true"] { border-color: var(--accent); color: #fff; background: rgba(180,140,255,0.22); font-weight: 700; }
+  .tags .n { opacity: 0.7; margin-left: 3px; font-size: 0.66rem; }
+  button.curate { font: inherit; font-size: 0.78rem; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--sub); cursor: pointer; }
+  button.curate[aria-pressed="true"] { background: #3a2f12; color: #ffd479; border-color: #7a6320; font-weight: 700; }
+  .sum { font-size: 0.76rem; color: var(--sub); margin-left: auto; }
+  .save { font-size: 0.72rem; color: var(--sub); }
+  .save.ng { color: #ff8a9b; }
+
+  /* 一覧 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .item a.v { text-decoration: none; display: block; }
+  .item .thumb { position: relative; aspect-ratio: 16 / 9; background: #2e2b52; }
+  .item .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .item .du { position: absolute; right: 6px; bottom: 6px; font-size: 0.68rem; background: rgba(0,0,0,0.75); padding: 1px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .item .lk { position: absolute; left: 6px; top: 6px; font-size: 0.64rem; font-weight: 800; background: rgba(40,30,0,0.85); color: var(--lock); padding: 2px 7px; border-radius: 6px; }
+  .item .new { position: absolute; right: 6px; top: 6px; font-size: 0.62rem; font-weight: 800; background: #ff4d8a; color: #fff; padding: 2px 7px; border-radius: 6px; }
+  .item .tx { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .item .t { font-size: 0.82rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .s { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--sub); flex-wrap: wrap; margin-top: auto; }
+  .item .s img, .item .s .ini { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; background: #2e2b52; display: grid; place-items: center; font-size: 0.55rem; }
+  .item .tg { font-size: 0.62rem; color: #d7c6ff; border: 1px solid #4a3d7a; border-radius: 6px; padding: 0 5px; }
+  .item .ops { display: none; gap: 6px; padding: 0 10px 10px; }
+  .is-curating .item .ops { display: flex; }
+  .ops button { font: inherit; font-size: 0.72rem; padding: 3px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); cursor: pointer; }
+  .ops button.no { color: #ff8a9b; border-color: #6b2b39; }
+  .ops button.yes { color: #9ee6a8; border-color: #2f6b45; }
+  .empty { color: var(--sub); font-size: 0.86rem; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; }
+  h2.grp { font-size: 0.95rem; margin: 26px 0 6px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  h2.grp small { color: var(--sub); font-weight: 400; font-size: 0.74rem; }
+  .cand { background: #1b1a2a; border: 1px solid #4a3f1c; border-radius: 14px; padding: 10px 12px; }
+  .cand[hidden] { display: none; }
+  .cand .hint { color: var(--sub); font-size: 0.74rem; margin: 0 0 8px; }
+  .cand .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .cand .tools button { font: inherit; font-size: 0.74rem; padding: 5px 10px; border-radius: 8px; border: 1px solid #7a6320; background: #3a2f12; color: #ffd479; cursor: pointer; }
+  .cand ul { list-style: none; margin: 0; padding: 0; }
+  .cand li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 0.78rem; flex-wrap: wrap; }
+  .cand li img { width: 80px; height: 45px; object-fit: cover; border-radius: 6px; flex: none; }
+  .cand li .tt { flex: 1 1 240px; min-width: 0; }
+  .cand li .tt a { text-decoration: none; }
+  .cand li .why { font-size: 0.66rem; color: var(--sub); display: block; }
+  .cand li.off { opacity: 0.45; }
+  .foot { margin-top: 26px; font-size: 0.72rem; color: var(--sub); line-height: 1.8; }
+  .foot a { color: #c9b8ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="activity.html">最近の活動</a>
+    <a href="asmr.html" aria-current="page">ASMR</a>
+    <a href="articles.html">まとめ記事</a>
+    <a href="edit.html">推しを編集</a>
+    <span class="spacer"></span>
+    <span class="upd" id="asmr-updated"></span>
+  </nav>
+
+  <h1 id="asmr-title">ASMR <small id="asmr-count"></small></h1>
+  <p class="lead">推しライバーの ASMR 配信・動画（チャンネルの全期間）。種類はタイトルから自動で付けています。</p>
+
+  <div class="livers" id="asmr-livers" role="tablist" aria-label="ライバー"></div>
+
+  <div class="bar" id="asmr-bar">
+    <div class="seg" id="asmr-members"><button data-v="">すべて</button><button data-v="only">🔒 メン限</button><button data-v="none">メン限以外</button></div>
+    <select id="asmr-year" aria-label="年"><option value="">すべての年</option></select>
+    <select id="asmr-sort" aria-label="並べ替え"><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option></select>
+    <input type="search" id="asmr-q" placeholder="タイトルで絞り込み">
+    <button class="curate" id="asmr-curate" aria-pressed="false" title="ASMR かどうかを手で直す">✎ 整理</button>
+    <span class="save" id="asmr-save"></span>
+    <span class="sum" id="asmr-sum"></span>
+  </div>
+  <div class="tags" id="asmr-tags"></div>
+
+  <section id="asmr-list"></section>
+
+  <section id="asmr-cand-sec">
+    <h2 class="grp" id="asmr-cand-h">ASMR か確認が必要な候補 <small id="asmr-cand-n"></small> <button class="curate" id="asmr-cand-toggle" style="font-size:0.72rem;padding:3px 10px">表示する</button></h2>
+    <div class="cand" id="asmr-cand" hidden>
+      <p class="hint">タイトルに「睡眠導入」「囁き」などがある、またはゲーム配信の中で ASMR に触れているもの。「入れる」で上の一覧に入り、「違う」でここから消えます（クラウドに保存・全端末に反映）。</p>
+      <div class="tools">
+        <button id="cand-auto-game" title="候補のうち、ゲーム配信と判定されているものをまとめて「違う」にする">🪄 ゲーム配信の候補をまとめて「違う」に</button>
+        <button id="cand-show-off" aria-pressed="false">「違う」にしたものも表示</button>
+      </div>
+      <ul id="asmr-cand-list"></ul>
+    </div>
+  </section>
+
+  <div class="foot" id="asmr-credits">
+    配信・動画: 各ライバーの YouTube チャンネル（サムネイルは YouTube の画像を直接表示）。🔒 はメンバー限定（見るにはメンバーシップが必要）。
+    日付はメン限以外は正確な公開日時、メン限は「◯年前」などからの概算です。毎日1回、全期間を見直して更新します（新しい配信は「最近の活動」から30分ごとに入ります）。
+    顔画像: にじさんじ公式サイト（© ANYCOLOR, Inc.）。
+  </div>
+</div>
+
+<script src="oshi-store.js?v=20261222b"></script>
+<script src="classify.js?v=20261222b"></script>
+<script src="curation-store.js?v=20261222b"></script>
+<script>
+(function () {
+  var S = window.OshiStore, C = window.NijiCuration, NC = window.NijiClassify, $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function th(id) { return "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; }
+  function yt(id) { return "https://www.youtube.com/watch?v=" + id; }
+  function ymd(ts, approx) { var d = new Date(ts * 1000); return approx ? d.getFullYear() + "/" + (d.getMonth() + 1) + "頃" : d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); }
+  function dur(s) { if (!s) return ""; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ":" + ("0" + m).slice(-2) : m + "分"; }
+
+  // ── 判定 ──
+  var STRONG = /asmr|耳かき|耳掃除|バイノーラル|binaural|ku100|3dio|咀嚼|whisper|添い寝|耳ふー|オノマトペ|イヤホン推奨|ヘッドホン推奨|マッサージ/i;
+  var PICK = /asmr|耳かき|耳掃除|囁き|ささやき|添い寝|吐息|バイノーラル|binaural|ku100|3dio|whisper|咀嚼|睡眠導入|寝かしつけ|マッサージ|耳ふー|オノマトペ|イヤホン推奨|ヘッドホン推奨/i;
+  var TAGS = [
+    ["耳かき", /耳かき|耳掃除|ear ?clean/i], ["囁き", /囁|ささや|whisper|こしょこしょ|ひそひそ/i], ["咀嚼音", /咀嚼|mukbang|eating|もぐもぐ/i],
+    ["添い寝・睡眠", /添い寝|睡眠|寝かしつけ|寝かせ|おやすみ|sleep|寝落ち/i], ["マッサージ", /マッサージ|massage|あわあわ|泡|オイル/i],
+    ["バイノーラル", /バイノーラル|binaural|3dio|ku100/i], ["吐息・近距離", /吐息|近距離|耳ふー|耳元/i], ["おしゃべり", /雑談|おしゃべり|chat|talk|お話/i]
+  ];
+  var cur = { data: {}, rev: "" };
+  function judge(it, l) {  // "asmr" | "cand" | "off"（候補を「違う」にしたもの）| null（対象外）
+    var v = (cur.data.videos || {})[it.id] || {};
+    if (v.asmr === true || v.kind === "ASMR") return "asmr";
+    var t = it.title.normalize("NFKC");
+    if (v.asmr === false) return PICK.test(t) ? "off" : null;
+    if (!PICK.test(t)) return null;
+    var c = NC.applyCuration(NC.classify(it, l), it, cur.data);
+    if (c.kind === "ASMR") return "asmr";
+    if (/【[^】]*asmr[^】]*】|^asmr/i.test(t)) return "asmr";  // 【ASMR】と銘打っているものはゲームと判定されていても ASMR
+    return STRONG.test(t) && c.kind !== "ゲーム" ? "asmr" : "cand";
+  }
+  function tagsOf(t) { t = t.normalize("NFKC"); return TAGS.filter(function (x) { return x[1].test(t); }).map(function (x) { return x[0]; }); }
+
+  // ── データ ──
+  var all = [], oshi = null, D = null, A = null;
+  var st = { l: "", tag: "", m: "", y: "", q: "", sort: "new" }, curating = false, showOff = false;
+  function build() {
+    var seen = {}, out = [];
+    function add(slug, it, src) {
+      if (seen[it.id]) return; seen[it.id] = 1;
+      var l = S.liver(slug); out.push({ it: it, l: l, slug: slug, src: src });
+    }
+    oshi.livers.forEach(function (slug) {
+      ((D.livers[slug] || {}).items || []).forEach(function (it) { add(slug, it, "asmr"); });
+      ((A && A.livers[slug] || {}).items || []).forEach(function (it) { if (!it.status && PICK.test(it.title)) add(slug, it, "activity"); });
+    });
+    // 最近の活動の方が日時が正確なことがある
+    if (A) out.forEach(function (x) {
+      var r = (A.livers[x.slug] || {}).items || [];
+      for (var i = 0; i < r.length; i++) if (r[i].id === x.it.id && !r[i].approx && x.it.approx) { x.it = Object.assign({}, x.it, { ts: r[i].ts, approx: false }); break; }
+    });
+    all = out;
+  }
+  function judged() { return all.map(function (x) { x.j = judge(x.it, x.l); x.tags = tagsOf(x.it.title); x.c = NC.classify(x.it, x.l); return x; }).filter(function (x) { return x.j; }); }
+
+  function render() {
+    var xs = judged(), asmr = xs.filter(function (x) { return x.j === "asmr"; }), now = Date.now() / 1000;
+    // ライバー
+    var byL = {}; asmr.forEach(function (x) { byL[x.slug] = (byL[x.slug] || 0) + 1; });
+    $("asmr-livers").innerHTML = '<button class="all" data-l="" aria-pressed="' + (!st.l) + '">すべて <span class="n">' + asmr.length + "</span></button>" +
+      oshi.livers.map(function (slug) {
+        var l = S.liver(slug); if (!l) return "";
+        return '<button data-l="' + esc(slug) + '" aria-pressed="' + (st.l === slug) + '" style="--c:' + esc(l.color || "#444") + '">' +
+          (l.face ? '<img src="' + esc(S.img(l.face, 64)) + '" alt="">' : '<span class="ini">' + esc(l.name.charAt(0)) + "</span>") +
+          esc(l.name) + ' <span class="n">' + (byL[slug] || 0) + "</span></button>";
+      }).join("");
+    var inL = asmr.filter(function (x) { return !st.l || x.slug === st.l; });
+    // 年
+    var years = {}; inL.forEach(function (x) { years[new Date(x.it.ts * 1000).getFullYear()] = 1; });
+    var ysel = $("asmr-year"), keepY = st.y;
+    ysel.innerHTML = '<option value="">すべての年</option>' + Object.keys(years).sort().reverse().map(function (y) { return '<option value="' + y + '"' + (y === keepY ? " selected" : "") + ">" + y + "年</option>"; }).join("");
+    // 種類（タグ）
+    var tc = {}; inL.forEach(function (x) { x.tags.forEach(function (t) { tc[t] = (tc[t] || 0) + 1; }); });
+    $("asmr-tags").innerHTML = TAGS.filter(function (t) { return tc[t[0]]; }).map(function (t) {
+      return '<button data-t="' + esc(t[0]) + '" aria-pressed="' + (st.tag === t[0]) + '">' + esc(t[0]) + '<span class="n">' + tc[t[0]] + "</span></button>";
+    }).join("");
+    // 絞り込み
+    var q = NC.norm(st.q);
+    var list = inL.filter(function (x) {
+      if (st.m === "only" && !x.it.members) return false;
+      if (st.m === "none" && x.it.members) return false;
+      if (st.y && String(new Date(x.it.ts * 1000).getFullYear()) !== st.y) return false;
+      if (st.tag && x.tags.indexOf(st.tag) < 0) return false;
+      if (q && NC.norm(x.it.title).indexOf(q) < 0) return false;
+      return true;
+    });
+    list.sort(st.sort === "old" ? function (a, b) { return a.it.ts - b.it.ts; } : st.sort === "long" ? function (a, b) { return (b.it.dur || 0) - (a.it.dur || 0); } : function (a, b) { return b.it.ts - a.it.ts; });
+    var sec = list.reduce(function (a, x) { return a + (x.it.dur || 0); }, 0);
+    $("asmr-count").textContent = asmr.length + " 件";
+    $("asmr-sum").textContent = list.length + " 件・計 " + Math.round(sec / 3600) + " 時間";
+    $("asmr-list").innerHTML = list.length ? '<div class="grid" id="asmr-grid">' + list.map(function (x) { return card(x, now); }).join("") + "</div>" : '<div class="empty">条件に合う ASMR はありません。</div>';
+    renderCand(xs);
+  }
+  function card(x, now) {
+    var it = x.it, l = x.l;
+    return '<article class="item" data-id="' + esc(it.id) + '"><a class="v" href="' + yt(it.id) + '" target="_blank" rel="noopener" title="' + esc(it.title) + '">' +
+      '<div class="thumb"><img src="' + th(it.id) + '" alt="">' + (it.members ? '<span class="lk">🔒 メン限</span>' : "") +
+      (now - it.ts < 14 * 86400 ? '<span class="new">NEW</span>' : "") + (it.dur ? '<span class="du">' + dur(it.dur) + "</span>" : "") + "</div>" +
+      '<div class="tx"><span class="t">' + esc(x.c.shown || it.title) + "</span>" +
+      '<span class="s">' + (l && l.face ? '<img src="' + esc(S.img(l.face, 40)) + '" alt="">' : "") + esc(l ? l.name : x.slug) + "・" + ymd(it.ts, it.approx) +
+      x.tags.slice(0, 3).map(function (t) { return '<span class="tg">' + esc(t) + "</span>"; }).join("") + "</span></div></a>" +
+      '<div class="ops"><button class="no" data-act="no">ASMR ではない</button></div></article>';
+  }
+  function renderCand(xs) {
+    var cand = xs.filter(function (x) { return (x.j === "cand" || (showOff && x.j === "off")) && (!st.l || x.slug === st.l); }).sort(function (a, b) { return b.it.ts - a.it.ts; });
+    var nCand = xs.filter(function (x) { return x.j === "cand" && (!st.l || x.slug === st.l); }).length;
+    $("asmr-cand-n").textContent = nCand + " 件";
+    $("asmr-cand-list").innerHTML = cand.map(function (x) {
+      var why = x.c.kind === "ゲーム" ? "ゲーム配信（" + (x.c.series || "") + "）" : "「" + (x.it.title.match(PICK) || [""])[0] + "」を含む";
+      return '<li data-id="' + esc(x.it.id) + '" class="' + (x.j === "off" ? "off" : "") + '"><img src="' + th(x.it.id) + '" alt=""><span class="tt"><a href="' + yt(x.it.id) + '" target="_blank" rel="noopener">' +
+        (x.it.members ? "🔒 " : "") + esc(x.it.title) + '</a><span class="why">' + esc(x.l ? x.l.name : x.slug) + "・" + ymd(x.it.ts, x.it.approx) + "・" + esc(why) + "</span></span>" +
+        '<span class="ops" style="display:flex"><button class="yes" data-act="yes">入れる</button>' + (x.j === "off" ? '<button data-act="undo">戻す</button>' : '<button class="no" data-act="no">違う</button>') + "</span></li>";
+    }).join("") || '<li style="color:var(--sub)">確認が必要な候補はありません。</li>';
+  }
+
+  // ── 保存（整理データ classify の videos[id].asmr）──
+  function saveMsg(t, ng) { var e = $("asmr-save"); e.textContent = t; e.className = "save" + (ng ? " ng" : ""); }
+  function setAsmr(ids, v) {
+    saveMsg("保存中…");
+    return C.update("classify", function (d) {
+      d.videos = d.videos || {};
+      ids.forEach(function (id) {
+        var e = d.videos[id] || {};
+        if (v === null) delete e.asmr; else e.asmr = v;
+        if (v === false && e.kind === "ASMR") delete e.kind;
+        if (Object.keys(e).length) d.videos[id] = e; else delete d.videos[id];
+      });
+    }, cur).then(function (r) {
+      cur = { data: r.data, rev: r.rev };
+      saveMsg(r.where === "cloud" ? "保存しました（全端末に反映）" : "この端末だけに保存しました（クラウドに接続できません）", r.where !== "cloud");
+      render();
+    }).catch(function (e) { saveMsg(String(e.message || e), true); });
+  }
+
+  // ── 操作 ──
+  function syncUrl() {
+    var p = new URLSearchParams();
+    if (st.l) p.set("l", st.l); if (st.tag) p.set("tag", st.tag); if (st.m) p.set("m", st.m); if (st.y) p.set("y", st.y); if (st.q) p.set("q", st.q); if (st.sort !== "new") p.set("sort", st.sort);
+    history.replaceState(null, "", p.toString() ? "?" + p.toString() : location.pathname);
+  }
+  function setSeg(id, v) { Array.prototype.forEach.call($(id).querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }
+  $("asmr-livers").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.l = b.dataset.l; st.y = ""; render(); syncUrl(); });
+  $("asmr-tags").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.tag = st.tag === b.dataset.t ? "" : b.dataset.t; render(); syncUrl(); });
+  $("asmr-members").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.m = b.dataset.v; setSeg("asmr-members", st.m); render(); syncUrl(); });
+  $("asmr-year").addEventListener("change", function () { st.y = this.value; render(); syncUrl(); });
+  $("asmr-sort").addEventListener("change", function () { st.sort = this.value; render(); syncUrl(); });
+  $("asmr-q").addEventListener("input", function () { st.q = this.value; render(); syncUrl(); });
+  $("asmr-curate").addEventListener("click", function () { curating = !curating; this.setAttribute("aria-pressed", String(curating)); document.body.classList.toggle("is-curating", curating); });
+  $("asmr-list").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]"); if (!b) return; e.preventDefault();
+    setAsmr([b.closest("[data-id]").dataset.id], false);
+  });
+  $("asmr-cand-toggle").addEventListener("click", function () { var c = $("asmr-cand"); c.hidden = !c.hidden; this.textContent = c.hidden ? "表示する" : "隠す"; });
+  $("asmr-cand-list").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var id = b.closest("[data-id]").dataset.id;
+    setAsmr([id], b.dataset.act === "yes" ? true : b.dataset.act === "no" ? false : null);
+  });
+  $("cand-show-off").addEventListener("click", function () { showOff = !showOff; this.setAttribute("aria-pressed", String(showOff)); this.textContent = showOff ? "「違う」にしたものを隠す" : "「違う」にしたものも表示"; render(); });
+  $("cand-auto-game").addEventListener("click", function () {
+    var ids = judged().filter(function (x) { return x.j === "cand" && x.c.kind === "ゲーム"; }).map(function (x) { return x.it.id; });
+    if (!ids.length) { saveMsg("ゲーム配信の候補はありません"); return; }
+    setAsmr(ids, false).then(function () { saveMsg("ゲーム配信の候補 " + ids.length + " 件を「違う」にしました（「違う」にしたものも表示 → 戻す で取り消せます）"); });
+  });
+
+  // ── 起動 ──
+  var q = new URLSearchParams(location.search);
+  st.l = q.get("l") || ""; st.tag = q.get("tag") || ""; st.m = ["only", "none"].indexOf(q.get("m")) >= 0 ? q.get("m") : ""; st.y = q.get("y") || ""; st.q = q.get("q") || "";
+  st.sort = ["old", "long"].indexOf(q.get("sort")) >= 0 ? q.get("sort") : "new";
+  $("asmr-q").value = st.q; $("asmr-sort").value = st.sort; setSeg("asmr-members", st.m);
+  function loadScript(src) { return new Promise(function (ok) { var s = document.createElement("script"); s.src = src; s.onload = s.onerror = ok; document.head.appendChild(s); }); }
+  var v = Math.floor(Date.now() / 300000);
+  S.loadRoster(function () {
+    Promise.all([loadScript("../data/nijisanji-asmr.js?v=" + v), loadScript("../data/nijisanji-activity.js?v=" + v)]).then(function () {
+      D = window.NIJISANJI_ASMR; A = window.NIJISANJI_ACTIVITY || null;
+      if (!D) { $("asmr-list").innerHTML = '<div class="empty">ASMR のデータを読み込めませんでした。</div>'; return; }
+      var f = new Date(D.fetchedAt); $("asmr-updated").textContent = "全期間の見直し " + (f.getMonth() + 1) + "/" + f.getDate();
+      return Promise.all([S.load(), C.load("classify")]).then(function (r) { oshi = r[0]; cur = r[1]; build(); render(); });
+    });
+  });
+  window.AsmrPage = { judged: function () { return judged(); } };  // 確認用
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

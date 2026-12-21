@@ -81,9 +81,11 @@
       if (head && head.length <= 40 && head !== trimDeco(title.replace(BRACKET, ""))) parts.push(head); else head = "";
     }
     var hay = segs.join(" ") + " " + title, kind = null, series = null;
+    // 種類の判定は全角を半角にそろえてから（【ＡＳＭＲ】などを拾う。2026-12-22）
+    var segN = segs.join(" ").normalize("NFKC"), titleN = title.normalize("NFKC");
     for (var i = 0; i < KINDS.length; i++) {
       var K = KINDS[i];
-      if (K.k === "メン限" ? (it.members || K.re.test(segs.join(" "))) : K.re.test(K.videoOnly ? title : segs.join(" ") || title)) {
+      if (K.k === "メン限" ? (it.members || K.re.test(segN)) : K.re.test(K.videoOnly ? titleN : segN || titleN)) {
         if (K.videoOnly && it.kind !== "video") continue;
         kind = K.k; break;
       }

@@ -1,0 +1,45 @@
+# にじさんじ「ASMR」（nijisanji/asmr.html のデータ data/nijisanji-asmr.js）を1日1回作り直す。2026-12-22
+# 推しライバーのチャンネルを全期間見直すので約8分かかる（新しい ASMR は「最近の活動」の30分ごとの更新でページに先に出る）。
+# スクリプトの正本は F:\運用\mobile-hub\scrape\07_fetch_oshi_asmr.py（build.ps1 が _updater/ にコピー）。
+name: nijisanji-asmr
+
+on:
+  schedule:
+    - cron: "23 18 * * *"   # 毎日 3:23（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nijisanji-asmr
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: yt-dlp を入れる
+        run: pip install -U yt-dlp
+      - name: 推しライバーの ASMR を集める
+        run: >-
+          python _updater/07_fetch_oshi_asmr.py
+          --out data/nijisanji-asmr.js
+          --cache _updater/cache
+      - name: commit と push（データだけ）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nijisanji-asmr.js _updater/cache/asmr-times.json
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -q -m "nijisanji: ASMR を自動更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
