@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         My Blocker（iPad 版・YouTube 広告の早送り）
 // @namespace    mobile-hub
-// @version      0.1.1
+// @version      0.2.0
 // @description  YouTube の広告をミュート＋倍速で早送りし、広告中は動きのない覆い（直前の画面かサムネイル）を重ねる。他サイトの埋め込みプレーヤーにも効く
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
@@ -33,6 +33,15 @@
   var MEASURE_MS = 900;
   var SLOW_RATE = 3;
   var RESTORE_WATCH_MS = 4000; // 広告後、元のミュート/速度を保ち直す期間（YouTube が自分の保存値で上書きするため）
+  // 終端手前へシークしても広告が終わらない（位置が進まない）とき、この時間後に「終端の1秒手前へシークして再生」をもう1回だけ試す（0.2.0〜）
+  var SEEK2_AFTER_MS = 2500;
+  var SEEK2_MARGIN_S = 1.0;
+  // 観測ログ（0.2.0〜、利用者の指示「モバイルでスキップに10秒以上かかる。状況を観測して改善」）: 広告ポッド1つごとに、
+  // 倍率を受け付けたか・実効倍率・シークした時刻と前後の位置・終わった時刻を、自分の Worker（/mb-ios-log）へ送る。
+  // 送るのは広告の動きだけ（動画ID・ページの種類・端末の UA）。ページあたり最大 LOG_MAX 件
+  var LOG_URL = 'https://anime-favorites-sync.kazitayoshiki.workers.dev/mb-ios-log';
+  var LOG_MAX = 12;
+  var VERSION = '0.2.0';
   var CAP_EVERY_TICKS = 3; // 本編の画面を写し取る間隔（≒0.9秒。iPad の負担を抑える）
   var CAP_MAX_W = 960;
 
@@ -42,6 +51,8 @@
   var cap = null; // { vid, cv: [canvas, canvas], cur, n, lastT }
   var cover = null; // { host, canPop, shown, fs, bg, thumb, key }
   var tick = 0;
+  var ep = null; // 観測ログ: { at, vid, ads: [ { at, dur, rate, eff, seek: [ {at, why, from, to} ], end } ], samples }
+  var logSent = 0;
 
   function log(m) { try { console.log('[MB-YT-IPAD] ' + m); } catch (_) {} }
 
@@ -72,6 +83,7 @@
       restore = { muted: snap.muted, rate: snap.rate, until: Date.now() + RESTORE_WATCH_MS };
       snap = null;
       fast = null;
+      sendEp();
       log('restoring muted=' + restore.muted + ' rate=' + restore.rate);
     }
     if (!restore) return;
@@ -79,6 +91,19 @@
     if (!v) return;
     if (v.muted !== restore.muted) v.muted = restore.muted;
     if (v.playbackRate !== restore.rate) { try { v.playbackRate = restore.rate; } catch (_) {} }
+  }
+
+  function sendEp() {
+    var e = ep; ep = null;
+    if (!e || logSent >= LOG_MAX) return;
+    var now = Date.now();
+    if (fast && fast.ad && fast.ad.end == null) fast.ad.end = now - e.at;
+    e.ads.forEach(function (a) { if (a.end == null) a.end = now - e.at; });
+    logSent++;
+    var rec = { v: VERSION, kind: 'ad', page: window === window.top ? 'top' : 'frame', path: location.pathname.split('/')[1] || '', vid: e.vid, ms: now - e.at,
+      ads: e.ads, samples: e.samples, hidden: document.hidden ? 1 : 0, at: e.at };
+    log('ad pod done in ' + rec.ms + 'ms ' + JSON.stringify(e.ads));
+    try { fetch(LOG_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(rec), keepalive: true, credentials: 'omit' }).catch(function () {}); } catch (_) {}
   }
 
   // ミュート + 倍速で広告を自然に最後まで進める。早送りが効いていない（止まった／想定時間を過ぎた）ときだけ終端手前へ1回シーク
@@ -89,26 +114,49 @@
     if (!snap) {
       snap = { muted: v.muted, rate: v.playbackRate };
       restore = null;
+      ep = { at: now, vid: videoId(), ads: [], samples: [] };
       log('ad start: snapshot muted=' + v.muted + ' rate=' + v.playbackRate);
     }
     var t = v.currentTime, dur = v.duration;
     // ポッド内で次の広告に替わった（長さが変わった／先頭へ巻き戻った）ら計り直す
-    if (!fast || dur !== fast.dur || t < fast.lastT - 1) {
-      fast = { at: now, dur: dur, lastT: t, lastTAt: now, seeked: false, rateIdx: fast ? fast.rateIdx : 0, t0: null, t0At: 0 };
+    // 長さが分かっていない間（NaN）は NaN !== NaN になるので、「分からない→分からない」は同じ広告とみなす。分からない→分かった も同じ広告
+    var durChanged = fast && !(dur === fast.dur || (isNaN(dur) && isNaN(fast.dur)) || isNaN(fast.dur));
+    if (fast && isNaN(fast.dur) && isFinite(dur)) fast.dur = dur;
+    if (!fast || durChanged || t < fast.lastT - 1) {
+      if (fast && fast.ad) fast.ad.end = now - ep.at;
+      fast = { at: now, dur: dur, lastT: t, lastTAt: now, seeked: false, seek2: false, rateIdx: fast ? fast.rateIdx : 0, t0: null, t0At: 0 };
+      if (ep && ep.ads.length < 8) { fast.ad = { at: now - ep.at, dur: isFinite(dur) ? +dur.toFixed(1) : null, seek: [] }; ep.ads.push(fast.ad); }
     }
+    if (fast.ad && fast.ad.dur === null && isFinite(dur)) fast.ad.dur = +dur.toFixed(1);
+    // 0.6秒ごとの様子（最大60件）: [経過ms, 位置, 倍率, 一時停止, readyState]
+    if (ep && tick % 2 === 0 && ep.samples.length < 60) ep.samples.push([now - ep.at, +t.toFixed(2), v.playbackRate, v.paused ? 1 : 0, v.readyState]);
     if (!v.muted) v.muted = true;
     setRate(v, fast);
+    if (fast.ad && fast.ad.rate == null) fast.ad.rate = v.playbackRate;
     if (t !== fast.lastT) { fast.lastT = t; fast.lastTAt = now; }
+    // 2段目: 終端手前へシークしたのに位置が進まないまま広告が終わらない → 終端の1秒手前へシークして再生を促す（1回だけ）
+    if (fast.seeked && !fast.seek2 && isFinite(dur) && now - fast.seekedAt > SEEK2_AFTER_MS && now - fast.lastTAt > SEEK2_AFTER_MS - 500) {
+      fast.seek2 = true;
+      try { v.currentTime = Math.max(0, dur - SEEK2_MARGIN_S); } catch (_) {}
+      try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (_) {}
+      if (fast.ad) fast.ad.seek.push({ at: now - ep.at, why: 'seek2', from: +t.toFixed(2), to: +(dur - SEEK2_MARGIN_S).toFixed(2), paused: v.paused ? 1 : 0, rs: v.readyState });
+      log('still stuck -> seek2 (t=' + t.toFixed(1) + '/' + dur.toFixed(1) + ')');
+      return;
+    }
     if (fast.seeked || !isFinite(dur) || dur <= 1 || t >= dur - SEEK_MARGIN_S - 0.2) return;
     // 再生が進み始めた時点から実効倍率を測る（読み込み待ちの時間を含めない）
     if (fast.t0 === null) { if (t > 0 && !v.paused && v.readyState >= 3) { fast.t0 = t; fast.t0At = now; } }
-    var slow = fast.t0 !== null && now - fast.t0At >= MEASURE_MS && (t - fast.t0) / ((now - fast.t0At) / 1000) < SLOW_RATE;
+    var eff = fast.t0 !== null && now - fast.t0At >= MEASURE_MS ? (t - fast.t0) / ((now - fast.t0At) / 1000) : null;
+    if (eff !== null && fast.ad && fast.ad.eff == null) fast.ad.eff = +eff.toFixed(2);
+    var slow = eff !== null && eff < SLOW_RATE;
     var rate = FAST_RATES[Math.min(fast.rateIdx, FAST_RATES.length - 1)];
     var stalled = now - fast.lastTAt > STALL_MS;
     var overdue = now - fast.at > (dur * 1000) / rate + GRACE_MS;
     if (!stalled && !overdue && !slow) return;
     try { v.currentTime = dur - SEEK_MARGIN_S; } catch (_) {}
     fast.seeked = true;
+    fast.seekedAt = now;
+    if (fast.ad) fast.ad.seek.push({ at: now - ep.at, why: slow ? 'slow' : stalled ? 'stalled' : 'overdue', from: +t.toFixed(2), to: +(dur - SEEK_MARGIN_S).toFixed(2), paused: v.paused ? 1 : 0, rs: v.readyState });
     log((slow ? 'slow(' + ((t - fast.t0) / ((now - fast.t0At) / 1000)).toFixed(1) + 'x)' : stalled ? 'stalled' : 'overdue') + ' -> seek near end (t=' + t.toFixed(1) + '/' + dur.toFixed(1) + ')');
   }
 

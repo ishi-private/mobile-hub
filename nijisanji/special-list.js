@@ -10,7 +10,10 @@
  * ゲスト出演（it.guest。scrape/07 が wiki から足す）は、同じ配信に推しが何人いても一覧では1枚にまとめる（件数は配信の数）
  * cfg.setlists（カラオケ。2026-12-22）: セットリスト（../data/nijisanji-setlists.js、scrape/11）を読み、曲名・アーティストでも探せるようにする。
  *   「配信で見る」＝カードに曲の一覧（押すとその曲から再生）／「曲で探す」（?v=song）＝曲ごとに、誰がいつ歌ったか。再生は画面下の小さなプレーヤー
- * URL: ?v=song&l=slug1,slug2&all=1&tag=…&m=only|none&co=solo|collab|guest|own&y=2025&q=…&sort=new|old|long
+ * 視聴履歴（2026-12-23、watch-store.js の NijiWatch）: カードに 視聴済み／途中 ○%（サムネイルの下に赤い線）を出し、「視聴」で 未視聴／途中／視聴済み に絞る。
+ *   カードの「▶ 続きから」で画面下のプレーヤーを前回の位置から再生、「✓」で視聴済み⇔未視聴を手で切り替える。プレーヤーの再生位置は15秒ごとに記録する
+ *   （YouTube の IFrame API。YouTube に未ログインでも、ここで見た分はこちらで覚える）。合言葉が未設定の端末では何も出さない
+ * URL: ?v=song&l=slug1,slug2&all=1&tag=…&m=only|none&co=solo|collab|guest|own&y=2025&q=…&sort=new|old|long&w=none|part|done
  * 必要な要素の id は ASMR・カラオケ共通で sp-*（asmr.html・karaoke.html を参照）
  */
 (function () {
@@ -26,7 +29,9 @@
   function start(cfg) {
     var S = window.OshiStore, C = window.NijiCuration, NC = window.NijiClassify, $ = function (id) { return document.getElementById(id); };
     var cur = { data: {}, rev: "" }, all = [], D = null, A = null, slugsAll = [];
-    var st = { ls: [], all: false, tag: "", m: "", y: "", q: "", co: "", sort: "new", v: "" }, curating = false, showOff = false;
+    var st = { ls: [], all: false, tag: "", m: "", y: "", q: "", co: "", sort: "new", v: "", w: "" }, curating = false, showOff = false;
+    var W = window.NijiWatch || null;
+    function wOn() { return !!(W && W.has()); }
 
     // ── セットリスト（cfg.setlists）──
     // 探すときの形: 全角半角・大文字小文字・記号・ひらがなカタカナの違いを無視する
@@ -104,13 +109,14 @@
       if (skip !== "co" && st.co && (st.co === "own" ? x.co === "guest" : x.co !== st.co)) return false;
       if (skip !== "y" && st.y && String(new Date(x.it.ts * 1000).getFullYear()) !== st.y) return false;
       if (skip !== "tag" && st.tag && x.tags.indexOf(st.tag) < 0) return false;
+      if (skip !== "w" && st.w && wOn() && W.state(x.it.id).st !== st.w) return false;
       if (skip !== "q" && st.qn) {
         var inTitle = NC.norm(x.it.title).indexOf(st.qn) >= 0;
         if (st.v === "song" || !inTitle) { if (!cfg.setlists || !songs(x.it.id).some(songHit)) return false; }
       }
       return true;
     }
-    function filtering() { return !!(st.m || st.co || st.y || st.tag || st.qn); }
+    function filtering() { return !!(st.m || st.co || st.y || st.tag || st.qn || (st.w && wOn())); }
     function render() {
       var xs = judged(), yes = xs.filter(function (x) { return x.j === "yes"; }), now = Date.now() / 1000;
       st.qn = NC.norm(st.q);
@@ -149,6 +155,11 @@
         });
       }
       segCount("sp-members", "m", { "": function () { return true; }, only: function (x) { return x.it.members; }, none: function (x) { return !x.it.members; } });
+      if ($("sp-watch")) {
+        $("sp-watch").hidden = !wOn();
+        if (wOn()) segCount("sp-watch", "w", { "": function () { return true; }, none: function (x) { return W.state(x.it.id).st === "none"; },
+          part: function (x) { return W.state(x.it.id).st === "part"; }, done: function (x) { return W.state(x.it.id).st === "done"; } });
+      }
       segCount("sp-collab", "co", { "": function () { return true; }, solo: function (x) { return x.co === "solo"; }, collab: function (x) { return x.co === "collab"; },
         guest: function (x) { return x.co === "guest"; }, own: function (x) { return x.co !== "guest"; } });
       // 種類（種類以外の条件で絞った件数）
@@ -207,34 +218,110 @@
           '<span class="cn">' + g.rows.length + " 回</span></button>" +
           (open ? '<ul class="perf">' + g.rows.map(function (r) {
             var x = r.x, who2 = x.l ? x.l.name : x.slug, others = (x.with || []).map(function (w) { return w.l ? w.l.name : w.slug; });
-            return '<li><a href="' + yt(x.it.id) + "&t=" + r.s.t + 's" data-play="' + esc(x.it.id) + '" data-t="' + r.s.t + '" data-n="' + esc(r.s.n + (r.s.a ? " / " + r.s.a : "")) + '" target="_blank" rel="noopener"><img src="' + th(x.it.id) + '" alt="">' +
+            return '<li><a href="' + yt(x.it.id) + "&t=" + r.s.t + 's" data-play="' + esc(x.it.id) + '" data-t="' + r.s.t + '" data-n="' + esc(r.s.n + (r.s.a ? " / " + r.s.a : "")) + '" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="' + th(x.it.id) + '" alt="">' +
               '<span class="pt"><b>' + esc(who2) + (others.length ? "＋" + esc(others.join("・")) : "") + (x.co === "collab" ? " <i>コラボ枠</i>" : "") + (x.it.guest ? " <i>" + esc(x.it.host) + " の枠</i>" : "") + "</b><small>" + ymd(x.it.ts, x.it.approx) + "・" + hms(r.s.t) + (g.art.length > 1 && r.s.a ? "・" + esc(r.s.a) : "") + "</small><small>" + esc(x.it.title) + "</small></span></a></li>";
           }).join("") + "</ul>" : "") + "</li>";
       }).join("") + "</ul>" + (arr.length > songMax ? '<button class="more-songs" id="sp-more-songs">さらに表示（残り ' + (arr.length - songMax) + " 曲）</button>" : "")
         : '<div class="empty">条件に合う曲はありません。</div>';
     }
     // 画面下の小さなプレーヤー（YouTube の公式の埋め込み。元の配信の再生として数えられる）
+    // 再生位置の記録（2026-12-23）: YouTube の IFrame API で、再生中は15秒ごと・一時停止・終了・閉じるときに NijiWatch へ記録する
+    var ytApiP = null, pl = null;  // pl = { id, player, timer, lastAt }
+    function ytApi() {
+      if (!ytApiP) ytApiP = new Promise(function (ok) {
+        if (window.YT && window.YT.Player) return ok();
+        var prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () { if (prev) try { prev(); } catch (e) {} ok(); };
+        loadScript("https://www.youtube.com/iframe_api");
+      });
+      return ytApiP;
+    }
+    function plRecord(force) {
+      if (!pl || !pl.player || !W || typeof pl.player.getCurrentTime !== "function") return;
+      var now = Date.now(); if (!force && now - pl.lastAt < 15000) return;
+      // 広告の間は状態が -1（未開始）のまま getCurrentTime が広告の再生位置を返す（2026-12-23 実測）。本編の再生中・一時停止・終了のときだけ記録する
+      var ps; try { ps = pl.player.getPlayerState(); } catch (e) { return; }
+      if (ps !== 1 && ps !== 2 && ps !== 0) return;
+      var pos = pl.player.getCurrentTime(), d = pl.player.getDuration(), known = durOf(pl.id);
+      if (!(pos >= 1)) return;
+      if (known && d && Math.abs(d - known) > Math.max(120, known * 0.1)) return;
+      pl.lastAt = now;
+      W.progress(pl.id, pos, d || known);
+      wRefreshCard(pl.id);
+    }
+    function plStop() { if (!pl) return; plRecord(true); clearInterval(pl.timer); if (W) W.flush(false); pl = null; }
     function play(id, t, name) {
+      plStop();
       var p = $("sp-player");
       if (!p) { p = document.createElement("div"); p.id = "sp-player"; document.body.appendChild(p);
-        p.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) { p.remove(); document.body.classList.remove("has-player"); } }); }
-      p.innerHTML = '<div class="ph"><span>' + esc(name) + '</span><a href="' + yt(id) + "&t=" + t + 's" target="_blank" rel="noopener">YouTube で開く ↗</a><button data-close="1" aria-label="閉じる">✕</button></div>' +
-        '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + "?start=" + t + '&autoplay=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="プレーヤー"></iframe>';
+        p.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) { plStop(); p.remove(); document.body.classList.remove("has-player"); } }); }
+      var head = '<div class="ph"><span>' + esc(name) + '</span><a href="' + yt(id) + "&t=" + t + 's" target="_blank" rel="noopener">YouTube で開く ↗</a><button data-close="1" aria-label="閉じる">✕</button></div>';
+      var plain = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + "?start=" + t + '&autoplay=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="プレーヤー"></iframe>';
       document.body.classList.add("has-player");
+      // 記録できない（合言葉なし・file:// で開いた）ときは、これまでどおりの埋め込みだけ
+      if (!wOn() || !/^https?:/.test(location.origin)) { p.innerHTML = head + plain; return; }
+      // IFrame API にプレーヤーを作らせる（作り済みの iframe に後から繋ぐと、開始位置が効かず再生位置も取れなかった）
+      p.innerHTML = head + '<div id="sp-player-frame" class="frame"></div>';
+      var me = pl = { id: id, player: null, timer: 0, lastAt: Date.now(), start: t, seeked: false };
+      var fallback = setTimeout(function () { if (pl === me && !me.player) { pl = null; var f = $("sp-player-frame"); if (f) f.outerHTML = plain; } }, 6000);
+      ytApi().then(function () {
+        if (pl !== me || !$("sp-player-frame")) return;
+        clearTimeout(fallback);
+        me.player = new window.YT.Player("sp-player-frame", {
+          videoId: id, host: "https://www.youtube.com",
+          playerVars: { start: t, autoplay: 1, playsinline: 1, rel: 0 },
+          events: {
+            onStateChange: function (e) {
+              // 動画の前の広告のあと開始位置が効かなかったら1回だけ合わせる
+              if (e.data === 1 && !me.seeked) { me.seeked = true; try { if (me.start > 5 && me.player.getCurrentTime() < me.start - 10) me.player.seekTo(me.start, true); } catch (x) {} }
+              if (e.data === 2 || e.data === 0) plRecord(true);
+            },
+          },
+        });
+        var fr = me.player.getIframe && me.player.getIframe();
+        if (fr) { fr.setAttribute("allow", "autoplay; encrypted-media; fullscreen; picture-in-picture"); fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin"); fr.title = "プレーヤー"; }
+        me.timer = setInterval(function () { try { if (me.player && me.player.getPlayerState && me.player.getPlayerState() === 1) plRecord(false); } catch (x) {} }, 5000);
+      });
     }
+
+    // ── 視聴履歴の表示（NijiWatch）──
+    function ytAt(id) { var w = wOn() ? W.state(id) : null; return yt(id) + (w && w.st === "part" && w.pos >= 30 ? "&t=" + Math.floor(w.pos) + "s" : ""); }
+    function wBadge(id) {
+      if (!wOn()) return "";
+      var w = W.state(id);
+      if (w.st === "done") return '<span class="wst done">✓ 視聴済み</span><span class="wbar" style="width:100%"></span>';
+      if (w.st === "part") return '<span class="wst part">' + (w.pct ? "途中 " + w.pct + "%" : "開いた") + "</span>" + (w.pct ? '<span class="wbar" style="width:' + w.pct + '%"></span>' : "");
+      return "";
+    }
+    function wOps(it) {
+      if (!wOn()) return "";
+      var w = W.state(it.id), resume = w.st === "part" && w.pos >= 30;
+      return '<div class="wops"><button type="button" data-act="wplay" data-t="' + (resume ? Math.floor(w.pos) : 0) + '">▶ ' + (resume ? "続きから " + hms(Math.floor(w.pos)) : "ここで再生") + "</button>" +
+        '<button type="button" data-act="wmark" class="' + (w.st === "done" ? "on" : "") + '" title="' + (w.st === "done" ? "未視聴に戻す" : "視聴済みにする") + '">' + (w.st === "done" ? "✓ 視聴済み" : "✓ 見た") + "</button></div>";
+    }
+    // 再生中の記録では一覧を描き直さない（開いているセットリストが閉じるため）。そのカードの印だけ差し替える
+    function wRefreshCard(id) {
+      Array.prototype.forEach.call(document.querySelectorAll('#sp-list article.item[data-id="' + id + '"]'), function (el) {
+        var t = el.querySelector(".thumb"); if (t) { Array.prototype.forEach.call(t.querySelectorAll(".wst,.wbar"), function (e) { e.remove(); }); t.insertAdjacentHTML("beforeend", wBadge(id)); }
+        var o = el.querySelector(".wops"); var it = (all.filter(function (x) { return x.it.id === id; })[0] || {}).it;
+        if (o && it) o.outerHTML = wOps(it);
+        var a = el.querySelector("a.v"); if (a) a.href = ytAt(id);
+      });
+    }
+    function durOf(id) { for (var i = 0; i < all.length; i++) if (all[i].it.id === id) return all[i].it.dur || 0; return 0; }
 
     function card(x, now) {
       var it = x.it, l = x.l, sl = cfg.setlists ? songs(it.id) : [], hits = sl.filter(songHit);
-      return '<article class="item" data-id="' + esc(it.id) + '"><a class="v" href="' + yt(it.id) + '" target="_blank" rel="noopener" title="' + esc(it.title) + '">' +
-        '<div class="thumb"><img src="' + th(it.id) + '" alt="">' + (it.members ? '<span class="lk">🔒 メン限</span>' : "") +
-        (now - it.ts < 14 * 86400 ? '<span class="new">NEW</span>' : "") + (it.dur ? '<span class="du">' + dur(it.dur) + "</span>" : "") + "</div>" +
+      return '<article class="item" data-id="' + esc(it.id) + '"><a class="v" href="' + ytAt(it.id) + '" target="_blank" rel="noopener" title="' + esc(it.title) + '">' +
+        '<div class="thumb"><img loading="lazy" decoding="async" src="' + th(it.id) + '" alt="">' + (it.members ? '<span class="lk">🔒 メン限</span>' : "") +
+        (now - it.ts < 14 * 86400 ? '<span class="new">NEW</span>' : "") + (it.dur ? '<span class="du">' + dur(it.dur) + "</span>" : "") + wBadge(it.id) + "</div>" +
         '<div class="tx"><span class="t">' + esc(it.title) + "</span>" +
         '<span class="s">' + (l && l.face ? '<img src="' + esc(S.img(l.face, 40)) + '" alt="">' : "") + esc(l ? l.name : x.slug) + "・" + ymd(it.ts, it.approx) +
         (x.co === "guest" ? '<span class="tg gu">ゲスト出演</span>' : x.co === "collab" ? '<span class="tg co">コラボ</span>' : "") +
         x.tags.slice(0, 3).map(function (t) { return '<span class="tg">' + esc(t) + "</span>"; }).join("") + "</span>" +
         (it.guest ? '<span class="host">' + esc(it.host) + " の枠" + (it.note ? "・" + esc(it.note.slice(0, 40)) : "") + "</span>" : "") +
         ((x.with || []).length ? '<span class="host">＋ ' + x.with.map(function (w) { return esc(w.l ? w.l.name : w.slug) + (w.it.guest ? "（ゲスト）" : ""); }).join("・") + "</span>" : "") +
-        "</div></a>" +
+        "</div></a>" + wOps(it) +
         (hits.length ? '<ul class="set hits">' + hits.map(function (s) { return songLi(it.id, s, true); }).join("") + "</ul>" : "") +
         (sl.length ? '<details class="setd"><summary>🎵 セットリスト ' + sl.length + ' 曲</summary><ul class="set">' + sl.map(function (s) { return songLi(it.id, s, songHit(s)); }).join("") + "</ul></details>" : "") +
         '<div class="ops"><button class="no" data-act="no">' + esc(cfg.label) + "ではない</button>" +
@@ -246,7 +333,7 @@
       $("sp-cand-n").textContent = mine.filter(function (x) { return x.j === "cand"; }).length + " 件";
       $("sp-cand-list").innerHTML = cand.map(function (x) {
         var why = x.c.kind === "ゲーム" ? "ゲーム配信（" + (x.c.series || "") + "）" : "「" + (x.it.title.normalize("NFKC").match(cfg.pick) || [""])[0] + "」を含む";
-        return '<li data-id="' + esc(x.it.id) + '" class="' + (x.j === "off" ? "off" : "") + '"><img src="' + th(x.it.id) + '" alt=""><span class="tt"><a href="' + yt(x.it.id) + '" target="_blank" rel="noopener">' +
+        return '<li data-id="' + esc(x.it.id) + '" class="' + (x.j === "off" ? "off" : "") + '"><img loading="lazy" decoding="async" src="' + th(x.it.id) + '" alt=""><span class="tt"><a href="' + yt(x.it.id) + '" target="_blank" rel="noopener">' +
           (x.it.members ? "🔒 " : "") + esc(x.it.title) + '</a><span class="why">' + esc(x.l ? x.l.name : x.slug) + "・" + ymd(x.it.ts, x.it.approx) + "・" + esc(why) + "</span></span>" +
           '<span class="ops" style="display:flex"><button class="yes" data-act="yes">入れる</button>' + (x.j === "off" ? '<button data-act="undo">戻す</button>' : '<button class="no" data-act="no">違う</button>') + "</span></li>";
       }).join("") || '<li style="color:var(--sub)">確認が必要な候補はありません。</li>';
@@ -275,7 +362,7 @@
     function syncUrl() {
       var p = new URLSearchParams(); if (st.v) p.set("v", st.v);
       if (st.ls.length) p.set("l", st.ls.join(",")); if (st.all) p.set("all", "1"); if (st.tag) p.set("tag", st.tag); if (st.m) p.set("m", st.m); if (st.co) p.set("co", st.co);
-      if (st.y) p.set("y", st.y); if (st.q) p.set("q", st.q); if (st.sort !== "new") p.set("sort", st.sort);
+      if (st.y) p.set("y", st.y); if (st.q) p.set("q", st.q); if (st.sort !== "new") p.set("sort", st.sort); if (st.w) p.set("w", st.w);
       history.replaceState(null, "", p.toString() ? "?" + p.toString() : location.pathname);
     }
     function setSeg(id, v) { Array.prototype.forEach.call($(id).querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }
@@ -300,15 +387,19 @@
         var b = e.target.closest("button.sg"); if (!b) return;
         var k = b.parentNode.dataset.k; songOpen[k] = b.getAttribute("aria-expanded") !== "true"; render();
       });
-      document.addEventListener("click", function (e) {  // Ctrl・中クリックなどは普通のリンクとして YouTube を開く
-        var a = e.target.closest("a[data-play]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault(); play(a.dataset.play, +a.dataset.t, a.dataset.n);
-      });
     }
+    document.addEventListener("click", function (e) {  // Ctrl・中クリックなどは普通のリンクとして YouTube を開く
+      var a = e.target.closest("a[data-play]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); play(a.dataset.play, +a.dataset.t, a.dataset.n);
+    });
+    if ($("sp-watch")) $("sp-watch").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.w = b.dataset.v; setSeg("sp-watch", st.w); upd(); });
+    window.addEventListener("pagehide", plStop);
     $("sp-curate").addEventListener("click", function () { curating = !curating; this.setAttribute("aria-pressed", String(curating)); document.body.classList.toggle("is-curating", curating); });
     $("sp-list").addEventListener("click", function (e) {
       var b = e.target.closest("button[data-act]"); if (!b) return; e.preventDefault();
       var id = b.closest("[data-id]").dataset.id;
+      if (b.dataset.act === "wplay") { var xi = all.filter(function (y) { return y.it.id === id; })[0]; play(id, +b.dataset.t || 0, xi ? xi.it.title : ""); return; }
+      if (b.dataset.act === "wmark") { W.mark(id, W.state(id).st !== "done"); render(); return; }
       if (b.dataset.act === "co") { var x = all.filter(function (y) { return y.it.id === id && !y.it.guest; })[0]; setFlag([id], !(x && x.co === "collab"), "collab"); return; }
       setFlag([id], false);
     });
@@ -331,6 +422,10 @@
     st.sort = ["old", "long"].indexOf(q.get("sort")) >= 0 ? q.get("sort") : "new";
     st.co = ["solo", "collab", "guest", "own"].indexOf(q.get("co")) >= 0 ? q.get("co") : "";
     st.v = cfg.setlists && q.get("v") === "song" ? "song" : ""; if (cfg.setlists) setSeg("sp-view", st.v);
+    st.w = ["none", "part", "done"].indexOf(q.get("w")) >= 0 ? q.get("w") : ""; if ($("sp-watch")) setSeg("sp-watch", st.w);
+    if (W && $("sp-watchbar")) W.bar($("sp-watchbar"));
+    var wLast = "";  // 記録・読み込みで状態が変わったら描き直す（再生中の15秒ごとの記録は wRefreshCard だけ）
+    if (W) W.onChange(function () { var k = W.status() + "|" + W.has(); if (D && (k !== wLast || !pl)) { wLast = k; render(); } });
     $("sp-q").value = st.q; $("sp-sort").value = st.sort; setSeg("sp-members", st.m); setSeg("sp-collab", st.co);
     var v = Math.floor(Date.now() / 300000);
     S.loadRoster(function () {
@@ -344,7 +439,7 @@
         return C.load("classify").then(function (r) { cur = r; build(); render(); });
       });
     });
-    window.SpecialPage = { judged: judged, state: st };  // 確認用
+    window.SpecialPage = { judged: judged, state: st, player: function () { return pl; } };  // 確認用
   }
   window.SpecialList = { start: start };
 })();
