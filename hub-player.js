@@ -92,6 +92,8 @@
     timer = setTimeout(function () {
       var st = player && player.getPlayerState ? player.getPlayerState() : -1;
       if (st === 1 || st === 3) return;
+      // 曲の前の広告中は状態が -1 のまま時間だけ進む（2026-12-23 公開版で確認）。進んでいれば流れている
+      if (player && player.getCurrentTime && player.getCurrentTime() > 0.2) return;
       el.querySelector(".hint").hidden = false;
       armed = function (e) { if (e.target.closest && e.target.closest("[data-a]")) { disarm(); return; } disarm(); if (player && player.playVideo) player.playVideo(); };
       document.addEventListener("click", armed, true);
