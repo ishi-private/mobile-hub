@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki 更新案｜にじさんじ｜mobile-hub</title>
+<!--
+  にじさんじ Wiki へ反映する前に中身を確かめるページ（AI 用のためしがき。2026-12-22 ユーザー指示）。このページは wiki に書き込まない。
+  データ: ../data/nijisanji-wiki-draft.js（scrape/12_build_wiki_draft.py。PC で作る）
+  行ごとのチェックを外すとコピーする文から除かれる。外した行はこの端末の localStorage（nijisanji-wiki-draft-off）にだけ残る。
+-->
+<link rel="stylesheet" href="special-list.css?v=20261222h">
+<style>
+  .note { font-size: 0.8rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; line-height: 1.7; }
+  .note ol { margin: 4px 0 0; padding-left: 1.4em; }
+  section.dr { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; }
+  section.dr h3 { font-size: 0.95rem; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  section.dr h3 small { font-weight: 400; color: var(--sub); font-size: 0.74rem; }
+  section.dr h3 a { font-size: 0.72rem; color: var(--accent2); font-weight: 400; }
+  .where { font-size: 0.74rem; color: var(--sub); margin: 8px 0 2px; }
+  .where b { color: var(--ink); }
+  ul.rows { list-style: none; margin: 0; padding: 0; }
+  ul.rows li { display: flex; gap: 8px; align-items: baseline; font-size: 0.78rem; padding: 5px 6px; border-left: 3px solid #4bbf73; background: rgba(75,191,115,0.09); margin: 2px 0; }
+  ul.rows li.off { opacity: 0.45; border-color: var(--line); background: none; text-decoration: line-through; }
+  ul.rows li.hold { border-color: #ffd479; background: rgba(255,212,121,0.07); }
+  ul.rows .d { flex: none; font-variant-numeric: tabular-nums; color: var(--sub); }
+  ul.rows .t { min-width: 0; overflow-wrap: anywhere; } ul.rows .t small { display: block; color: var(--lock); }
+  .cp { font: inherit; font-size: 0.74rem; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); cursor: pointer; margin: 4px 0; }
+  pre { font-size: 0.7rem; white-space: pre-wrap; overflow-wrap: anywhere; background: #0c0b18; border-radius: 8px; padding: 8px; margin: 4px 0; max-height: 260px; overflow: auto; }
+  details > summary { cursor: pointer; font-size: 0.76rem; color: var(--sub); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="asmr.html">ASMR</a>
+    <a href="karaoke.html">カラオケ</a>
+    <a href="matome.html">Wiki まとめ調査</a>
+    <a href="wiki-draft.html" aria-current="page">Wiki 更新案</a>
+    <span class="spacer"></span>
+    <span class="upd" id="wd-updated"></span>
+  </nav>
+  <h1 id="wd-title">Wiki 更新案 <small id="wd-count"></small></h1>
+  <div class="note" id="wd-howto">
+    にじさんじ Wiki に反映する前に、中身を確かめるためのページです。<b>ここを操作しても Wiki は変わりません。</b>
+    <ol><li>緑の行（追加する行）を確かめ、おかしい行はチェックを外す</li><li>「コピー」して、Wiki の該当する見出しの編集画面で、示された行の下に貼る</li><li>Wiki のプレビューで崩れていないか見てから更新する</li></ol>
+  </div>
+  <div class="viewbar"><div class="seg" id="wd-tab"><button data-v="asmr" aria-pressed="true">ASMR</button><button data-v="karaoke" aria-pressed="false">カラオケ（歌唱曲）</button></div></div>
+  <div id="wd-asmr"></div>
+  <div id="wd-karaoke" hidden></div>
+</div>
+<script src="../data/nijisanji-wiki-draft.js"></script>
+<script>
+(function () {
+  var D = window.NIJISANJI_WIKI_DRAFT, KEY = "nijisanji-wiki-draft-off", $ = function (i) { return document.getElementById(i); };
+  if (!D) { $("wd-asmr").innerHTML = '<div class="empty">更新案のデータを読み込めませんでした。</div>'; return; }
+  var off = {}; try { off = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { /* 壊れていたら無視 */ }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function wiki(p, a) { return "https://wikiwiki.jp/nijisanji/" + encodeURIComponent(p).replace(/%2F/g, "/") + (a ? "#" + a : ""); }
+  function yt(id) { return "https://www.youtube.com/watch?v=" + id; }
+  function srcOf(g) { return g.rows.filter(function (r) { return !off[r.id]; }).map(function (r) { return r.src; }).join("\n"); }
+  function render() {
+    var A = D.asmr, n = 0, h = 0;
+    $("wd-asmr").innerHTML = '<p class="lead">対象: <a href="' + wiki(A.page) + '" target="_blank" rel="noopener">' + esc(A.page) + " ↗</a>（Wiki 側の最終更新 " + esc(A.modified) + "）。既にある行は変えず、無い行だけを足します。</p>" + A.sections.map(function (s, si) {
+      h += s.hold.length;
+      return '<section class="dr" id="wd-s' + si + '"><h3>' + esc(s.name) + "<small>Wiki に " + s.old + " 行 → 追加 " + s.add + " 行" + (s.hold.length ? "・要確認 " + s.hold.length : "") + '</small><a href="' + wiki(A.page, s.anchor) + '" target="_blank" rel="noopener">Wiki の見出しを開く ↗</a>' + (s.exists ? "" : "<small>（見出しがまだありません）</small>") + "</h3>" +
+        s.groups.map(function (g, gi) {
+          return '<p class="where">' + (g.after ? "この行の下に追加: <b>" + esc(g.after.date + " " + g.after.title) + "</b>" : s.placeholder ? "「-」だけの行と<b>置き換え</b>" : "表の見出し行（配信日時｜配信名｜備考）の<b>すぐ下</b>に追加") + "</p><ul class=\"rows\">" +
+            g.rows.map(function (r) { if (!off[r.id]) n++; return '<li class="' + (off[r.id] ? "off" : "") + '"><input type="checkbox" data-id="' + esc(r.id) + '"' + (off[r.id] ? "" : " checked") + ' aria-label="この行を入れる"><span class="d">' + esc(r.date) + '</span><span class="t"><a href="' + yt(r.id) + '" target="_blank" rel="noopener">' + esc(r.title) + "</a>" + (r.note ? "（" + esc(r.note) + "）" : "") + "</span></li>"; }).join("") +
+            '</ul><button class="cp" data-s="' + si + '" data-g="' + gi + '">コピー</button><details><summary>貼り付ける文を見る</summary><pre>' + esc(srcOf(g)) + "</pre></details>";
+        }).join("") +
+        (s.hold.length ? "<details><summary>要確認 " + s.hold.length + ' 行（コピーには入りません）</summary><ul class="rows">' + s.hold.map(function (r) { return '<li class="hold"><span class="d">' + esc(r.date) + (r.why.indexOf("概算") >= 0 ? "頃" : "") + '</span><span class="t"><a href="' + yt(r.id) + '" target="_blank" rel="noopener">' + esc(r.title) + "</a>" + (r.note ? "（" + esc(r.note) + "）" : "") + "<small>" + esc(r.why) + "</small></span></li>"; }).join("") + "</ul></details>" : "") + "</section>";
+    }).join("");
+    var K = D.karaoke, withS = K.filter(function (k) { return k.songs.length; });
+    $("wd-karaoke").innerHTML = '<p class="lead">Wiki で「現在工事中」になっている戌亥とこの 2026 年のページ向けに、2025 年のページと同じ「曲名（その曲からの再生リンク）/ アーティスト」の形で作った歌唱曲です。曲名はコメント欄の表記のままなので、貼る前に確かめてください。</p>' + K.map(function (k, i) {
+      return '<section class="dr"><h3><a href="' + yt(k.id) + '" target="_blank" rel="noopener" style="font-size:0.86rem;color:inherit">' + esc(k.date + " " + k.title) + "</a><small>" + (k.songs.length ? k.songs.length + " 曲" + (k.noArtist ? "・アーティスト不明 " + k.noArtist : "") : "曲の一覧が取れていません") + '</small><a href="' + wiki(k.page) + '" target="_blank" rel="noopener">' + esc(k.page) + " ↗</a></h3>" +
+        (k.songs.length ? '<button class="cp" data-k="' + i + '">コピー</button><details><summary>歌唱曲を見る</summary><pre>' + esc(k.src) + "</pre></details>" : "") + "</section>";
+    }).join("");
+    $("wd-count").textContent = "ASMR 追加 " + n + " 行・要確認 " + h + " 行／歌唱曲 " + withS.length + " 枠";
+  }
+  document.addEventListener("change", function (e) {
+    var id = e.target.dataset && e.target.dataset.id; if (!id) return;
+    if (e.target.checked) delete off[id]; else off[id] = 1;
+    try { localStorage.setItem(KEY, JSON.stringify(off)); } catch (x) { /* 保存できなくても画面では効く */ }
+    var y = scrollY; render(); scrollTo(0, y);
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("#wd-tab button");
+    if (t) { ["asmr", "karaoke"].forEach(function (v) { $("wd-" + v).hidden = v !== t.dataset.v; }); Array.prototype.forEach.call($("wd-tab").children, function (b) { b.setAttribute("aria-pressed", String(b === t)); }); return; }
+    var b = e.target.closest(".cp"); if (!b) return;
+    var s = b.dataset.k ? D.karaoke[+b.dataset.k].src : srcOf(D.asmr.sections[+b.dataset.s].groups[+b.dataset.g]);
+    navigator.clipboard.writeText(s).then(function () { b.textContent = "コピーしました"; }, function () { b.textContent = "コピーできませんでした（下の文を選んでください）"; });
+  });
+  $("wd-updated").textContent = "作成 " + D.builtAt.slice(0, 16).replace("T", " ");
+  render();
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

@@ -84,3 +84,41 @@ h2.grp small { color: var(--sub); font-weight: 400; font-size: 0.74rem; }
 .seg .n { font-size: 0.66rem; opacity: 0.7; }
 .item .tg.gu { color: #9fe3ff; border-color: #2c6a86; }
 .item .host { font-size: 0.68rem; color: var(--sub); display: block; }
+
+/* セットリスト・曲で探す（カラオケ。2026-12-22） */
+#sp-songs[hidden], #sp-list[hidden], #sp-cand-sec[hidden] { display: none; }
+.viewbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 2px 0 10px; }
+.viewbar .seg button { font-size: 0.86rem; padding: 8px 16px; }
+.viewbar .seg button[aria-pressed="true"] { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #1d0f1c; }
+.viewbar input[type=search] { font: inherit; font-size: 0.92rem; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); flex: 1 1 220px; max-width: 440px; min-width: 0; }
+.viewbar .hint { font-size: 0.7rem; color: var(--sub); }
+.setd { border-top: 1px solid var(--line); }
+.setd summary { cursor: pointer; font-size: 0.74rem; color: var(--sub); padding: 7px 10px; }
+.setd[open] summary { color: var(--ink); }
+ul.set { list-style: none; margin: 0; padding: 0 6px 8px; }
+ul.set.hits { padding: 4px 6px; background: rgba(255,126,182,0.12); }
+ul.set a { display: flex; gap: 8px; text-decoration: none; font-size: 0.76rem; line-height: 1.35; padding: 4px; border-radius: 6px; }
+ul.set a:hover, .perf a:hover { background: var(--card2); }
+.tm { color: var(--accent2); font-variant-numeric: tabular-nums; flex: none; min-width: 3.6em; text-align: right; }
+.sn { min-width: 0; overflow-wrap: anywhere; }
+.sn small { color: var(--sub); margin-left: 6px; font-weight: 400; }
+ul.set li.hit .sn { font-weight: 700; }
+ul.songs { list-style: none; margin: 0; padding: 0; }
+.songs > li { border-bottom: 1px solid var(--line); }
+button.sg { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; font: inherit; font-size: 0.9rem; color: var(--ink); background: none; border: 0; padding: 9px 6px; cursor: pointer; }
+button.sg:hover { background: var(--card); }
+button.sg .sn { flex: 1; } button.sg .cn { flex: none; font-size: 0.76rem; color: var(--sub); min-width: 3.4em; text-align: right; }
+.faces { flex: none; display: flex; } .faces img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; margin-left: -6px; border: 1px solid var(--bg); background: #2e2b52; }
+ul.perf { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 6px; }
+.perf a { display: flex; gap: 8px; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px; height: 100%; }
+.perf img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; flex: none; align-self: center; }
+.pt { min-width: 0; font-size: 0.78rem; } .pt i { font-style: normal; font-weight: 400; font-size: 0.66rem; color: #d7c6ff; }
+.pt small { display: block; color: var(--sub); font-size: 0.68rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more-songs { display: block; margin: 14px auto; font: inherit; font-size: 0.82rem; padding: 8px 20px; border-radius: 999px; border: 1px dashed var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+#sp-player { position: fixed; right: 12px; bottom: 12px; width: min(400px, calc(100vw - 24px)); background: #0b0a16; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; z-index: 50; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+#sp-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+#sp-player .ph { display: flex; gap: 10px; align-items: center; font-size: 0.74rem; padding: 6px 6px 6px 12px; }
+#sp-player .ph span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sp-player .ph a { color: var(--accent2); flex: none; }
+#sp-player .ph button { font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 6px 10px; }
+.has-player .wrap { padding-bottom: 320px; }
