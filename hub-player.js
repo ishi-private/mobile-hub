@@ -86,18 +86,22 @@
       var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
     });
   }
-  function disarm() { clearTimeout(timer); if (armed) { document.removeEventListener("click", armed, true); armed = null; } if (el) el.querySelector(".hint").hidden = true; }
-  function watchStart() {  // 自動再生が止められたら、最初のタップで流す
+  function disarm() { clearInterval(timer); if (armed) { document.removeEventListener("click", armed, true); armed = null; } if (el) el.querySelector(".hint").hidden = true; }
+  // 流れているか。曲の前の広告中は状態が -1 のまま時間だけ進む（2026-12-23 公開版で確認）ので、時間も見る
+  function started() {
+    if (!player || !player.getPlayerState) return false;
+    return player.getPlayerState() === 1 || (player.getCurrentTime && player.getCurrentTime() > 0.2);
+  }
+  function watchStart() {  // 自動再生が止められたら案内を出し、最初のタップで流す。遅れて始まったら案内を消す
     disarm();
-    timer = setTimeout(function () {
-      var st = player && player.getPlayerState ? player.getPlayerState() : -1;
-      if (st === 1 || st === 3) return;
-      // 曲の前の広告中は状態が -1 のまま時間だけ進む（2026-12-23 公開版で確認）。進んでいれば流れている
-      if (player && player.getCurrentTime && player.getCurrentTime() > 0.2) return;
+    var n = 0;
+    timer = setInterval(function () {
+      if (started()) { disarm(); return; }
+      if (++n < 9 || armed || (player.getPlayerState && player.getPlayerState() === 3)) return;  // 4.5秒待っても始まらない
       el.querySelector(".hint").hidden = false;
-      armed = function (e) { if (e.target.closest && e.target.closest("[data-a]")) { disarm(); return; } disarm(); if (player && player.playVideo) player.playVideo(); };
+      armed = function (e) { if (e.target.closest && e.target.closest("[data-a]")) { disarm(); return; } document.removeEventListener("click", armed, true); if (player && player.playVideo) player.playVideo(); };
       document.addEventListener("click", armed, true);
-    }, 2500);
+    }, 500);
   }
   function play(id) {
     if (!byId[id]) return;
