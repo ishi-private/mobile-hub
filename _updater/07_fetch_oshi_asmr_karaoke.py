@@ -9,6 +9,9 @@ mobile-hub nijisanji/asmr.html・karaoke.html 用（2026-12-22。当初は推し
 - 正確な公開日時: 抜き出したものだけ1件ずつ yt-dlp で取り cache（video-times.json）に保存。1回 --max-exact 件まで、残りは次回
   （メン限は取れないので概算のまま）。**GitHub Actions のサーバーからは1件ずつの取得が拒否される**（2026-12-22、300件すべて失敗）ので
   Actions では --max-exact 0。過去分は PC で取る。新しいものは「◯日前」からの日単位の概算で足りる
+- ゲスト出演・日付: scrape/08 が wiki の「動画一覧/年」から集めた wiki-videos.json を読み、「(〇〇のチャンネル)」と書かれた配信のうち
+  ASMR・歌枠らしいものを guest: true（host＝枠の持ち主）で足す。自分の配信にも wiki の日付（日単位、day: true）を付け、
+  それでも日付が無いものだけ YouTube に1本ずつ問い合わせる。--times-only でチャンネルの全件取得を省ける
 - GitHub Actions（deploy/.github/workflows/nijisanji-asmr-karaoke.yml、正本 templates/updater/）が週に1回実行する
   （2026-12-22 ユーザー指示: 対象が増えたときの YouTube 側の制限を避けるため週1回。チャンネルごとに --wait 秒空ける）。
   build.ps1 が deploy/_updater/ にコピーする（04 と同じフォルダに置くこと: targets() などを 04 から読み込む）
@@ -75,6 +78,7 @@ def main():
     ap.add_argument("--max-exact", type=int, default=300, help="1回で正確な日時を取りに行く最大件数（残りは次回）")
     ap.add_argument("--wait", type=float, default=5, help="チャンネルごとに空ける秒数（YouTube 側の制限よけ）")
     ap.add_argument("--only", nargs="*", help="確認用: このライバー（slug）だけ取り直す")
+    ap.add_argument("--times-only", action="store_true", help="チャンネルの全件取得をせず、前回のデータに wiki（ゲスト出演・日付）と正確な日時だけ足す")
     args = ap.parse_args()
     olds = {k: A04.load_js(args.out_dir / t["file"], t["prefix"]) for k, t in THEMES.items()}
     if args.max_age_hours is not None and all(olds.values()):
@@ -98,7 +102,7 @@ def main():
     # 失敗したチャンネル・今回取らないチャンネルは前回分を残す
     res = {k: dict((olds[k] or {}).get("livers", {})) for k in THEMES}
     for i, slug in enumerate(slugs):
-        if args.only and slug not in args.only:
+        if (args.only and slug not in args.only) or args.times_only:
             continue
         try:
             cid = A04.channel_id(slug, channels)
@@ -135,12 +139,39 @@ def main():
         time.sleep(args.wait)
     ch_path.write_text(json.dumps(channels, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    # 正確な日時（キャッシュに無い・メン限でないものだけ。新しいものから。取れなかったものも0で記録して毎回は取りに行かない）
+    # wiki（scrape/08 の wiki-videos.json）: ほかの枠への参加（ゲスト出演）を足し、日付（日単位）を付ける。2026-12-22
+    wpath = args.cache / "wiki-videos.json"
+    wiki = json.loads(wpath.read_text(encoding="utf-8")) if wpath.exists() else {"pages": {}, "livers": {}}
+    wdate = {}
+    for pg in wiki["pages"].values():
+        for w in pg.get("items", []):
+            wdate.setdefault(w["id"], w["date"])
+    def day_ts(d):  # 日付だけ分かるもの: その日の 20:00（日本時間）として並べる
+        return int(datetime.fromisoformat(d + "T20:00:00+09:00").timestamp())
+    nguest = {k: 0 for k in THEMES}
+    for slug in slugs:
+        witems = [w for p in wiki["livers"].get(slug, []) for w in wiki["pages"].get(p, {}).get("items", [])]
+        for k, th in THEMES.items():
+            rec = res[k].setdefault(slug, {"channelId": channels.get(slug, ""), "scanned": 0, "items": []})
+            rec["items"] = [it for it in rec["items"] if not it.get("guest")]  # ゲスト出演は毎回作り直す
+            own = {it["id"] for it in rec["items"]}
+            if "live" not in th["tabs"]:
+                continue
+            for w in witems:
+                # wiki に「(〇〇のチャンネル)」と書かれたもの＝ほかの枠
+                if w["host"] and w["id"] not in own and th["pick"].search(unicodedata.normalize("NFKC", w["title"])):
+                    own.add(w["id"])
+                    rec["items"].append({"id": w["id"], "title": w["title"], "kind": "live", "dur": 0, "ts": day_ts(w["date"]), "approx": False,
+                                         "members": False, "guest": True, "host": w["host"], "note": w["note"]})
+                    nguest[k] += 1
+    print(f"[wiki] ゲスト出演 ASMR {nguest['asmr']}・カラオケ {nguest['karaoke']}（wiki の動画 {len(wdate)} 件）")
+
+    # 正確な日時（キャッシュに無い・wiki の日付も無い・メン限でないものだけ。新しいものから）
     todo, seen = [], set()
     for k in THEMES:
         for rec in res[k].values():
             for it in rec["items"]:
-                if not times.get(it["id"]) and not it["members"] and it["id"] not in seen:
+                if not times.get(it["id"]) and it["id"] not in wdate and not it["members"] and not it.get("guest") and it["id"] not in seen:
                     seen.add(it["id"]); todo.append(it)
     todo.sort(key=lambda it: -it["ts"])
     fails = 0
@@ -167,6 +198,8 @@ def main():
             for it in rec["items"]:
                 if times.get(it["id"]):
                     it["ts"], it["approx"] = times[it["id"]], False
+                elif it["id"] in wdate and not it.get("guest"):
+                    it["ts"], it["approx"], it["day"] = day_ts(wdate[it["id"]]), False, True
             rec["items"].sort(key=lambda it: -it["ts"])
         data = {"fetchedAt": now, "targets": slugs, "livers": livers}
         out = args.out_dir / th["file"]

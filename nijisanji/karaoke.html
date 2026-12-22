@@ -9,9 +9,9 @@
   データ: ../data/nijisanji-karaoke.js（scrape/07。週1回）＋最近の活動。判定は下の cfg.judge、手直しは整理データ classify の videos[id].karaoke。
   ライバーは隠さない（ユーザー指示）。
   共通部分は special-list.js（判定以外の画面の動き）・special-list.css（見た目）。ASMR とカラオケで同じものを使う。
-  URL: karaoke.html?l=slug1,slug2&all=1&co=solo|collab&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
+  URL: karaoke.html?l=slug1,slug2&all=1&co=solo|collab|guest&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
 -->
-<link rel="stylesheet" href="special-list.css?v=20261222e">
+<link rel="stylesheet" href="special-list.css?v=20261222g">
 <style>
   :root { --glow: #3a1d3c; --accent: #ff7eb6; --accent2: #ffb86b; --card2: #2c1f38; }
 </style>
@@ -37,7 +37,7 @@
   <p class="livers-hint" id="sp-livers-hint"></p>
 
   <div class="bar" id="sp-bar">
-    <div class="seg" id="sp-collab"><button data-v="">ソロ・コラボ</button><button data-v="solo">ソロ</button><button data-v="collab">コラボ</button></div>
+    <div class="seg" id="sp-collab"><button data-v="">すべて</button><button data-v="solo">ソロ</button><button data-v="collab">コラボ</button><button data-v="guest">ゲスト出演</button></div>
     <div class="seg" id="sp-members"><button data-v="">すべて</button><button data-v="only">🔒 メン限</button><button data-v="none">メン限以外</button></div>
     <select id="sp-year" aria-label="年"><option value="">すべての年</option></select>
     <select id="sp-sort" aria-label="並べ替え"><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option></select>
@@ -69,10 +69,10 @@
   </div>
 </div>
 
-<script src="oshi-store.js?v=20261222e"></script>
-<script src="classify.js?v=20261222e"></script>
-<script src="curation-store.js?v=20261222e"></script>
-<script src="special-list.js?v=20261222e"></script>
+<script src="oshi-store.js?v=20261222g"></script>
+<script src="classify.js?v=20261222g"></script>
+<script src="curation-store.js?v=20261222g"></script>
+<script src="special-list.js?v=20261222g"></script>
 <script>
 // カラオケ（歌枠）の判定・種類（2026-12-22）。配信だけ（動画タブの歌ってみたは対象外）
 SpecialList.start({

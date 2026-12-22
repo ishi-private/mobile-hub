@@ -2,6 +2,7 @@
 # 2026-12-22 作成（当初は推しライバーの ASMR だけ・毎日 → 同日ユーザー指示で推しユニットのメンバーも対象・カラオケも追加・週1回に）。
 # 推しユニットのメンバー全員＋推しライバーのチャンネルを全期間見直すので時間がかかる（1回の全件取得から両方を作る）。
 # 新しい配信は「最近の活動」の30分ごとの更新でページに先に出る。
+# ほかの枠への参加（ゲスト出演）と日付は wiki の「動画一覧/年」から（scrape/08。2026-12-22）。
 # 動画1本ずつの正確な日時はここでは取らない（GitHub のサーバーからは YouTube に拒否される。2026-12-22）。過去分は PC で取って cache に入れる。
 # スクリプトの正本は F:\運用\mobile-hub\scrape\07_fetch_oshi_asmr_karaoke.py（build.ps1 が _updater/ にコピー。04 を読み込むので同じフォルダ）。
 name: nijisanji-asmr-karaoke
@@ -29,6 +30,14 @@ jobs:
           python-version: "3.12"
       - name: yt-dlp を入れる
         run: pip install -U yt-dlp
+      - name: wiki の動画一覧（ゲスト出演・日付）を取り直す（今年と去年のページだけ。失敗したら前回の一覧を使う）
+        continue-on-error: true
+        timeout-minutes: 40
+        run: >-
+          python _updater/08_fetch_wiki_video_lists.py
+          --roster data/nijisanji-roster.js
+          --pages data/wikiwiki-pages.js
+          --cache _updater/cache
       - name: ASMR とカラオケを集める
         run: >-
           python _updater/07_fetch_oshi_asmr_karaoke.py
@@ -40,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nijisanji-asmr.js data/nijisanji-karaoke.js _updater/cache/video-times.json _updater/cache/nijisanji-channels.json
+          git add data/nijisanji-asmr.js data/nijisanji-karaoke.js _updater/cache/video-times.json _updater/cache/nijisanji-channels.json _updater/cache/wiki-videos.json
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -q -m "nijisanji: ASMR・カラオケを自動更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do

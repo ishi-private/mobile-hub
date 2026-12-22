@@ -82,3 +82,5 @@ h2.grp small { color: var(--sub); font-weight: 400; font-size: 0.74rem; }
 .foot a { color: #c9b8ff; }
 .item .tg.co { color: #ffe08a; border-color: #7a6320; }
 .seg .n { font-size: 0.66rem; opacity: 0.7; }
+.item .tg.gu { color: #9fe3ff; border-color: #2c6a86; }
+.item .host { font-size: 0.68rem; color: var(--sub); display: block; }
