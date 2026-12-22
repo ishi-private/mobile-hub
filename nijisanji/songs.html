@@ -1,18 +1,104 @@
 <!DOCTYPE html>
-<html lang="ja" data-hub-theme="dark">
+<html lang="ja" data-hub-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>歌動画｜にじさんじ｜mobile-hub</title>
+<title>推しの歌エンドレス｜にじさんじ｜mobile-hub</title>
 <!--
   推しの歌動画（歌ってみた・オリジナル曲）のまとめ（2026-12-23 ユーザー指示。歌枠は karaoke.html）。
   データ: ../data/nijisanji-songs.js（scrape/15。本人のチャンネルの動画＋Wiki の歌動画の欄＝ほかのチャンネルで公開されたコラボも入る）
   ★（好きな曲）は mobile-hub トップで流れる曲。整理データ part=gallery の songFav・songOff。再生と★の保存は ../hub-player.js
-  URL: songs.html?l=slug1,slug2&k=fav|cover|original&co=solo|collab&y=2025&q=…&sort=new|old
+  上の「推しの歌エンドレス」（横に送るランダム再生。song-loop.js。2026-12-23 ユーザー指示）は「七瀬さんの話エンドレス」https://endless-7.netlify.app/ の配色・配置・動きを手本にした。
+  ロゴ・イラストは転用せず、図形は自作、人物はにじさんじ公式サイトの画像。下は情報ソース一覧、その下の「一覧から探す」が従来の歌動画の一覧。
+  URL（一覧の絞り込み。付いていれば一覧を開く）: songs.html?l=slug1,slug2&k=fav|cover|original&co=solo|collab&y=2025&q=…&sort=new|old
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="special-list.css?v=20261223a">
 <style>
-  :root { --glow: #1d2f4c; --accent: #ffb14e; --accent2: #ff7eb6; --card2: #2b2540; }
+  :root { color-scheme: light; --red: #eb6968; --dark: #a14b4a; --green: #b5e063; --pink: #ffd4d7; --sky: #bfdfff; --cream: #fff9ef;
+          --bg: #ffd4d7; --card: #fff; --card2: #ffe6e7; --ink: #464646; --sub: #6f6464; --line: #f0c4c4; --accent: #eb6968; --accent2: #eb6968; }
+  body { background: var(--pink); font-family: "M PLUS 1", "Hiragino Sans", "Yu Gothic", sans-serif; }
+  /* 太い枠と方眼 */
+  .frame { position: relative; margin: 20px; padding: 30px; border-radius: 70px; background: #fff linear-gradient(#f5ebed 2px, transparent 2px) 0 0/20px 20px; background-image: linear-gradient(#f5ebed 2px, transparent 2px), linear-gradient(90deg, #f5ebed 2px, transparent 2px); }
+  .frame::before, .frame::after { content: ""; position: absolute; inset: 0; border: 30px solid var(--red); border-radius: 70px; pointer-events: none; z-index: 8; }
+  .frame::before { clip-path: polygon(100% 0,100% 84%,50% 84%,50% 10%,0 10%,0 0); }
+  .frame::after { clip-path: polygon(50% 90%,100% 90%,100% 100%,0 100%,0 16%,50% 16%); }
+  .tri { position: absolute; width: 0; height: 0; border: 33px solid transparent; border-top: 60px solid var(--red); border-bottom: 0; z-index: 9; }
+  .tri.a { left: -18px; top: 10%; } .tri.b { right: -18px; bottom: 10%; rotate: 180deg; }
+  .deco { position: absolute; inset: 0; overflow: hidden; border-radius: 70px; pointer-events: none; }
+  .deco svg { position: absolute; animation: float 2s ease-in-out infinite alternate-reverse; }
+  .deco .d1 { right: 4%; top: 88px; width: 220px; animation-delay: 1s; } .deco .d2 { right: 5%; top: 190px; width: 105px; opacity: .45; } .deco .d3 { left: 6%; top: 330px; width: 105px; opacity: .45; animation-delay: 1s; }
+  @keyframes float { 0% { transform: translateY(-5%); } to { transform: translateY(5%); } }
+  nav.top { padding: 14px 40px 4px; position: relative; z-index: 6; }
+  nav.top a { white-space: nowrap; } nav.top a[aria-current="page"] { color: var(--red); font-weight: 800; }
+  a { color: #c94746; }
+  /* 題字と経過時間 */
+  .head { position: relative; z-index: 2; display: flex; justify-content: space-around; align-items: center; gap: 20px; padding: 10px 40px 18px; min-height: 170px; }
+  .logo { display: flex; align-items: center; margin: 0; font-size: 1rem; }
+  .logo svg { width: 150px; flex: none; margin-right: -34px; }
+  .logo b { position: relative; display: block; font-weight: 900; font-size: 2.7rem; line-height: 1.12; letter-spacing: .01em; rotate: -3deg; color: #a9d156; paint-order: stroke; -webkit-text-stroke: 12px #fff; filter: drop-shadow(0 0 1px #9ccbf5) drop-shadow(0 0 1px #9ccbf5) drop-shadow(0 0 2px #9ccbf5); }
+  .logo b i { display: block; font-style: normal; color: var(--red); padding-left: .55em; }
+  .clock { text-align: center; color: #8fbf35; font-weight: 700; border: 5px solid var(--red); background: #fff; box-shadow: 6px 6px 0 var(--pink); border-radius: 14px; padding: 8px 26px 6px; rotate: 3deg; visibility: hidden; }
+  .lp-on .clock { visibility: visible; animation: slidein .5s ease-out; }
+  .clock p { margin: 0; font-size: 1rem; } .clock b { display: block; font-size: 2.7rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  @keyframes slidein { 0% { opacity: 0; rotate: 6deg; transform: translateX(30px); } 40%, to { opacity: 1; } to { rotate: 3deg; transform: none; } }
+  /* 横に送る舞台 */
+  #lp { position: relative; scroll-margin-top: 8px; }
+  .stagewrap { position: relative; }
+  .stagewrap, .stage { --w: min(45vw, 88vh, 860px); --step: calc(var(--w) * 1.34); --h: calc((var(--w) - 10px) * .5625 + 66px); position: relative; height: var(--h); overflow: hidden; touch-action: pan-y; user-select: none; }
+  .track { position: absolute; inset: 0; transition: transform .5s ease; transform: translateX(calc(var(--i, 0) * var(--step) * -1)); }
+  .sl { position: absolute; top: 0; left: calc(50% - var(--w) / 2 + var(--k) * var(--step)); width: var(--w); height: var(--h); border: 5px solid var(--red); background: #fff; overflow: hidden; }
+  .sl::after { content: ""; position: absolute; inset: 0; background: #fcd3d9; opacity: .9; transition: opacity .5s; pointer-events: none; } .sl.now::after { opacity: 0; }
+  .sl .pic { aspect-ratio: 16/9; background: #fcd3d9; } .sl .pic img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .cap { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 10px; } .cap p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cap .ct { flex: 1; min-width: 0; } .cap .tt { font-weight: 800; font-size: .95rem; } .cap .by { font-size: .76rem; color: var(--sub); }
+  .cap .more { flex: none; font-size: .86rem; font-weight: 700; color: #d14f4e; text-decoration: none; border-bottom: 2px solid var(--red); }
+  .star { flex: none; font: inherit; font-size: 1.5rem; line-height: 1; border: 0; background: none; color: #c9a9a9; cursor: pointer; padding: 6px; } .star[aria-pressed="true"] { color: #f0a92c; }
+  .screen { position: absolute; top: 5px; left: calc(50% - var(--w) / 2 + 5px); width: calc(var(--w) - 10px); aspect-ratio: 16/9; background: #000; visibility: hidden; z-index: 3; }
+  .screen.on { visibility: visible; } .screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .arw { position: absolute; top: 50%; z-index: 5; transform: translate(-50%, -62%); display: flex; flex-direction: column; align-items: center; gap: 16px; font: inherit; font-size: 1.15rem; font-weight: 700; color: var(--ink); border: 0; background: none; cursor: pointer; padding: 0; transition: color .5s; white-space: nowrap; }
+  .arw.prev { left: calc(50% - var(--w) * .67); } .arw.next { left: calc(50% + var(--w) * .67); }
+  .arw span { display: grid; place-items: center; width: 100px; height: 100px; box-sizing: border-box; background: #fff; border: 4px solid var(--red); border-radius: 7px; box-shadow: 4px 4px 0 var(--dark); transition: transform .1s, box-shadow .1s, border-color .5s; }
+  .arw svg { height: 76%; fill: var(--red); transition: fill .5s; } .arw.prev svg { transform: scaleX(-1); }
+  .arw:active:not(:disabled) span, .start:active { transform: translateY(4px); box-shadow: 0 0 0 var(--dark); }
+  .arw:disabled { color: #a9a9a9; cursor: not-allowed; } .arw:disabled span { border-color: #eaeaea; box-shadow: 4px 4px 0 #c1c1c1; } .arw:disabled svg { fill: #eaeaea; }
+  /* 最初のカード */
+  .intro .in { position: absolute; inset: 0; border: 12px solid var(--pink); outline: 3px solid var(--red); outline-offset: -14px; background: var(--sky) linear-gradient(#fff9 2px, transparent 2px) 0 0/20px 20px; background-image: linear-gradient(#fffb 2px, transparent 2px), linear-gradient(90deg, #fffb 2px, transparent 2px); padding: 18px; }
+  .intro .bd { height: 100%; box-sizing: border-box; background: #fff; padding: 4% 4%; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .intro p { margin: 0; font-weight: 700; font-size: clamp(.95rem, calc(var(--w) * .043), 1.9rem); line-height: 1.5; } .intro em { font-style: normal; background: linear-gradient(#0000 60%, var(--green) 0); }
+  .intro p.sm { font-size: clamp(.72rem, calc(var(--w) * .025), 1.1rem); font-weight: 500; max-width: 62%; }
+  .start { position: relative; z-index: 2; font: inherit; font-size: clamp(1rem, calc(var(--w) * .04), 1.7rem); font-weight: 700; color: #fff; background: #d95554; border: 0; border-radius: 7px; box-shadow: 4px 4px 0 var(--dark); padding: .4em 2em; cursor: pointer; transition: transform .1s, box-shadow .1s; }
+  .intro .art { position: absolute; right: 3%; bottom: 0; height: 94%; width: 36%; object-fit: cover; object-position: 50% 0; pointer-events: none; }
+  button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #3d8fdc; outline-offset: 3px; }
+  /* 流す曲の選び方 */
+  .opts { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 26px 20px 0; }
+  .opts .ps { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; } .opts button, .opts select { font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink); background: #fff; border: 3px solid var(--red); border-radius: 7px; padding: 7px 14px; cursor: pointer; }
+  .opts button[aria-pressed="true"] { background: #d95554; color: #fff; } .opts button span { font-weight: 500; font-size: .76rem; margin-left: 4px; }
+  #lp-msg { text-align: center; min-height: 1.6em; margin: 8px 20px 0; font-size: .86rem; font-weight: 700; color: #b83b3a; position: relative; z-index: 2; }
+  /* 情報ソース */
+  .credit { position: relative; z-index: 2; width: 80%; max-width: 1180px; box-sizing: border-box; margin: 26px auto 50px; padding: 30px 5%; background: var(--cream); border: 9px solid var(--red); line-height: 1.6; }
+  .credit svg.c { position: absolute; width: 105px; pointer-events: none; } .credit svg.c1 { right: -4px; top: -40px; } .credit svg.c2 { left: -60px; top: -34px; width: 210px; }
+  .credit h2 { font-size: 1.15rem; margin: 22px 0 4px; } .credit h2 small { font-weight: 500; font-size: .78rem; color: var(--sub); } .credit ul { margin: 4px 0; padding-left: 40px; font-size: .92rem; } .credit li { overflow-wrap: anywhere; }
+  .credit ul.ppl { list-style: none; padding: 0 0 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px 14px; font-size: .84rem; }
+  .ppl li { display: flex; align-items: center; gap: 8px; } .ppl img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--c, var(--red)); object-fit: cover; background: #fff; flex: none; } .ppl b { display: block; font-weight: 700; } .ppl a { margin-right: 8px; font-size: .78rem; }
+  /* 一覧から探す（従来の一覧） */
+  .browse { position: relative; z-index: 2; width: 88%; max-width: 1180px; margin: 0 auto 60px; } .browse > summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; background: #fff; border: 4px solid var(--red); border-radius: 7px; box-shadow: 4px 4px 0 var(--dark); padding: 12px 20px; } .browse[open] > summary { margin-bottom: 18px; }
+  .browse .livers button[aria-pressed="true"], .browse .viewbar .seg button[aria-pressed="true"] { background: #d95554; color: #fff; } .item .tg { color: #a44; border-color: var(--line); } .item .tg.co { color: #7a5a00; border-color: #e3c67a; } .browse .foot a { color: #c94746; }
+  button.curate[aria-pressed="true"] { background: #fff1c9; color: #7a5a00; border-color: #e3c67a; } .item .thumb, .livers img { background: #fcd3d9; } .save.ng { color: #b83b3a; } .item .play { color: #fff; }
+  @media (max-width: 768px) {
+    .frame { margin: 0; padding: 0 0 10px; border-radius: 0; overflow: hidden; } .frame::before, .frame::after, .tri, .deco { display: none; }
+    nav.top { padding: 12px 14px 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } nav.top .upd, nav.top .spacer { display: none; }
+    .head { padding: 8px 14px 12px; min-height: 0; justify-content: space-between; gap: 6px; } .logo svg { width: 84px; margin-right: -20px; } .logo b { font-size: 1.5rem; -webkit-text-stroke-width: 7px; }
+    .clock { padding: 3px 9px 2px; border-width: 3px; box-shadow: 3px 3px 0 var(--pink); } .clock p { font-size: .6rem; } .clock b { font-size: 1.15rem; }
+    .stagewrap, .stage { --w: 90vw; --step: 94vw; --h: calc((var(--w) - 10px) * .5625 + 74px); } .cap { height: 64px; gap: 6px; padding: 0 8px; } .cap .tt { font-size: .84rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; } .cap .more { font-size: .76rem; } .cap .by { font-size: .68rem; }
+    .arws { display: flex; justify-content: space-between; width: 90%; margin: 14px auto 0; gap: 14px; } .arw { position: relative; top: 0; left: 0 !important; transform: none; flex: 1; flex-direction: row; justify-content: space-around; gap: 4px; height: 56px; background: #fff; border: 4px solid var(--red); border-radius: 7px; box-shadow: 4px 4px 0 var(--dark); font-size: 1.05rem; }
+    .arw.next { flex-direction: row; } .arw.prev { flex-direction: row-reverse; } .arw span { width: 36px; height: 36px; border: 0; box-shadow: none; background: none; } .arw:disabled { border-color: #eaeaea; box-shadow: 4px 4px 0 #c1c1c1; } .arw:active:not(:disabled) { transform: translateY(4px); box-shadow: none; } .arw:active:not(:disabled) span { transform: none; box-shadow: none; } .arw:disabled span { box-shadow: none; }
+    .intro .in { border-width: 7px; outline-offset: -9px; padding: 10px; } .intro .bd { padding: 8px 10px; } .intro p.sm { font-size: .68rem; line-height: 1.35; }
+    .opts { padding: 20px 12px 0; } .opts button, .opts select { padding: 7px 10px; font-size: .82rem; }
+    .credit { width: 92%; border-width: 5px; padding: 10px 18px 22px; } .credit svg.c { display: none; } .credit ul { padding-left: 24px; } .credit ul.ppl { padding-left: 0; } .browse { width: 92%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .deco svg, .clock { animation: none !important; } .track { transition: none; } }
   .item .thumb { border: 0; padding: 0; width: 100%; cursor: pointer; display: block; font: inherit; color: inherit; }
   .item .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,.6); border-radius: 999px; padding: 7px 14px; font-size: .8rem; opacity: 0; }
   .item .thumb:hover .play, .item .thumb:focus-visible .play, .item.now .play { opacity: 1; }
@@ -30,7 +116,8 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="frame">
+  <i class="tri a"></i><i class="tri b"></i><div class="deco"><svg class="d1" viewBox="0 0 220 130" aria-hidden="true"><g stroke-linecap="round" stroke-width="12"><g stroke="#ffd4d7" transform="translate(5 5)"><path d="M40 100L170 8"/><path d="M150 62L212 18"/></g><path stroke="#eb6968" d="M40 100L170 8"/><path stroke="#b5e063" d="M150 62L212 18"/><path stroke="#eb6968" d="M18 116h.1"/><path stroke="#b5e063" d="M130 77h.1"/></g></svg><svg class="d2" viewBox="0 0 108 110" aria-hidden="true"><circle cx="55" cy="11" r="5" fill="#ffd4d7"/><circle cx="52" cy="8" r="5" fill="#eb6968"/><circle cx="40" cy="26" r="5" fill="#ffd4d7"/><circle cx="37" cy="23" r="5" fill="#eb6968"/><circle cx="70" cy="26" r="5" fill="#ffd4d7"/><circle cx="67" cy="23" r="5" fill="#eb6968"/><circle cx="25" cy="41" r="5" fill="#ffd4d7"/><circle cx="22" cy="38" r="5" fill="#eb6968"/><circle cx="55" cy="41" r="5" fill="#ffd4d7"/><circle cx="52" cy="38" r="5" fill="#eb6968"/><circle cx="85" cy="41" r="5" fill="#ffd4d7"/><circle cx="82" cy="38" r="5" fill="#eb6968"/><circle cx="10" cy="56" r="5" fill="#ffd4d7"/><circle cx="7" cy="53" r="5" fill="#eb6968"/><circle cx="40" cy="56" r="5" fill="#ffd4d7"/><circle cx="37" cy="53" r="5" fill="#eb6968"/><circle cx="70" cy="56" r="5" fill="#ffd4d7"/><circle cx="67" cy="53" r="5" fill="#eb6968"/><circle cx="100" cy="56" r="5" fill="#ffd4d7"/><circle cx="97" cy="53" r="5" fill="#eb6968"/><circle cx="25" cy="71" r="5" fill="#ffd4d7"/><circle cx="22" cy="68" r="5" fill="#eb6968"/><circle cx="55" cy="71" r="5" fill="#ffd4d7"/><circle cx="52" cy="68" r="5" fill="#eb6968"/><circle cx="85" cy="71" r="5" fill="#ffd4d7"/><circle cx="82" cy="68" r="5" fill="#eb6968"/><circle cx="40" cy="86" r="5" fill="#ffd4d7"/><circle cx="37" cy="83" r="5" fill="#eb6968"/><circle cx="70" cy="86" r="5" fill="#ffd4d7"/><circle cx="67" cy="83" r="5" fill="#eb6968"/><circle cx="55" cy="101" r="5" fill="#ffd4d7"/><circle cx="52" cy="98" r="5" fill="#eb6968"/></svg><svg class="d3" viewBox="0 0 108 110" aria-hidden="true"><circle cx="55" cy="11" r="5" fill="#ffd4d7"/><circle cx="52" cy="8" r="5" fill="#eb6968"/><circle cx="40" cy="26" r="5" fill="#ffd4d7"/><circle cx="37" cy="23" r="5" fill="#eb6968"/><circle cx="70" cy="26" r="5" fill="#ffd4d7"/><circle cx="67" cy="23" r="5" fill="#eb6968"/><circle cx="25" cy="41" r="5" fill="#ffd4d7"/><circle cx="22" cy="38" r="5" fill="#eb6968"/><circle cx="55" cy="41" r="5" fill="#ffd4d7"/><circle cx="52" cy="38" r="5" fill="#eb6968"/><circle cx="85" cy="41" r="5" fill="#ffd4d7"/><circle cx="82" cy="38" r="5" fill="#eb6968"/><circle cx="10" cy="56" r="5" fill="#ffd4d7"/><circle cx="7" cy="53" r="5" fill="#eb6968"/><circle cx="40" cy="56" r="5" fill="#ffd4d7"/><circle cx="37" cy="53" r="5" fill="#eb6968"/><circle cx="70" cy="56" r="5" fill="#ffd4d7"/><circle cx="67" cy="53" r="5" fill="#eb6968"/><circle cx="100" cy="56" r="5" fill="#ffd4d7"/><circle cx="97" cy="53" r="5" fill="#eb6968"/><circle cx="25" cy="71" r="5" fill="#ffd4d7"/><circle cx="22" cy="68" r="5" fill="#eb6968"/><circle cx="55" cy="71" r="5" fill="#ffd4d7"/><circle cx="52" cy="68" r="5" fill="#eb6968"/><circle cx="85" cy="71" r="5" fill="#ffd4d7"/><circle cx="82" cy="68" r="5" fill="#eb6968"/><circle cx="40" cy="86" r="5" fill="#ffd4d7"/><circle cx="37" cy="83" r="5" fill="#eb6968"/><circle cx="70" cy="86" r="5" fill="#ffd4d7"/><circle cx="67" cy="83" r="5" fill="#eb6968"/><circle cx="55" cy="101" r="5" fill="#ffd4d7"/><circle cx="52" cy="98" r="5" fill="#eb6968"/></svg></div>
   <nav class="top" id="site-nav" data-hub-slot>
     <a href="index.html">にじさんじ</a>
     <a href="activity.html">最近の活動</a>
@@ -45,9 +132,34 @@
     <span class="upd" id="so-updated"></span>
   </nav>
 
-  <h1 id="so-title">歌動画 <small id="so-count"></small></h1>
-  <p class="lead">推しの「歌ってみた」とオリジナル曲。ほかのチャンネルで公開されたコラボも入ります。<b>★ を付けた曲</b>は、<a href="../index.html">mobile-hub のトップ</a>を開いたときにランダムで流れます。歌枠は<a href="karaoke.html">カラオケ</a>へ。</p>
+  <section id="lp" aria-label="推しの歌エンドレス">
+    <div class="head">
+      <h1 class="logo" id="so-title"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="78" r="66" fill="#fff" stroke="#bfdfff" stroke-width="4"/><circle cx="75" cy="78" r="57" fill="#eb8d8c" stroke="#d95554" stroke-width="3"/><g fill="none" stroke="#f7b9b8" stroke-width="2"><circle cx="75" cy="78" r="47"/><circle cx="75" cy="78" r="39"/><circle cx="75" cy="78" r="31"/></g><circle cx="75" cy="78" r="22" fill="#ffe3e4"/><path d="M71 90V66l14-4v21" fill="none" stroke="#d95554" stroke-width="4" stroke-linejoin="round"/><circle cx="67" cy="90" r="5" fill="#d95554"/><circle cx="81" cy="84" r="5" fill="#d95554"/></svg><b>推しの歌<i>エンドレス</i></b></h1>
+      <div class="clock"><p>聴いた時間</p><b id="lp-clock">00:00:00</b></div>
+    </div>
+    <div class="stagewrap"><div class="stage" id="lp-stage"><div class="track" id="lp-track"></div><div class="screen" id="lp-screen"><div id="lp-yt"></div></div></div><div class="arws"><button type="button" class="arw prev" data-go="-1" disabled>まえの曲<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button><button type="button" class="arw next" data-go="1">つぎの曲<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button></div></div>
+    <div class="opts"><div class="ps" id="lp-pool" role="group" aria-label="流す曲"><button type="button" data-v="song">歌動画<span></span></button><button type="button" data-v="live">歌枠の1曲<span></span></button><button type="button" data-v="all">ぜんぶ<span></span></button><button type="button" data-v="fav">★ 好きな曲<span></span></button></div>
+      <select id="lp-who" aria-label="だれの曲を流すか"></select></div>
+    <p id="lp-msg" role="status"></p>
+  </section>
+  <template id="lp-intro"><div class="in"><div class="bd"><p><em>推しの歌</em>が<em>ずっと続く！</em><br>なにが来るかは<em>おたのしみ</em></p><p class="sm">ライバーの歌を1曲ずつランダムに流します。気に入らなければ「つぎの曲」へ。</p><button type="button" class="start">視聴を開始！</button></div><img class="art" id="lp-art" alt=""></div></template>
 
+  <section class="credit" id="lp-credit" aria-label="情報ソース一覧"><svg class="c c2" viewBox="0 0 220 130" aria-hidden="true"><g stroke-linecap="round" stroke-width="12"><g stroke="#ffd4d7" transform="translate(5 5)"><path d="M40 100L170 8"/><path d="M150 62L212 18"/></g><path stroke="#eb6968" d="M40 100L170 8"/><path stroke="#b5e063" d="M150 62L212 18"/><path stroke="#eb6968" d="M18 116h.1"/><path stroke="#b5e063" d="M130 77h.1"/></g></svg><svg class="c c1" viewBox="0 0 108 110" aria-hidden="true"><circle cx="55" cy="11" r="5" fill="#ffd4d7"/><circle cx="52" cy="8" r="5" fill="#eb6968"/><circle cx="40" cy="26" r="5" fill="#ffd4d7"/><circle cx="37" cy="23" r="5" fill="#eb6968"/><circle cx="70" cy="26" r="5" fill="#ffd4d7"/><circle cx="67" cy="23" r="5" fill="#eb6968"/><circle cx="25" cy="41" r="5" fill="#ffd4d7"/><circle cx="22" cy="38" r="5" fill="#eb6968"/><circle cx="55" cy="41" r="5" fill="#ffd4d7"/><circle cx="52" cy="38" r="5" fill="#eb6968"/><circle cx="85" cy="41" r="5" fill="#ffd4d7"/><circle cx="82" cy="38" r="5" fill="#eb6968"/><circle cx="10" cy="56" r="5" fill="#ffd4d7"/><circle cx="7" cy="53" r="5" fill="#eb6968"/><circle cx="40" cy="56" r="5" fill="#ffd4d7"/><circle cx="37" cy="53" r="5" fill="#eb6968"/><circle cx="70" cy="56" r="5" fill="#ffd4d7"/><circle cx="67" cy="53" r="5" fill="#eb6968"/><circle cx="100" cy="56" r="5" fill="#ffd4d7"/><circle cx="97" cy="53" r="5" fill="#eb6968"/><circle cx="25" cy="71" r="5" fill="#ffd4d7"/><circle cx="22" cy="68" r="5" fill="#eb6968"/><circle cx="55" cy="71" r="5" fill="#ffd4d7"/><circle cx="52" cy="68" r="5" fill="#eb6968"/><circle cx="85" cy="71" r="5" fill="#ffd4d7"/><circle cx="82" cy="68" r="5" fill="#eb6968"/><circle cx="40" cy="86" r="5" fill="#ffd4d7"/><circle cx="37" cy="83" r="5" fill="#eb6968"/><circle cx="70" cy="86" r="5" fill="#ffd4d7"/><circle cx="67" cy="83" r="5" fill="#eb6968"/><circle cx="55" cy="101" r="5" fill="#ffd4d7"/><circle cx="52" cy="98" r="5" fill="#eb6968"/></svg>
+    <h2 id="src-now">いま流れている曲の出典</h2><ul id="lp-src"></ul>
+    <h2 id="src-about">このページについて</h2>
+    <ul><li>推しの歌を、曲単位でランダムに流し続ける個人のページです（非公式）。</li><li>YouTube の公式の埋め込みプレーヤーを使っています。</li><li><b>★ を付けた歌動画</b>は、<a href="../index.html">mobile-hub のトップ</a>を開いたときにも流れます。</li></ul>
+    <h2 id="src-list">情報ソース</h2>
+    <ul>
+      <li>歌動画（<span id="so-count"></span>）: 各ライバーの YouTube チャンネルと、<a href="https://wikiwiki.jp/nijisanji/" target="_blank" rel="noopener">にじさんじ Wiki</a> の各ライバーの歌動画の欄</li>
+      <li>歌枠の1曲<span id="src-live"></span>: <a href="karaoke.html">カラオケ</a>の配信に、視聴者の方が YouTube のコメント欄へ書いたタイムスタンプを当てたもの（曲名の表記はコメントのまま。次の曲までを1曲とするので、曲のあとの話が入ることがあります）</li>
+      <li>名前・顔・立ち絵: <a href="https://www.nijisanji.jp/talents" target="_blank" rel="noopener">にじさんじ公式サイト</a>（© ANYCOLOR, Inc.）／サムネイル: YouTube</li>
+    </ul>
+    <h2 id="src-people">歌っているライバー <small id="src-pn"></small></h2><ul class="ppl" id="src-ppl"></ul>
+    <h2 id="src-ref">参考にさせていただいたサイト</h2>
+    <ul><li><a href="https://endless-7.netlify.app/" target="_blank" rel="noopener">七瀬さんの話エンドレス</a>（制作: 愛犬オー さん）— デザインと「ランダムに流し続ける」形のお手本</li></ul>
+  </section>
+
+  <details class="browse" id="so-browse"><summary>歌動画を一覧から探す・整理する</summary>
   <div class="viewbar" id="so-viewbar">
     <div class="seg" id="so-kind"><button data-v="">すべて</button><button data-v="fav">★ 好きな曲</button><button data-v="cover">歌ってみた</button><button data-v="original">オリジナル</button></div>
     <input type="search" id="so-q" placeholder="曲名・歌っている人・チャンネルで探す" aria-label="曲名・歌っている人・チャンネルで探す">
@@ -69,15 +181,18 @@
     動画: 各チャンネルの YouTube（サムネイルは YouTube の画像を直接表示）。ほかのチャンネルの動画は<a href="https://wikiwiki.jp/nijisanji/" target="_blank" rel="noopener">にじさんじ Wiki</a>の各ライバーの歌動画の欄から集めています。
     Shorts とメンバー限定の動画は入れていません。「〇〇年ごろ」は YouTube の「1年前」などの表示からのおおよそです。「歌ってみた」「オリジナル」は題名などから自動で分けているので、違うことがあります。
   </div>
+  </details>
 </div>
 
 <script src="oshi-store.js?v=20261223a"></script>
 <script src="curation-store.js?v=20261223a"></script>
 <script src="../data/nijisanji-songs.js?v=20261223b"></script>
+<script src="../data/nijisanji-gallery.js?v=20261223a"></script>
 <script src="../hub-player.js?v=20261223d"></script>
+<script src="song-loop.js?v=20261223a"></script>
 <script>
 (function () {
-  var D = window.NIJISANJI_SONGS, S = window.OshiStore, P = window.HubPlayer, PAGE = 60;
+  var D = window.NIJISANJI_SONGS, S = window.OshiStore, P = window.HubPlayer, L = window.SongLoop, PAGE = 60;
   var $ = function (i) { return document.getElementById(i); }, u = new URLSearchParams(location.search);
   var st = { l: (u.get("l") || "").split(",").filter(Boolean), k: u.get("k") || "", co: u.get("co") || "", y: u.get("y") || "", q: u.get("q") || "", sort: u.get("sort") === "old" ? "old" : "new", shown: PAGE, edit: false };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -94,7 +209,7 @@
   }
   function dur(d) { return d ? Math.floor(d / 60) + ":" + ("0" + d % 60).slice(-2) : ""; }
   function card(s) {
-    var on = P.isFav(s.id), off = P.isOff(s.id), n = P.now();
+    var on = P.isFav(s.id), off = P.isOff(s.id), n = L.now();
     return '<article class="item' + (n && n.id === s.id ? " now" : "") + (off ? " off" : "") + '" data-id="' + s.id + '"><button type="button" class="thumb" data-a="play" aria-label="' + esc(s.title) + ' を流す"><img alt="" src="https://i.ytimg.com/vi/' + s.id + '/mqdefault.jpg"><span class="play">▶ 流す</span>' + (s.dur ? '<span class="du">' + dur(s.dur) + "</span>" : "") + '</button>' +
       '<div class="tx"><a class="v t" href="https://www.youtube.com/watch?v=' + s.id + '" target="_blank" rel="noopener">' + esc(s.title) + '</a><div class="who">' + s.livers.map(function (x) { return "<span>" + esc(name(x)) + "</span>"; }).join("・") + (s.other && s.ch ? "<span>（" + esc(s.ch) + " で公開）</span>" : "") + "</div>" +
       '<div class="s"><span>' + (s.date ? (s.about ? s.date.slice(0, 4) + "年ごろ" : s.date.replace(/-/g, "/")) : "日付不明") + '</span><span class="tg">' + (s.kind === "original" ? "オリジナル" : "歌ってみた") + "</span>" + (s.collab ? '<span class="tg co">コラボ</span>' : "") +
@@ -123,7 +238,7 @@
     var q = new URLSearchParams(); if (st.l.length) q.set("l", st.l.join(",")); ["k", "co", "y", "q"].forEach(function (k) { if (st[k]) q.set(k, st[k]); }); if (st.sort === "old") q.set("sort", "old");
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
   }
-  function mark() { var n = P.now(); [].forEach.call(document.querySelectorAll("#so-list .item"), function (e) { e.classList.toggle("now", !!n && e.dataset.id === n.id); }); }
+  function mark() { var n = L.now(); [].forEach.call(document.querySelectorAll("#so-list .item"), function (e) { e.classList.toggle("now", !!n && e.dataset.id === n.id); }); }
   function reset() { st.shown = PAGE; render(); }
   $("so-livers").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (!b) return; var v = b.dataset.l, i = st.l.indexOf(v); if (!v) st.l = []; else if (i >= 0) st.l.splice(i, 1); else st.l.push(v); reset(); });
   $("so-kind").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { st.k = b.dataset.v; reset(); } });
@@ -133,17 +248,35 @@
   $("so-q").value = st.q; $("so-q").addEventListener("input", function () { st.q = this.value.trim(); reset(); });
   $("so-more").addEventListener("click", function () { st.shown += PAGE; render(); });
   $("so-curate").addEventListener("click", function () { st.edit = !st.edit; render(); });
-  $("so-shuffle").addEventListener("click", function () { if (list.length) { P.play(list[Math.floor(Math.random() * list.length)].id); mark(); } });
+  $("so-shuffle").addEventListener("click", function () { if (list.length) L.playSong(list[Math.floor(Math.random() * list.length)].id); });
   $("so-list").addEventListener("click", function (e) {
     var b = e.target.closest("[data-a]"); if (!b) return; var id = b.closest(".item").dataset.id;
-    if (b.dataset.a === "play") { P.play(id); mark(); return; }
+    if (b.dataset.a === "play") { L.playSong(id); return; }
     b.disabled = true; $("so-save").textContent = "保存中…"; $("so-save").className = "save";
     (b.dataset.a === "fav" ? P.toggleFav(id) : P.toggleOff(id)).then(function (r) { $("so-save").textContent = r.where === "cloud" ? "保存しました" : "この端末にだけ保存しました"; })
       .catch(function (x) { $("so-save").className = "save ng"; $("so-save").textContent = "保存できませんでした: " + x.message; b.disabled = false; });
   });
   P.onChange(render);
   $("so-count").textContent = D.songs.length + " 曲"; $("so-updated").textContent = "更新 " + D.fetchedAt.slice(0, 16).replace("T", " ");
-  S.loadRoster(function () { index(); P.start({ auto: false }).then(render); });
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function people() {  // 歌っているライバーと、それぞれの出どころ
+    var c = {}, K = (window.NIJISANJI_KARAOKE || {}).livers || {}; D.songs.forEach(function (s) { s.livers.forEach(function (x) { c[x] = (c[x] || 0) + 1; }); });
+    var t = D.targets.filter(function (x) { return S.liver(x); }); $("src-pn").textContent = t.length + "人";
+    $("src-ppl").innerHTML = t.sort(function (a, b) { return (c[b] || 0) - (c[a] || 0); }).map(function (x) {
+      var l = S.liver(x), k = K[x] && K[x].channelId;
+      return '<li style="--c:' + esc(l.color || "#eb6968") + '">' + (l.face ? '<img src="' + esc(S.img(l.face, 80)) + '" alt="" loading="lazy">' : "") + "<div><b>" + esc(l.name) + " <small>歌動画 " + (c[x] || 0) + "</small></b>" + (k ? '<a href="https://www.youtube.com/channel/' + esc(k) + '" target="_blank" rel="noopener">YouTube</a>' : "") + (l.wiki ? '<a href="https://wikiwiki.jp/nijisanji/' + l.wiki.split("/").map(encodeURIComponent).join("/") + '" target="_blank" rel="noopener">Wiki</a>' : "") + (l.official ? '<a href="' + esc(l.official) + '" target="_blank" rel="noopener">公式</a>' : "") + "</div></li>";
+    }).join("");
+  }
+  S.loadRoster(function () {
+    index(); if (location.search.length > 1) $("so-browse").open = true;
+    var G = (window.NIJISANJI_GALLERY || {}).livers || {}, a = pick(D.targets.filter(function (t) { return G[t] && G[t].fullbody; }));
+    if (a) $("lp-intro").content.querySelector("img").src = G[a].fullbody + "?h=1000&fm=webp";
+    people();
+    P.ready.then(function () {
+      L.start({ v: D.fetchedAt.slice(0, 10), name: name, onChange: mark, onSets: function (n) { $("src-live").textContent = "（" + n.toLocaleString() + " 曲）"; people(); } });
+      render();
+    });
+  });
 })();
 </script>
 <script src="/mobile-hub/hub-header.js"></script>
