@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポケモンチャンピオンズ ポータル</title>
+<link rel="stylesheet" href="../shared/portal.css">
+<style>
+  /* このページだけの追加スタイル（共通は ../shared/portal.css） */
+  .ch-hero-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .ch-hero-actions .pk-btn { font-size: 0.82rem; padding: 9px 18px; }
+  .ch-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .ch-chip { font-size: 0.68rem; font-weight: 700; color: var(--pk-badge-source-text); background: var(--pk-badge-source-bg); border-radius: 999px; padding: 3px 11px; }
+  .pk-thumb .ch-emoji { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; }
+  .pk-card.ch-featured { border: 2px solid var(--pk-accent); }
+  .pk-card-desc ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .pk-card-desc li { margin: 2px 0; }
+  .pk-card-desc code, .pk-section-note code, table.pk-table code { font-size: 0.92em; background: var(--pk-bg); border-radius: 4px; padding: 0 4px; }
+  .ch-notice { font-size: 0.74rem; line-height: 1.8; color: var(--pk-badge-todo-text); background: var(--pk-badge-todo-bg); border-radius: 10px; padding: 10px 14px; margin-top: 14px; }
+  .ch-roadmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+  .ch-phase { background: var(--pk-panel); border: 1px solid var(--pk-panel-border); border-radius: 10px; padding: 10px 12px; font-size: 0.74rem; line-height: 1.6; }
+  .ch-phase b { display: block; font-size: 0.8rem; margin: 4px 0 2px; }
+  .ch-phase.done { border-top: 4px solid #1f9d55; }
+  .ch-phase.next { border-top: 4px solid var(--pk-accent); }
+  .ch-phase.todo { border-top: 4px solid var(--pk-panel-border); opacity: 0.85; }
+  .ch-phase .st { font-size: 0.62rem; font-weight: 700; color: var(--pk-text-dim); }
+  .ch-phase.done .st { color: #1f7a45; }
+  .ch-phase.next .st { color: var(--pk-accent); }
+  details.ch-details { background: var(--pk-panel); border: 1px solid var(--pk-panel-border); border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-size: 0.78rem; }
+  details.ch-details summary { cursor: pointer; font-weight: 700; }
+  details.ch-details ul { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.9; }
+  details.ch-details a, .pk-card-desc a, table.pk-table td a { color: var(--pk-accent); text-decoration: none; }
+  details.ch-details a:hover, .pk-card-desc a:hover, table.pk-table td a:hover { text-decoration: underline; }
+  table.pk-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body class="pk-body">
+
+<div class="pk-content">
+
+  <div class="pk-hero">
+    <a class="back-link" href="../index.html">← ポケモン ポータルへ戻る</a><br>
+    <div class="pk-badge-top">🚧 構築中（DB・動画解析は稼働／エンジン統合は次フェーズ）</div>
+    <h1>ポケモンチャンピオンズ ポータル</h1>
+    <p>
+      競技対戦（現状はシングルバトル・3体選出、レギュレーション M-C／シーズン M-6）を扱うサブPJ。
+      ★攻略テンプレ準拠の5要素（Research / Simulation / DB / Support / AutoLearn）で構成し、
+      <b>規則エンジンの正本は Pokémon Showdown の champions MOD</b>（ADR-001）、北極星は「AIの自己対戦・学習」。<br>
+      対戦の中身は<b>動画から起こした試合ログ</b>（下の「対戦結果」）と、<b>構築どうしのシミュレーション結果</b>の2系統で確認できる。
+    </p>
+    <div class="ch-hero-actions">
+      <a class="pk-btn primary" href="AutoLearn/viewer/index.html">🎬 対戦結果（試合ログビューア）を開く</a>
+      
+      <a class="pk-btn outline" href="https://www.pokemonchampions.jp/ja/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a>
+    </div>
+    <div class="ch-chips">
+      <span class="ch-chip">Lv50・個体値31固定</span>
+      <span class="ch-chip">能力ポイント 合計66・1能力32まで</span>
+      <span class="ch-chip">メガシンカあり</span>
+      <span class="ch-chip">ポケモン348形態・技512・特性215・道具192</span>
+    </div>
+  </div>
+
+  <!-- ───────── 対戦結果（必ずリンクを付ける） ───────── -->
+  <section class="pk-section" id="results">
+    <h2><span class="en">RESULTS</span><span class="jp">対戦結果</span></h2>
+    <div class="pk-section-note">
+      実際の対戦（動画）から起こしたログと、エンジン上の疑似対戦の結果。
+    </div>
+    <div class="pk-grid">
+
+      <div class="pk-card ch-featured">
+        <a class="pk-card-link" href="AutoLearn/viewer/index.html">
+          <div class="pk-thumb"><div class="ch-emoji">🎬</div></div>
+        </a>
+        <div class="pk-card-body">
+          <span class="pk-badge active">対戦結果ビューア</span>
+          <a class="pk-card-title-link" href="AutoLearn/viewer/index.html"><div class="pk-card-title">試合ログビューア</div></a>
+          <div class="pk-card-desc">
+            動画から起こした試合ログ。試合ごとの選出・展開・結果を一覧し、各イベントから動画の該当時刻へ飛べる。
+            <ul>
+              <li>ポケモンカード: 2D画像（色違い対応）・持ち物・性格・特性・能力ポイントの六角形グラフ・技4つ</li>
+              <li>編集モード: カードの内容をブラウザ上で直せる（localStorage保存。元の解析JSONは書き換わらない）</li>
+              <li>現在の表示: ぽへチャンネル1本（<code>sG03S21w9zI</code>）の試合</li>
+            </ul>
+          </div>
+          <div class="pk-card-actions">
+            <a class="pk-btn primary" href="AutoLearn/viewer/index.html">ビューアを開く</a>
+            <a class="pk-btn outline" href="https://www.youtube.com/watch?v=sG03S21w9zI" target="_blank" rel="noopener noreferrer">元動画 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-link">
+          <div class="pk-thumb"><div class="ch-emoji">📋</div></div>
+        </div>
+        <div class="pk-card-body">
+          <span class="pk-badge active">配信アーカイブ 27試合</span>
+          <div class="pk-card-title">選出の一覧（全27試合）</div>
+          <div class="pk-card-desc">
+            くろこ「ポケモンチャンピオンズをやる【シーズンM-6】」（3時間19分）を動画解析基盤で走査。試合ごとの<b>自分の選出順・相手の6体・勝敗</b>を表にまとめたもの。<br>
+            ※ ビューアへの取り込みは未実施。
+          </div>
+          <div class="pk-card-actions">
+            
+            
+            <a class="pk-btn outline" href="https://www.youtube.com/watch?v=I4ZVPHf_Kbs" target="_blank" rel="noopener noreferrer">元動画 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-link">
+          <div class="pk-thumb"><div class="ch-emoji">🔍</div></div>
+        </div>
+        <div class="pk-card-body">
+          <span class="pk-badge active">バトル中の読み取り</span>
+          <div class="pk-card-title">試合の中身（メッセージ・HP・PP・ターン）</div>
+          <div class="pk-card-desc">
+            27試合すべてのバトル中の観測データ（契約 <code>battle_observation</code>）。精度は調整に使った試合と使っていない試合を分けて記録しており、未達（メッセージの取りこぼし等）も明記している。
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-link">
+          <div class="pk-thumb"><div class="ch-emoji">⚔️</div></div>
+        </div>
+        <div class="pk-card-body">
+          <span class="pk-badge source">シミュレーション結果</span>
+          <div class="pk-card-title">構築の総当たり・サンプル対戦</div>
+          <div class="pk-card-desc">
+            掲示板の40構築を「素直に戦う」簡易ポリシーで総当たり（2,340戦）した勝率ランキングと、1戦ごとのログ。<b>実際の強さではなく相対比較</b>（使用率×勝率の相関は+0.05）。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────── 5要素 ───────── -->
+  <section class="pk-section" id="elements">
+    <h2><span class="en">FIVE ELEMENTS</span><span class="jp">5要素と契約</span></h2>
+    <div class="pk-section-note">
+    </div>
+    <div class="pk-grid">
+
+      <div class="pk-card">
+        <div class="pk-card-body">
+          <span class="pk-badge active">① 稼働</span>
+          <div class="pk-card-title">Research（ゲームシステム）</div>
+          <div class="pk-card-desc">
+            対戦ルール・仕様の調査と、設計上の決定（ADR）の記録。環境（レギュレーション）は数ヶ月周期で更新されるため、定期チェックが前提。
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-body">
+          <span class="pk-badge active">② 稼働（移行中）</span>
+          <div class="pk-card-title">Simulation（ゲームの進行）</div>
+          <div class="pk-card-desc">
+            ダメージ計算・能力値計算（差分テストの被検体として残す）と、自前ターンエンジン（<b>退役予定</b>）。規則の正本はShowdown。次はPhase 2（エンジンブリッジ）。
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-body">
+          <span class="pk-badge active">③ 稼働</span>
+          <div class="pk-card-title">DB（基本データ）</div>
+          <div class="pk-card-desc">
+            yakkun.com/ch/ を主情報源にポケモン・技・特性・道具・育成論・構築・使用率・タイプ相性を構造化。ID対応表・レギュ別スナップショット・3ソース照合・<code>verify.py</code> つき。
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-card is-disabled">
+        <div class="pk-card-body">
+          <span class="pk-badge todo">④ 未着手</span>
+          <div class="pk-card-title">Support（支援情報）</div>
+          <div class="pk-card-desc">
+            パーティ構築・立ち回り支援UI。DB・Simulationを参照する形にする。表示形式はユーザーとのすり合わせが必要なため未着手。
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-body">
+          <span class="pk-badge active">⑤ 稼働</span>
+          <div class="pk-card-title">AutoLearn（自己学習）</div>
+          <div class="pk-card-desc">
+            対戦動画の解析（1080p必須）。動画解析基盤で選出・バトル中の情報を読み取り、DB・Simulationの検証に還元する。
+          </div>
+          <div class="pk-card-actions">
+            <a class="pk-btn primary" href="AutoLearn/viewer/index.html">試合ログビューア</a>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-card">
+        <div class="pk-card-body">
+          <span class="pk-badge active">共通 稼働</span>
+          <div class="pk-card-title">contracts（契約）</div>
+          <div class="pk-card-desc">
+            各層が共有するJSON Schema（Team・レギュ定義・スナップショット・ID対応表・選出・バトル観測ほか）。データ・エンジン・エージェント・評価・観測はこの契約だけでやりとりする。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────── 考察・決定 ───────── -->
+  <section class="pk-section" id="insights">
+    <h2><span class="en">FINDINGS</span><span class="jp">考察・決定のまとめ</span></h2>
+    <div class="pk-section-note">
+      これまでの調査・検証で固まったこと（と、まだ固まっていないこと）。
+    </div>
+    <div class="pk-table-wrap">
+      <table class="pk-table">
+        <thead>
+          <tr><th>テーマ</th><th>現時点の結論</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>規則エンジンの正本</td>
+            <td class="wrap">Pokémon Showdown の <code>champions</code> MOD（Reg M-C）を正本にする（2026-09-20決定）。DBの技512・種族348・特性215・戦闘用道具165がMODに全て存在／掲示板の実数値1,254体がエンジンと1,254/1,254一致／動画のオーバーレイ139〜165を完全再現。自前ターンエンジンは同等の回帰がShowdown上で通り次第、退役。</td>
+          </tr>
+          <tr>
+            <td>MODの限界</td>
+            <td class="wrap">MODは実機そのものではない。一致したのは「yakkun（ゲーム内データの転記）と同じ結論」まで。ランクルスのパワースワップ（習得の食い違い）と、動画C2（ドラムアタック→オトスパス45）は未解決。</td>
+          </tr>
+          <tr>
+            <td>構築の強さの評価</td>
+            <td class="wrap">簡易ポリシーの総当たりでは、使用率と勝率の相関が<b>+0.05でほぼ無相関</b>。受けループなど長期戦の構築が不当に低く出るなど、勝率は「想定した型どうしの相対比較」に留まる。→ 較正を「規則忠実度／行動の現実性／メタの現実性」の3層に分けて追う計画。</td>
+          </tr>
+          <tr>
+            <td>方向性（北極星）</td>
+            <td class="wrap">AIの自己対戦・学習。構築の相対評価・動画支援・環境追従は、その土台。当面はシングルのみ（契約に「対戦形式」を持たせ、ダブルの余地だけ残す）。</td>
+          </tr>
+          <tr>
+            <td>動画からのデータ化</td>
+            <td class="wrap">全27試合の選出を抽出済み。バトル中の読み取り（全27試合）は、調整に使っていない試合で自分のHP数字がバーと一致97.7%（目視24/24正解）、メッセージ解釈は別の36件の再監査で全項目一致29/34（85%）。取りこぼし率は未測定など。</td>
+          </tr>
+          <tr>
+            <td>データの信頼性</td>
+            <td class="wrap">yakkun・ポケモンWiki・Showdown MOD の3ソースで照合し、差分を分類して記録。掲示板の構築1,257体の実数値を能力値計算で全件再現。<code>verify.py</code> で整合を機械検査。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ───────── ロードマップ ───────── -->
+  <section class="pk-section" id="roadmap">
+    <h2><span class="en">ROADMAP</span><span class="jp">フェーズとゲート</span></h2>
+    <div class="pk-section-note">
+      フェーズ間は必ずゲートで止まり、ユーザーに報告して次へ進む。
+    </div>
+    <div class="ch-roadmap">
+      <div class="ch-phase done"><span class="st">✔ 完了 2026-09-20</span><b>Phase 0 実現性の確認</b>Showdown導入・網羅照合・動画ケース再現。ゲート通過</div>
+      <div class="ch-phase done"><span class="st">✔ 完了 2026-09-20</span><b>Phase 1 契約とDB基盤</b>契約・ID対応表・レギュ別スナップショット・3ソース照合</div>
+      <div class="ch-phase next"><span class="st">▶ 次（ユーザー確認待ち）</span><b>Phase 2 エンジンブリッジ</b>Nodeワーカー＋Pythonクライアント、チーム変換、BattleEvent正規化、回帰の移植</div>
+      <div class="ch-phase todo"><span class="st">未着手</span><b>Phase 3 エージェントと自己対戦</b>L0ヒューリスティック→L1探索→L2学習、リーグ評価</div>
+      <div class="ch-phase todo"><span class="st">一部先行</span><b>Phase 4 観測と較正の自動化</b>動画の読み取り（AutoLearn）は先行して進行中。観測条件付き再生・較正コーパスは未着手</div>
+      <div class="ch-phase todo"><span class="st">未着手</span><b>Phase 5 環境追従の運用化</b>レギュ切替の検知→再構築→回帰→レポートの半自動化</div>
+    </div>
+  </section>
+
+  <!-- ───────── データ ───────── -->
+  <section class="pk-section" id="data">
+    <h2><span class="en">DATABASE</span><span class="jp">収録データ（DB/data/）</span></h2>
+    <div class="pk-section-note">
+      すべて <code>{meta, items}</code> 形式のJSON（出典URL・取得日時つき）。育成論・構築は<b>構造化項目と出典URLのみ</b>を保存し、記事本文・投稿者の解説文・投稿者名は保存しない。レギュ別スナップショットは M-A／M-B／M-C（現行 M-C＝シーズンM-6）。
+    </div>
+    <div class="pk-table-wrap">
+      <table class="pk-table">
+        <thead>
+          <tr><th>データ</th><th>件数</th><th>ファイル</th><th>内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ポケモン</td><td class="num">348形態</td><td>pokemon.json</td><td class="wrap">種族値・実数値・タイプ・特性・覚える技・進化・入手・弱点倍率</td></tr>
+          <tr><td>技</td><td class="num">512</td><td>moves.json</td><td class="wrap">タイプ・分類・威力・命中・PP・接触・効果</td></tr>
+          <tr><td>特性</td><td class="num">215</td><td>abilities.json</td><td class="wrap">効果・英語名・新特性フラグ</td></tr>
+          <tr><td>道具</td><td class="num">192</td><td>items.json</td><td class="wrap">効果・入手方法（メガストーン80種を含む）</td></tr>
+          <tr><td>育成論</td><td class="num">443記事</td><td>theory.json</td><td class="wrap">性格・特性・能力ポイント配分・持ち物・技4つ・相性の良い味方</td></tr>
+          <tr><td>パーティ構築</td><td class="num">210件・1,257体</td><td>parties.json</td><td class="wrap">掲示板（シングル）の構築。実数値1,257/1,257件を再現検証済み</td></tr>
+          <tr><td>使用率ランキング</td><td class="num">シングル・ダブル各100位</td><td>usage_ranking.json</td><td class="wrap">スナップショット 2026-09-17更新</td></tr>
+          <tr><td>タイプ相性表</td><td class="num">18×18</td><td>type_chart.json</td><td class="wrap">攻撃×防御。全348形態の弱点表と整合検証済み</td></tr>
+          <tr><td>ID対応表</td><td class="num">種族348・技512・特性216・道具193</td><td>id_map.json</td><td class="wrap">DB ↔ Showdown ID。取りこぼし0</td></tr>
+          <tr><td>レギュレーション</td><td class="num">M-A／M-B／M-C</td><td>regulations.json</td><td class="wrap">シーズン→レギュの対応・ルール・スナップショット</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="pk-sources">
+    <h3>出典</h3>
+    ・データ: <a href="https://yakkun.com/ch/" target="_blank" rel="noopener noreferrer">ポケモン徹底攻略（yakkun.com/ch/）</a>（主）／
+    <a href="https://wiki.pokemonwiki.com/" target="_blank" rel="noopener noreferrer">ポケモンWiki（wiki.pokemonwiki.com）</a>（突き合わせ・Research）／
+    <a href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener noreferrer">Pokémon Showdown</a>（規則エンジンの正本・照合）<br>
+    ・対戦動画: 各動画は上記の「元動画」リンク先（YouTube）。投稿者の解説・字幕は転記せず、ゲーム上の事実（選出・技・HP・結果）のみを記録<br>
+    ・公式: <a href="https://www.pokemonchampions.jp/ja/" target="_blank" rel="noopener noreferrer">pokemonchampions.jp</a><br>
+    このページは非公式・個人用のポータルです。ポケモンおよび関連する名称・画像の権利は各社に帰属します。
+  </div>
+
+</div>
+
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

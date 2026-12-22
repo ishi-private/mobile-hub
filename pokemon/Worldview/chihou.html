@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地方 まとめ</title>
+<link rel="stylesheet" href="../shared/portal.css">
+<style>
+  /* コントロール */
+  #chihou-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0 0 14px; font-size: 0.8rem; }
+  #chihou-controls input[type="search"] { padding: 6px 10px; border: 1px solid var(--pk-panel-border); border-radius: 8px; font-size: 0.82rem; width: 300px; max-width: 100%; background: var(--pk-panel); color: var(--pk-text); }
+  .ch-btn { border: 1px solid var(--pk-accent-dim); background: var(--pk-panel); color: var(--pk-accent); font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .ch-btn:hover { background: var(--pk-accent-dim); }
+  #chihou-legend { font-size: 0.72rem; color: var(--pk-text-dim); line-height: 2; margin: 0 0 6px; }
+
+  /* 根拠バッジ */
+  .ch-lv { display: inline-block; font-size: 0.64rem; font-weight: 700; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+  .ch-lv.official { background: var(--pk-badge-active-bg); color: var(--pk-badge-active-text); }
+  .ch-lv.sourced { background: var(--pk-badge-source-bg); color: var(--pk-badge-source-text); }
+  .ch-lv.inferred { background: var(--pk-badge-todo-bg); color: var(--pk-badge-todo-text); }
+
+  /* 地方カード */
+  .ch-card .pk-thumb { aspect-ratio: 16 / 10; background: #eef1f8; }
+  .ch-card .pk-thumb img { object-fit: contain; padding: 6px; }
+  .ch-card .ch-games { font-size: 0.68rem; color: var(--pk-text-dim); line-height: 1.6; }
+  .ch-card .ch-model { font-size: 0.78rem; font-weight: 700; }
+  .ch-card .ch-model .lbl { font-size: 0.64rem; color: var(--pk-text-dim); font-weight: 600; margin-right: 6px; }
+  .ch-card .pk-card-title .en { font-size: 0.72rem; color: var(--pk-text-dim); font-weight: 600; margin-left: 6px; }
+  .ch-card.ch-hit { outline: 2px solid var(--pk-accent); }
+
+  /* 元ネタ一覧表 */
+  #chihou-overview-wrap { overflow-x: auto; border: 1px solid var(--pk-panel-border); border-radius: 10px; background: var(--pk-panel); }
+  table#chihou-overview { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+  #chihou-overview th, #chihou-overview td { padding: 8px 12px; border-bottom: 1px solid var(--pk-panel-border); border-right: 1px solid var(--pk-panel-border); text-align: left; vertical-align: middle; }
+  #chihou-overview th { background: var(--pk-bg); color: var(--pk-text-dim); font-size: 0.72rem; }
+  #chihou-overview td.ch-country { font-weight: 800; text-align: center; background: #fafbfe; white-space: nowrap; }
+  #chihou-overview tr.ch-grp td { background: var(--pk-badge-source-bg); font-weight: 800; }
+  #chihou-overview a { color: var(--pk-accent); text-decoration: none; font-weight: 700; }
+  #chihou-overview a:hover { text-decoration: underline; }
+
+  /* 詳細(折りたたみ) */
+  details.ch-detail { background: var(--pk-panel); border: 1px solid var(--pk-panel-border); border-radius: 10px; margin: 0 0 8px; }
+  details.ch-detail > summary { cursor: pointer; padding: 11px 16px; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  details.ch-detail > summary::-webkit-details-marker { display: none; }
+  details.ch-detail > summary::before { content: "▸"; color: var(--pk-text-dim); font-size: 0.8rem; transition: transform .15s; }
+  details.ch-detail[open] > summary::before { transform: rotate(90deg); }
+  details.ch-detail > summary .n { font-weight: 800; font-size: 0.95rem; }
+  details.ch-detail > summary .en { font-size: 0.7rem; color: var(--pk-text-dim); }
+  details.ch-detail > summary .s { flex-basis: 100%; font-size: 0.76rem; color: var(--pk-text-dim); padding-left: 16px; line-height: 1.7; }
+  details.ch-detail:target { outline: 2px solid var(--pk-accent); }
+  .ch-body { padding: 4px 18px 16px; font-size: 0.82rem; line-height: 1.85; border-top: 1px solid var(--pk-panel-border); }
+  .ch-body h4 { margin: 16px 0 4px; font-size: 0.84rem; border-left: 4px solid var(--pk-brand-red); padding-left: 8px; }
+  .ch-body ul { margin: 4px 0 0; padding-left: 1.3em; }
+  .ch-body li { margin: 3px 0; }
+  .ch-src { display: inline-block; font-size: 0.64rem; font-weight: 700; padding: 0 8px; border-radius: 8px; margin-right: 6px; background: var(--pk-badge-source-bg); color: var(--pk-badge-source-text); }
+  .ch-src.conflict { background: #fde8e8; color: #a11; }
+  .ch-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .ch-chip { font-size: 0.74rem; background: var(--pk-bg); border: 1px solid var(--pk-panel-border); border-radius: 999px; padding: 1px 10px; }
+  details.ch-places { margin-top: 14px; border: 1px solid var(--pk-panel-border); border-radius: 8px; }
+  details.ch-places > summary { cursor: pointer; padding: 8px 12px; font-weight: 700; font-size: 0.8rem; background: var(--pk-bg); border-radius: 8px; }
+  .ch-tbl-wrap { max-height: 480px; overflow: auto; }
+  .ch-tbl-wrap table { border-collapse: collapse; width: 100%; font-size: 0.78rem; }
+  .ch-tbl-wrap th, .ch-tbl-wrap td { padding: 6px 12px; border-bottom: 1px solid var(--pk-panel-border); text-align: left; vertical-align: top; }
+  .ch-tbl-wrap th { position: sticky; top: 0; background: var(--pk-bg); color: var(--pk-text-dim); font-size: 0.7rem; z-index: 1; }
+  .ch-tbl-wrap td.nm { white-space: nowrap; font-weight: 700; }
+  .ch-tbl-wrap td.md { min-width: 180px; }
+  .ch-tbl-wrap td.nt { color: var(--pk-text-dim); min-width: 220px; }
+  .ch-tbl-wrap tr.ch-hide { display: none; }
+  .ch-tbl-wrap mark { background: #fff1a8; padding: 0 1px; }
+  .ch-links { margin-top: 12px; font-size: 0.72rem; }
+  .ch-links a { color: var(--pk-accent); margin-right: 14px; }
+  .ch-actions { display: flex; gap: 8px; margin: 0 0 8px; }
+</style>
+</head>
+<body class="pk-body">
+
+<div class="pk-content" id="chihou-page">
+
+  <a class="back-link" href="index.html" id="chihou-back">← 世界観 ポータルへ戻る</a>
+
+  <div class="pk-hero" id="chihou-hero">
+    <h1>地方 まとめ</h1>
+    <p>
+      ポケモンの世界の「地方」と、そのモデルになった現実の地域（元ネタ）をまとめたページです。<br>
+      本編9地方と、拡張地域（ヒスイ・ナナシマ・ヨロイ島・カンムリ雪原・キタカミの里・ブルーベリー学園・ミアレシティ）を対象にしています。
+      各地方のカードから、概要・名前の由来・元ネタの解説・ゲーム内の地名と元ネタの対応表を確認できます（初期状態は折りたたみ）。<br>
+      <span id="chihou-meta"></span>
+    </p>
+    <p><b>情報源:</b> ポケモンWiki（wiki.pokemonwiki.com）とBulbapediaを併用しています。両者の記述が食い違う箇所は、両論併記して出典を明記しています。</p>
+  </div>
+
+  <section class="pk-section" id="chihou-regions-main">
+    <h2><span class="en">REGIONS</span><span class="jp">本編の9地方</span></h2>
+    <div class="pk-section-note">
+      カードの「詳細を開く」または地方名をクリックすると、下の詳細が開きます。
+      <span class="ch-lv official">公式言及あり</span> 制作者の発言などでモデルが明言されている
+      <span class="ch-lv sourced">出典付きで広く記載</span> 資料に出典付きで記載されているが、制作者の明言は確認できていない
+      <span class="ch-lv inferred">推測を含む</span> ファンの考察・推測を含む
+      （この区分は、両サイトの記述の言い回しをもとにした本ページの整理です）
+    </div>
+    <div class="pk-grid" id="chihou-grid-main"></div>
+  </section>
+
+  <section class="pk-section" id="chihou-regions-ext">
+    <h2><span class="en">EXTENDED</span><span class="jp">拡張地域（本編に含まれるが地方とは別扱いの場所）</span></h2>
+    <div class="pk-section-note">
+      ヒスイは「過去のシンオウ」、ナナシマ・ヨロイ島・カンムリ雪原はそれぞれカントー／ガラルの一部、キタカミの里はパルデアの東方、ブルーベリー学園はイッシュにあるとされます。ミアレシティはカロス地方の一都市ですが、LEGENDS Z-Aの舞台として独立して扱いました。
+    </div>
+    <div class="pk-grid" id="chihou-grid-ext"></div>
+  </section>
+
+  <section class="pk-section" id="chihou-overview-section">
+    <h2><span class="en">MODELS</span><span class="jp">元ネタ（モデル）一覧</span></h2>
+    <div class="pk-section-note">地方ごとのモデル。同じ国・地域が続く行は結合して表示しています。</div>
+    <div id="chihou-overview-wrap">
+      <table id="chihou-overview">
+        <thead><tr><th>地方</th><th>モデルとなった場所</th><th>国・地域</th><th>根拠</th></tr></thead>
+        <tbody id="chihou-overview-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pk-section" id="chihou-details">
+    <h2><span class="en">DETAILS</span><span class="jp">地方ごとの詳細</span></h2>
+    <div class="pk-section-note">クリックで開閉します（初期状態はすべて折りたたみ）。</div>
+    <div id="chihou-controls">
+      <input type="search" id="chihou-search" placeholder="地名・元ネタで検索（例: 京都, パリ, 横浜港）" aria-label="地名と元ネタを検索">
+      <span id="chihou-search-count"></span>
+    </div>
+    <div class="ch-actions">
+      <button type="button" class="ch-btn" id="chihou-open-all">すべて開く</button>
+      <button type="button" class="ch-btn" id="chihou-close-all">すべて閉じる</button>
+    </div>
+    <div id="chihou-detail-list"></div>
+  </section>
+
+  <div class="pk-sources" id="chihou-sources">
+    <h3>出典</h3>
+    <div id="chihou-sources-list"></div>
+    カードの画像は、Bulbapediaに掲載されている各地方のアートワーク・地図を直接参照（ホットリンク）しています。権利は各権利者に帰属します。個人用ローカルツールとして使用しています。
+  </div>
+
+</div>
+
+<script src="data/chihou-data.js"></script>
+<script>
+(function () {
+  var DATA = window.CHIHOU_DATA, R = DATA.regions, LV = DATA.levels;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var IMG = ' referrerpolicy="no-referrer"';
+  var byId = {}; R.forEach(function (r) { byId[r.id] = r; });
+  $('chihou-meta').textContent = '地方・地域 ' + R.length + '件。データ生成日: ' + DATA.meta.generated;
+
+  function lv(r) { return '<span class="ch-lv ' + r.level + '" title="モデルの根拠の区分">' + esc(LV[r.level]) + '</span>'; }
+
+  // ---- カード ----
+  function card(r) {
+    return '<div class="pk-card ch-card" id="region-card-' + r.id + '">' +
+      '<a class="pk-card-link" href="#detail-' + r.id + '" data-open="' + r.id + '"><div class="pk-thumb">' +
+      (r.img ? '<img src="' + esc(r.img) + '" alt="' + esc(r.name) + '"' + IMG + '>' : '<div class="pk-thumb-fallback">🗺️</div>') + '</div></a>' +
+      '<div class="pk-thumb-credit">画像: Bulbapedia</div>' +
+      '<div class="pk-card-body">' +
+      '<div>' + lv(r) + '</div>' +
+      '<a class="pk-card-title-link" href="#detail-' + r.id + '" data-open="' + r.id + '"><div class="pk-card-title">' + esc(r.name) + '<span class="en">' + esc(r.en) + '</span></div></a>' +
+      '<div class="ch-model"><span class="lbl">元ネタ</span>' + esc(r.model) + '</div>' +
+      '<div class="ch-games">' + esc(r.games) + '</div>' +
+      '<div class="pk-card-desc">' + esc(r.summary) + '</div>' +
+      '<div class="pk-card-actions"><a class="pk-btn primary" href="#detail-' + r.id + '" data-open="' + r.id + '">詳細を開く</a></div>' +
+      '</div></div>';
+  }
+  $('chihou-grid-main').innerHTML = R.filter(function (r) { return r.group === 'main'; }).map(card).join('');
+  $('chihou-grid-ext').innerHTML = R.filter(function (r) { return r.group === 'ext'; }).map(card).join('');
+
+  // ---- 元ネタ一覧表(同じ国・地域が連続する行は rowspan で結合) ----
+  var ORDER = { main: ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'],
+                ext: ['hisui', 'sevii', 'kitakami', 'blueberry', 'yoroi', 'kanmuri', 'lumiose'] };
+  var GN = { main: '本編の9地方', ext: '拡張地域' };
+  var ov = '';
+  ['main', 'ext'].forEach(function (g) {
+    var list = ORDER[g].map(function (id) { return byId[id]; });
+    ov += '<tr class="ch-grp" id="chihou-overview-grp-' + g + '"><td colspan="4">' + GN[g] + '</td></tr>';
+    list.forEach(function (r, i) {
+      var cell = '';
+      if (i === 0 || list[i - 1].country !== r.country) {   // 区間の先頭行だけ国・地域セルを描画
+        var n = 1; while (i + n < list.length && list[i + n].country === r.country) n++;
+        cell = '<td class="ch-country" id="chihou-overview-country-' + r.id + '" rowspan="' + n + '">' + esc(r.country) + '</td>';
+      }
+      ov += '<tr id="chihou-overview-row-' + r.id + '"><td><a href="#detail-' + r.id + '" data-open="' + r.id + '">' + esc(r.name) + '</a></td><td>' + esc(r.model) + '</td>' + cell + '<td>' + lv(r) + '</td></tr>';
+    });
+  });
+  $('chihou-overview-body').innerHTML = ov;
+
+  // ---- 詳細 ----
+  function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function placesHTML(r) {
+    if (!r.places.length) return '';
+    var intro = r.placesIntro ? '<p style="margin:6px 12px">' + esc(r.placesIntro) + '</p>' : '';
+    var rows = r.places.map(function (p, i) {
+      return '<tr id="place-' + r.id + '-' + i + '" data-t="' + esc((p[0] + ' ' + p[1] + ' ' + p[2]).toLowerCase()) + '"><td class="nm">' + esc(p[0]) + '</td><td class="md">' + esc(p[1]) + '</td><td class="nt">' + esc(p[2]) + '</td></tr>';
+    }).join('');
+    return '<details class="ch-places" id="places-' + r.id + '"><summary>ゲーム内の地名と元ネタの対応表（' + r.places.length + '件・ポケモンWiki）</summary>' + intro +
+      '<div class="ch-tbl-wrap"><table><thead><tr><th>ゲーム内の地名</th><th>モデルと思われる場所</th><th>備考</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="pk-table-note" style="padding:0 12px 8px">「 / 」は複数の候補・対応を表します。ファンの考察に基づく推定を含むため、断定ではなく参考情報として見てください。</div></details>';
+  }
+  function detail(r) {
+    var h = '<details class="ch-detail" id="detail-' + r.id + '"><summary><span class="n">' + esc(r.name) + '</span><span class="en">' + esc(r.en) + '</span>' + lv(r) +
+      '<span class="s">' + esc(r.games) + ' ／ 元ネタ: ' + esc(r.model) + '</span></summary><div class="ch-body">';
+    h += '<h4>概要</h4>' + ul(r.facts);
+    if (r.nameOrigin.length) h += '<h4>名前の由来</h4>' + ul(r.nameOrigin);
+    h += '<h4>元ネタ（モデル）</h4><ul>' + r.modelNotes.map(function (m) {
+      return '<li><span class="ch-src' + (m[0] === '食い違い' ? ' conflict' : '') + '">' + esc(m[0]) + '</span>' + esc(m[1]) + '</li>';
+    }).join('') + '</ul>';
+    if (r.towns.length) h += '<h4>主な街（' + r.towns.length + '）</h4><div class="ch-chips">' + r.towns.map(function (t) { return '<span class="ch-chip">' + esc(t) + '</span>'; }).join('') + '</div>';
+    h += placesHTML(r);
+    h += '<div class="ch-links">' + r.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>'; }).join('') + '</div>';
+    return h + '</div></details>';
+  }
+  $('chihou-detail-list').innerHTML = R.map(detail).join('');
+  $('chihou-sources-list').innerHTML = DATA.sources.map(function (s) {
+    return '・<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + '</a><br>';
+  }).join('');
+
+  // ---- 操作 ----
+  function openDetail(id) {
+    var el = $('detail-' + id);
+    if (!el) return;
+    el.open = true;
+    el.scrollIntoView({ block: 'start' });
+    history.replaceState(null, '', '#detail-' + id);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-open]') : null;
+    if (a) { e.preventDefault(); openDetail(a.getAttribute('data-open')); }
+  });
+  $('chihou-open-all').addEventListener('click', function () { document.querySelectorAll('details.ch-detail').forEach(function (d) { d.open = true; }); });
+  $('chihou-close-all').addEventListener('click', function () {
+    document.querySelectorAll('details.ch-detail, details.ch-places').forEach(function (d) { d.open = false; });
+  });
+
+  // 地名・元ネタの検索: 一致した行だけを表示し、一致のある詳細と対応表を自動で開く(検索を消すと、自動で開いたものを閉じる)
+  var autoOpened = [];
+  function search() {
+    var q = $('chihou-search').value.trim().toLowerCase();
+    autoOpened.forEach(function (d) { d.open = false; }); autoOpened = [];
+    var total = 0, regions = 0;
+    R.forEach(function (r) {
+      var rows = document.querySelectorAll('#places-' + r.id + ' tbody tr');
+      var hit = 0;
+      rows.forEach(function (tr) {
+        var ok = !q || tr.getAttribute('data-t').indexOf(q) >= 0;
+        tr.classList.toggle('ch-hide', !ok);
+        if (ok) hit++;
+      });
+      var card = $('region-card-' + r.id);
+      if (card) card.classList.toggle('ch-hit', !!q && hit > 0);
+      if (q && hit > 0) {
+        total += hit; regions++;
+        [$('detail-' + r.id), $('places-' + r.id)].forEach(function (d) { if (d && !d.open) { d.open = true; autoOpened.push(d); } });
+      }
+    });
+    $('chihou-search-count').textContent = q ? (total + '件（' + regions + '地方）が一致') : '';
+  }
+  $('chihou-search').addEventListener('input', search);
+
+  if (/^#detail-/.test(location.hash)) {
+    var t = $(location.hash.slice(1));
+    if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); }
+  }
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

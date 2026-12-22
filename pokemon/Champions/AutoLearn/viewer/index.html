@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>試合ログビューア</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2233;--sub:#5d6680;--line:#e2e6f0;--accent:#e3350d;--ok:#1f9d55;--warn:#d98a00;--ng:#c62828;--info:#2563eb;--grey:#a6acbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+a{color:var(--info)}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+header.hero{background:linear-gradient(135deg,#e3350d,#ff7a45);color:#fff;padding:20px 0}
+header.hero h1{margin:0 0 4px;font-size:22px}
+header.hero .meta{font-size:13px;opacity:.95}
+header.hero a{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;font-size:12px}
+.chip.ok{background:#fff;color:#12673a;font-weight:700}
+nav.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+nav.tabs button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+nav.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+h2{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:14px}
+.mon-card{display:flex;gap:10px;align-items:center;cursor:pointer}
+.mon-card:hover{border-color:var(--accent)}
+.mon-card .txt{font-size:13px;line-height:1.35;min-width:0}
+.mon-card b{font-size:14px}
+img.mon{width:64px;height:64px;object-fit:contain;image-rendering:auto;flex:none}
+img.mon.sm{width:44px;height:44px}
+.noimg{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#e9ecf5;color:var(--sub);font-size:11px;flex:none;text-align:center;line-height:1.1}
+.noimg.big{width:150px;height:150px;font-size:44px}
+.badge{display:inline-block;border-radius:6px;padding:0 7px;font-size:11px;color:#fff;background:var(--sub);vertical-align:1px}
+.badge.high{background:var(--ok)}.badge.medium{background:var(--warn)}.badge.low{background:var(--ng)}.badge.edited{background:var(--info)}.badge.shiny{background:#c58a00}
+.brought{outline:2px solid var(--accent)}
+.sub{color:var(--sub);font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0 12px;font-size:13px}
+.event{display:grid;grid-template-columns:78px 1fr 200px;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.event.ok{border-left:5px solid var(--ok)}.event.ng{border-left:5px solid var(--ng)}
+.event .time a{font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+.event .turn{display:block;font-size:11px;color:var(--sub)}
+.mons{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:4px}
+.hp{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0}
+.hp .bar{flex:0 0 120px;height:8px;background:#e6e9f2;border-radius:4px;overflow:hidden}
+.hp .bar i{display:block;height:100%;background:var(--ok)}
+.pill{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;margin:3px 4px 0 0;background:#eef1fb}
+.vbadge{display:inline-block;border-radius:6px;padding:0 7px;font-size:11px;margin-top:4px;border:1px solid var(--line);background:#fff;color:var(--sub)}
+.vbadge.v1080{background:#e2f6ea;color:#12673a;border-color:#b7e4c7}.vbadge.vinf{background:#fff3d6;color:#8a5a00;border-color:#f3d48a}.vbadge.vnot{background:#f1f2f6;color:#5d6680}
+.pill.pass{background:#e2f6ea;color:#12673a}.pill.feasible{background:#fff3d6;color:#8a5a00}.pill.unresolved{background:#fde3e3;color:#a11d1d}
+/* ユーザー確認UI（✔/✘・メモ）は既定で非表示。「確認モード」で出す */
+.review{margin-top:6px;display:none;gap:6px;align-items:center;flex-wrap:wrap}
+body.review-on .review{display:flex}
+.review-only{display:none}
+body.review-on .review-only{display:flex}
+.review button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit}
+.review button.on-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.review button.on-ng{background:var(--ng);color:#fff;border-color:var(--ng)}
+.review input{flex:1;min-width:120px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:inherit;font-size:12px}
+.frame img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block}
+.frame .none{font-size:12px;color:var(--sub)}
+dl.ver{margin:0;display:grid;grid-template-columns:200px 1fr;gap:6px 12px}
+dl.ver dt{font-weight:700;font-size:13px}dl.ver dd{margin:0;font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.toolbar button,.linkbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+.toolbar button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.edit-only{display:none}
+body.edit-on .edit-only{display:inline-block}
+textarea#export,textarea#edit-export{width:100%;height:140px;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;display:none}
+.pk-sources{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:10;cursor:zoom-out}
+#lightbox img{max-width:94vw;max-height:90vh;border-radius:8px}
+
+/* ---- ポケモンカード（詳細表示）: 左=画像+持ち物画像 / 右=テキスト+六角形グラフ / 下=技4つの2×2タグ ---- */
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dcard.brought{outline:2px solid var(--accent)}
+.dc-top{display:grid;grid-template-columns:204px 1fr;gap:14px}
+.dc-left{display:flex;flex-direction:column;align-items:center;gap:8px}
+.dc-mon{width:192px;height:192px;object-fit:contain;image-rendering:pixelated}      /* 2Dドット絵(96px)を2倍でくっきり表示 */
+.dc-crop{display:flex;flex-direction:column;align-items:center;gap:2px}
+.dc-crop img{width:150px;height:auto;max-height:160px;object-fit:contain;border-radius:10px;background:#3a3a99}
+.dc-crop span{font-size:11px;color:var(--sub);text-align:center}
+.dc-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;text-align:center;max-width:170px}
+.itemimg{width:56px;height:56px;object-fit:contain}
+.noitem{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;border-radius:12px;background:#eef0f7;color:var(--grey);font-size:11px;padding:0 6px;text-align:center;line-height:1.2}
+.dc-itemname{font-weight:700}
+.dc-right{min-width:0}
+.dc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dc-head b{font-size:19px}
+.gender{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:14px;font-weight:700}
+.gender.M{background:#2f6fe0}.gender.F{background:#e0475c}
+.dc-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 6px;font-size:13px}
+.tchip{display:inline-block;border-radius:999px;padding:0 9px;font-size:11px;color:#fff;background:var(--tc,#888)}
+dl.dc-info{margin:4px 0 6px;display:grid;grid-template-columns:64px 1fr;gap:2px 10px;font-size:13px}
+dl.dc-info dt{color:var(--sub)}
+dl.dc-info dd{margin:0}
+.unk{color:var(--grey)}
+.dc-note{font-size:12px;color:var(--sub);margin:2px 0 4px;max-height:5.6em;overflow:auto}
+.dc-chartbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dc-chartbox>div:last-child{flex:1 1 180px;min-width:0}
+svg.hex{width:210px;height:186px;flex:none}
+svg.hex .ring{fill:none;stroke:#dfe3ee;stroke-width:1}
+svg.hex .axis{stroke:#e6e9f2;stroke-width:1}
+svg.hex .poly.on{fill:rgba(227,53,13,.25);stroke:var(--accent);stroke-width:2}
+svg.hex .poly.off{fill:none;stroke:#b7bccb;stroke-width:1.5;stroke-dasharray:4 3}
+svg.hex .stem{stroke:var(--accent);stroke-width:2}
+svg.hex .dot{fill:var(--accent)}
+svg.hex text{font-size:11px;fill:var(--grey)}
+svg.hex text.on{fill:var(--ink);font-weight:700}
+.dc-spcap{font-size:12px;color:var(--sub);min-width:120px}
+.dc-spcap b{color:var(--ink)}
+.dc-spcap .over{color:var(--ng);font-weight:700}
+.dc-moves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mv{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fbfcff;min-width:0}
+.mv i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tc,#b7bccb)}
+.mv b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv small{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
+.mv.unk{background:#f3f4f8;border-style:dashed}
+.mv.unk b{color:var(--grey);font-weight:400}
+.mv input{flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:inherit;font-size:13px}
+/* 編集モード */
+.dcard.editing{border-color:var(--info);box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+dl.dc-form{margin:4px 0 6px;display:grid;grid-template-columns:64px 1fr;gap:5px 10px;font-size:13px;align-items:center}
+dl.dc-form dt{color:var(--sub)}
+dl.dc-form dd{margin:0}
+.dcard input[type=checkbox]{width:auto;margin-right:4px}
+.dcard input[type=text],.dcard select,.dcard textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:inherit;font-size:13px;background:#fff}
+.dcard textarea{min-height:44px;resize:vertical}
+.spgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;margin-bottom:6px}
+.spgrid label{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.spgrid input{width:56px !important}
+.dc-actions{display:flex;gap:8px;margin-top:8px;font-size:12px}
+.dc-actions button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 10px;cursor:pointer;font:inherit}
+dialog#dlg{border:none;border-radius:16px;padding:0;max-width:min(680px,96vw);width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#dlg::backdrop{background:rgba(0,0,0,.55)}
+dialog#dlg .dlg-bar{display:flex;justify-content:flex-end;padding:8px 10px 0}
+dialog#dlg .dlg-bar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;cursor:pointer;font:inherit}
+dialog#dlg .dcard{border:none}
+@media(max-width:720px){.event{grid-template-columns:1fr}.frame{order:3}dl.ver{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr}.dc-top{grid-template-columns:1fr}.dc-left{flex-direction:row;justify-content:center;align-items:center}}
+</style>
+<style>.frame{display:none}.event{grid-template-columns:1fr!important}</style>
+</head>
+<body>
+<header class="hero" id="hero"><div class="wrap">
+  <h1 id="title">試合ログビューア</h1>
+  <div class="meta" id="meta"></div>
+  <div class="chips" id="chips"></div>
+</div></header>
+<main class="wrap">
+  <nav class="tabs" id="tabs" aria-label="試合の切り替え"></nav>
+  <section id="summary"></section>
+  <section id="teams">
+    <h2 id="teams-h">選出（<span class="sub">赤枠＝この試合で出たポケモン。相手のカードはクリックで詳細</span>）</h2>
+    <div class="toolbar" id="edit-toolbar">
+      <button type="button" id="btn-edit" aria-pressed="false" title="ポケモンカードの内容をブラウザ上で直せます（この端末のブラウザに保存）">✏ 編集モード</button>
+      <span class="sub" id="edit-hint">カードの内容（種族・持ち物・特性・性格・能力ポイント・技など）を直せます。</span>
+      <button type="button" class="edit-only" id="btn-edit-export">編集内容をエクスポート</button>
+      <button type="button" class="edit-only" id="btn-edit-reset">すべての編集を元に戻す</button>
+    </div>
+    <textarea id="edit-export" readonly aria-label="編集内容のJSON"></textarea>
+    <div id="teams-body"></div>
+  </section>
+  <section id="timeline">
+    <h2 id="timeline-h">タイムライン</h2>
+    <div class="sub" id="confirm-note"></div>
+    <div class="filters" id="filters">
+      <label><input type="checkbox" id="f-dmg"> ダメージ観測があるものだけ</label>
+      <label><input type="checkbox" id="f-v"> 1080p未再確認だけ</label>
+      <label class="review-only"><input type="checkbox" id="f-todo"> 未確認だけ</label>
+      <button type="button" class="linkbtn" id="btn-review-mode" aria-pressed="false" title="ログの内容をご自身で確認したいときだけ使います（通常は不要）">確認モード（通常は不要）</button>
+      <span class="sub review-only" id="review-count"></span>
+    </div>
+    <div class="toolbar review-only"><button type="button" id="btn-export">確認結果をエクスポート</button><button type="button" id="btn-clear">確認結果をすべて消す</button></div>
+    <textarea id="export" readonly aria-label="確認結果のJSON"></textarea>
+    <div id="events"></div>
+  </section>
+  <section id="verification"><h2 id="verification-h">ダメージ計算の検証結果</h2><div class="card" id="ver-body"></div></section>
+  <div class="pk-sources" id="sources">
+    ポケモン画像は<strong>2Dのみ</strong>: <a href="https://play.pokemonshowdown.com/" target="_blank" rel="noopener">Pokémon Showdown</a> の2Dドット絵スプライト（通常色・色違い）と、<a href="https://yakkun.com/ch/zukan/" target="_blank" rel="noopener">ポケモン徹底攻略（yakkun.com）</a> の2Dアイコン（Showdownに無い形態のみ）、持ち物アイコン（yakkun）をブラウザから直接参照して表示しています（ダウンロード・再配布はしていません）。
+    メガストーンは yakkun に画像が無いため、ビューア内の簡易アイコンで表示します。読み込めない画像は文字のバッジで表示します。
+    場面の写真は公開版には載せていません（各場面の時刻を押すと、元の動画のその場面が開きます）。ポケットモンスター・ポケモンは任天堂・クリーチャーズ・ゲームフリークの登録商標です。個人利用のツールです。
+  </div>
+</main>
+<div id="lightbox" role="dialog" aria-label="拡大表示"><img alt=""></div>
+<dialog id="dlg" aria-label="ポケモンの詳細"><div class="dlg-bar"><button type="button" id="dlg-close">閉じる ✕</button></div><div id="dlg-body"></div></dialog>
+<datalist id="dl-species"></datalist><datalist id="dl-item"></datalist><datalist id="dl-move"></datalist><datalist id="dl-abil"></datalist>
+<script src="data.js"></script>
+<script>
+"use strict";
+var DATA = window.VIEWER_DATA || {logs: []};
+var LOGS = DATA.logs || [];
+var CAT = DATA.catalog || {species: [], items: [], moves: [], abilities: [], natures: []};
+var state = {log: 0, battle: 0};
+var STORE = "champions-log-review-v1", EDIT_STORE = "champions-card-edits-v1";
+var MAX_PER = 32, MAX_TOTAL = 66;
+var TYPE_COLOR = {"ノーマル": "#a8a878", "ほのお": "#f08030", "みず": "#6890f0", "でんき": "#f5c518", "くさ": "#78c850", "こおり": "#7ccfcf", "かくとう": "#c03028", "どく": "#a040a0", "じめん": "#c9a54e", "ひこう": "#8f7ff0", "エスパー": "#f85888", "むし": "#a8b820", "いわ": "#b8a038", "ゴースト": "#705898", "ドラゴン": "#7038f8", "あく": "#705848", "はがね": "#8a8aa8", "フェアリー": "#ee7fa0"};
+var AX = [["hp", "HP"], ["atk", "攻撃"], ["def", "防御"], ["spe", "素早"], ["spd", "特防"], ["spa", "特攻"]];   // 時計回り（上から）
+
+function esc(s){return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function loadJSON(k){try{return JSON.parse(localStorage.getItem(k) || "{}");}catch(e){return {};}}
+function saveJSON(k, v){try{localStorage.setItem(k, JSON.stringify(v));}catch(e){}}
+var review = loadJSON(STORE), edits = loadJSON(EDIT_STORE);
+
+/* ---------- カタログの索引 ---------- */
+var SP_BY_NAME = {}, SP_BY_KEY = {}, IT_BY_NAME = {}, MV_BY_NAME = {}, NAT_BY_NAME = {};
+CAT.species.forEach(function(s){if(!(s[1] in SP_BY_NAME)){SP_BY_NAME[s[1]] = s;} SP_BY_KEY[s[0]] = s;});
+CAT.items.forEach(function(i){IT_BY_NAME[i[0]] = i;});
+CAT.moves.forEach(function(m){MV_BY_NAME[m[0]] = m;});
+CAT.natures.forEach(function(n){NAT_BY_NAME[n[0]] = n;});
+(function fillLists(){
+  function opts(id, arr){document.getElementById(id).innerHTML = arr.map(function(x){return '<option value="' + esc(x) + '">';}).join("");}
+  opts("dl-species", CAT.species.map(function(s){return s[1];}));
+  opts("dl-item", CAT.items.filter(function(i){return i[3] !== "ball";}).map(function(i){return i[0];}));
+  opts("dl-move", CAT.moves.map(function(m){return m[0];}));
+  opts("dl-abil", CAT.abilities);
+})();
+
+/* ---------- 画像 ---------- */
+function monImg(m, cls){
+  if(!m || !m.img){return '<span class="noimg">' + esc((m && m.name || "?").slice(0, 4)) + '</span>';}
+  return '<img class="mon ' + (cls || "") + '" src="' + esc(m.img) + '" alt="' + esc(m.name) + '" title="' + esc(m.name) + '" data-name="' + esc(m.name) + '">';
+}
+document.addEventListener("error", function(e){
+  var t = e.target;
+  if(!t || t.tagName !== "IMG"){return;}
+  if(t.dataset.fallback){var f = t.dataset.fallback; t.removeAttribute("data-fallback"); t.src = f; return;}
+  if(t.classList.contains("mon") || t.classList.contains("dc-mon")){
+    var b = document.createElement("span"); b.className = "noimg" + (t.classList.contains("dc-mon") ? " big" : ""); b.textContent = (t.dataset.name || "?").slice(0, 4); b.title = t.dataset.name || "";
+    t.replaceWith(b);
+  } else if(t.classList.contains("itemimg")){
+    var s = document.createElement("span"); s.className = "noitem"; s.textContent = (t.dataset.name || "?").slice(0, 6);
+    t.replaceWith(s);
+  }
+}, true);
+var MEGA_SVG = '<svg class="itemimg" viewBox="0 0 48 48" role="img" aria-label="メガストーン"><defs><radialGradient id="msg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#bcd6ff"/><stop offset="1" stop-color="#6f93e3"/></radialGradient></defs><circle cx="24" cy="24" r="20" fill="url(#msg)" stroke="#5a78c8" stroke-width="2"/><path d="M14 28c4-10 13-13 20-6-5-2-11 0-13 5 4-2 8-1 9 3-7 1-12 0-16-2z" fill="#3b5bb5" opacity=".75"/></svg>';
+
+/* ---------- カードのモデル（元データ＋ユーザー編集） ---------- */
+function emptySP(){return {hp: null, atk: null, def: null, spa: null, spd: null, spe: null};}
+function fromPlayer(m){
+  var sp = emptySP(); if(m.hp_ap != null){sp.hp = m.hp_ap;}
+  return {nickname: m.nickname || "", species: m.species || "", form_key: m.form_key || null, gender: m.gender === "male" ? "M" : m.gender === "female" ? "F" : "",
+    item: m.item || "", ability: m.ability || "", nature: "", sp: sp, moves: (m.moves_seen || []).slice(0, 4), memo: m.note || "", confidence: m.confidence || "", max_hp: m.max_hp || null, crop: m.icon_crop_img || null, mega: false, shiny: !!m.shiny};
+}
+function fromOpp(m){
+  var nm = m.name || "";
+  return {nickname: "", species: nm.replace(/[♀♂]|\(メガ\)/g, ""), form_key: m.key || null, gender: nm.indexOf("♀") >= 0 ? "F" : nm.indexOf("♂") >= 0 ? "M" : "",
+    item: "", ability: "", nature: "", sp: emptySP(), moves: [], memo: "", confidence: "", max_hp: null, crop: null, mega: /\(メガ\)/.test(nm), shiny: false};
+}
+var CARDS = {};       // id -> 元データ（renderTeams で作る）
+function merged(id){
+  var b = CARDS[id], e = edits[id] || {}, c = {};
+  Object.keys(b).forEach(function(k){c[k] = b[k];});
+  Object.keys(e).forEach(function(k){c[k] = e[k];});
+  return c;
+}
+function num(v){if(v === null || v === undefined || v === ""){return null;} var n = Number(v); return isFinite(n) ? n : null;}
+function viewOf(c){
+  var sp = (c.form_key && SP_BY_KEY[c.form_key]) || SP_BY_NAME[c.species] || null;
+  var key = sp ? sp[0] : null, spr = key && CAT.sprites ? CAT.sprites[key] : null;      // spr = [通常色, 色違い|null, フォールバック]（全て2D画像）
+  var normal = spr ? spr[0] : null, shinyUrl = spr ? spr[1] : null;
+  return {sp: sp, key: key, img: (c.shiny && shinyUrl) ? shinyUrl : normal, fallback: spr ? spr[2] : null, shinyMissing: !!(c.shiny && spr && !shinyUrl), canShiny: !!shinyUrl, types: sp ? sp[2] : []};
+}
+function tchips(types){return types.map(function(t){return '<span class="tchip" style="--tc:' + (TYPE_COLOR[t] || "#888") + '">' + esc(t) + '</span>';}).join("");}
+
+/* ---------- 六角形グラフ（能力ポイント 0〜32）。不明な項目はグレーアウト ---------- */
+function hexHTML(sp){
+  var W = 210, H = 186, cx = 105, cy = 96, R = 64;
+  function pt(i, r){var a = (-90 + 60 * i) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)];}
+  function f(p){return p[0].toFixed(1) + "," + p[1].toFixed(1);}
+  var vals = AX.map(function(a){return num(sp[a[0]]);});
+  var nKnown = vals.filter(function(v){return v !== null;}).length, all = nKnown === 6;
+  var s = '<svg class="hex" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="能力ポイントの六角形グラフ（' + (all ? "全項目判明" : nKnown + "/6項目判明") + '）">';
+  [8, 16, 24, 32].forEach(function(v){s += '<polygon class="ring" points="' + AX.map(function(a, i){return f(pt(i, R * v / MAX_PER));}).join(" ") + '"/>';});
+  AX.forEach(function(a, i){var p = pt(i, R); s += '<line class="axis" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>';});
+  if(all){
+    s += '<polygon class="poly on" points="' + vals.map(function(v, i){return f(pt(i, R * Math.min(v, MAX_PER) / MAX_PER));}).join(" ") + '"/>';
+  } else {
+    s += '<polygon class="poly off" points="' + AX.map(function(a, i){return f(pt(i, R * 0.5));}).join(" ") + '"/>';      // 不明: グレーの破線（値の大きさは意味を持たない）
+    vals.forEach(function(v, i){if(v !== null){var p = pt(i, R * Math.min(v, MAX_PER) / MAX_PER); s += '<line class="stem" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/><circle class="dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5"/>';}});
+  }
+  AX.forEach(function(a, i){
+    var p = pt(i, R + 14), anchor = (i === 0 || i === 3) ? "middle" : (i < 3 ? "start" : "end"), v = vals[i];
+    s += '<text class="' + (v !== null ? "on" : "") + '" x="' + p[0].toFixed(1) + '" y="' + (p[1] + (i === 0 ? -2 : i === 3 ? 10 : 4)).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(a[1]) + " " + (v !== null ? v : "?") + '</text>';
+  });
+  return s + '</svg>';
+}
+function spCaption(sp){
+  var vals = AX.map(function(a){return num(sp[a[0]]);}), known = vals.filter(function(v){return v !== null;}), total = known.reduce(function(x, y){return x + y;}, 0);
+  var t = known.length === 0 ? '能力ポイント: <b>不明</b>（動画では読み取れない）' : known.length < 6 ? '能力ポイント: <b>' + known.length + '/6項目のみ判明</b>（他は不明）' : '能力ポイント: <b>全項目判明</b>';
+  t += '<br>合計 ' + (total > MAX_TOTAL ? '<span class="over">' + total + '/' + MAX_TOTAL + '（66超過）</span>' : total + '/' + MAX_TOTAL + (known.length < 6 ? "（判明分）" : ""));
+  if(known.length && known.length < 6 && num(sp.hp) !== null){t += '<br><span class="sub">HPは最大HPから逆算</span>';}
+  return t;
+}
+
+/* ---------- カードの部品 ---------- */
+function monImageHTML(c, v){
+  var nm = c.species || c.nickname || "?";
+  if(v.img){return '<img class="dc-mon" src="' + esc(v.img) + '" data-fallback="' + esc(v.fallback || "") + '" alt="' + esc(nm + (c.shiny ? "（色違い）" : "")) + '" title="' + esc(nm + (c.shiny ? "（色違い）" : "")) + '" data-name="' + esc(nm) + '">';}
+  if(c.crop){return '<div class="dc-crop"><img src="' + esc(c.crop) + '" alt="動画の選出画面のアイコン"><span>動画のアイコン（種族未確認）</span></div>';}
+  return '<span class="noimg big" title="種族が未確認です">?</span>';
+}
+function itemHTML(c){
+  var it = c.item ? IT_BY_NAME[c.item] : null, img;
+  if(it && it[2]){img = '<img class="itemimg" src="' + esc(it[2]) + '" alt="' + esc(c.item) + '" data-name="' + esc(c.item) + '">';}
+  else if(it && it[3] === "megastone"){img = MEGA_SVG;}
+  else if(c.item){img = '<span class="noitem">' + esc(c.item.slice(0, 6)) + '</span>';}
+  else {img = '<span class="noitem">持ち物<br>不明</span>';}
+  return '<div class="dc-item">' + img + '<span class="dc-itemname ' + (c.item ? "" : "unk") + '">' + esc(c.item || "持ち物: 不明") + '</span></div>';
+}
+function moveTag(name){
+  var unreadable = !name || /判読不能/.test(name), mv = unreadable ? null : MV_BY_NAME[name];
+  return '<span class="mv' + (unreadable ? ' unk' : '') + '" style="--tc:' + (mv ? (TYPE_COLOR[mv[1]] || "#b7bccb") : "#b7bccb") + '"><i></i><b>' + esc(unreadable ? "判読不能・不明" : name) + '</b>' + (mv ? '<small>' + esc(mv[1]) + '／' + esc(mv[2]) + '</small>' : '') + '</span>';
+}
+function natureText(name){
+  if(!name){return '<span class="unk">不明</span>';}
+  var n = NAT_BY_NAME[name];
+  return esc(name) + (n ? (n[1] ? '<span class="sub">（' + esc(n[1]) + '↑ ' + esc(n[2]) + '↓）</span>' : '<span class="sub">（補正なし）</span>') : '');
+}
+function genderChip(g){return g === "M" ? '<span class="gender M" title="オス">♂</span>' : g === "F" ? '<span class="gender F" title="メス">♀</span>' : '';}
+function infoHTML(c, v){
+  return '<dl class="dc-info"><dt>特性</dt><dd>' + (c.ability ? esc(c.ability) : '<span class="unk">不明</span>') + '</dd>' +
+    '<dt>性格</dt><dd>' + natureText(c.nature) + '</dd>' +
+    '<dt>最大HP</dt><dd>' + (c.max_hp ? c.max_hp : '<span class="unk">不明</span>') + '</dd></dl>' +
+    (c.memo ? '<div class="dc-note">' + esc(c.memo) + '</div>' : '');
+}
+function formHTML(c){
+  var natOpts = '<option value="">不明</option>' + CAT.natures.map(function(n){return '<option value="' + esc(n[0]) + '"' + (c.nature === n[0] ? " selected" : "") + '>' + esc(n[0]) + (n[1] ? '（' + n[1] + '↑ ' + n[2] + '↓）' : '（補正なし）') + '</option>';}).join("");
+  var gOpts = [["", "不明"], ["M", "♂ オス"], ["F", "♀ メス"]].map(function(g){return '<option value="' + g[0] + '"' + (c.gender === g[0] ? " selected" : "") + '>' + g[1] + '</option>';}).join("");
+  return '<dl class="dc-form">' +
+    '<dt>愛称</dt><dd><input type="text" data-f="nickname" value="' + esc(c.nickname) + '" aria-label="愛称"></dd>' +
+    '<dt>種族</dt><dd><input type="text" data-f="species" list="dl-species" value="' + esc(c.species) + '" aria-label="種族" placeholder="例: ペルシアン"></dd>' +
+    '<dt>性別</dt><dd><select data-f="gender" aria-label="性別">' + gOpts + '</select></dd>' +
+    '<dt>色違い</dt><dd><label><input type="checkbox" data-f="shiny"' + (c.shiny ? ' checked' : '') + '> 色違い（✨）</label></dd>' +
+    '<dt>持ち物</dt><dd><input type="text" data-f="item" list="dl-item" value="' + esc(c.item) + '" aria-label="持ち物"></dd>' +
+    '<dt>特性</dt><dd><input type="text" data-f="ability" list="dl-abil" value="' + esc(c.ability) + '" aria-label="特性"></dd>' +
+    '<dt>性格</dt><dd><select data-f="nature" aria-label="性格">' + natOpts + '</select></dd>' +
+    '<dt>メモ</dt><dd><textarea data-f="memo" aria-label="メモ">' + esc(c.memo) + '</textarea></dd></dl>';
+}
+function spInputs(c){
+  return '<div class="spgrid">' + AX.map(function(a){var v = num(c.sp[a[0]]); return '<label>' + a[1] + '<input type="number" min="0" max="' + MAX_PER + '" step="1" data-f="sp.' + a[0] + '" value="' + (v === null ? "" : v) + '" placeholder="?" aria-label="' + a[1] + 'の能力ポイント"></label>';}).join("") + '</div>';
+}
+function movesHTML(c, editing){
+  var out = "";
+  for(var i = 0; i < 4; i++){
+    var name = (c.moves || [])[i] || "";
+    if(editing){
+      var mv = MV_BY_NAME[name];
+      out += '<label class="mv" style="--tc:' + (mv ? (TYPE_COLOR[mv[1]] || "#b7bccb") : "#b7bccb") + '"><i></i><input type="text" data-f="moves.' + i + '" list="dl-move" value="' + esc(name) + '" placeholder="技' + (i + 1) + '" aria-label="技' + (i + 1) + '"></label>';
+    } else {out += moveTag(name);}
+  }
+  return '<div class="dc-moves" aria-label="技">' + out + '</div>';
+}
+function cardHTML(id, brought){
+  var c = merged(id), v = viewOf(c), editing = document.body.classList.contains("edit-on"), edited = !!edits[id];
+  var title = c.nickname || c.species || "（名前不明）";
+  var head = '<div class="dc-head"><b>' + esc(title) + '</b>' + genderChip(c.gender) + (c.confidence ? '<span class="badge ' + esc(c.confidence) + '" title="読み取りの確度">' + esc(c.confidence) + '</span>' : '') + (c.shiny ? '<span class="badge shiny" title="色違い">✨色違い</span>' : '') + (edited ? '<span class="badge edited">編集あり</span>' : '') + (brought ? '<span class="sub">この試合で出た</span>' : '') + '</div>' +
+    '<div class="dc-sub">' + (c.nickname && c.species ? esc(c.species) + (c.mega ? "（メガ）" : "") : (c.mega ? "メガシンカ" : "")) + tchips(v.types) + '</div>';
+  var right = head + (v.shinyMissing ? '<div class="dc-note">この形態の色違い2D画像は無いので、通常色を表示しています</div>' : '') + (editing ? formHTML(c) : infoHTML(c, v)) +
+    '<div class="dc-chartbox"><div class="hexwrap">' + hexHTML(c.sp) + '</div><div><div class="dc-spcap">' + spCaption(c.sp) + '</div>' + (editing ? spInputs(c) : '') + '</div></div>' +
+    (editing && edited ? '<div class="dc-actions"><button type="button" data-act="revert">このカードの編集を元に戻す</button></div>' : '');
+  return '<article class="dcard' + (editing ? " editing" : "") + (brought ? " brought" : "") + '" data-id="' + esc(id) + '"><div class="dc-top"><div class="dc-left">' + monImageHTML(c, v) + itemHTML(c) + '</div><div class="dc-right">' + right + '</div></div>' + movesHTML(c, editing) + '</article>';
+}
+
+/* ---------- ヘッダー・タブ・サマリー ---------- */
+function vbadge(v){
+  if(v === "1080p"){return '<span class="vbadge v1080" title="1080pの実解像度フレームで再確認済み">1080p確認</span>';}
+  if(v === "inference"){return '<span class="vbadge vinf" title="映像から推測した内容（確認できていない）">推測</span>';}
+  return '<span class="vbadge vnot" title="1080pでの再確認をまだしていない">未再確認</span>';
+}
+function ytLink(log, sec){return "https://www.youtube.com/watch?v=" + encodeURIComponent(log.video.id) + "&t=" + sec + "s";}
+function statusClass(s){s = String(s || ""); return /^unresolved/i.test(s) ? "unresolved" : /^feasible/i.test(s) ? "feasible" : /^PASS/i.test(s) ? "pass" : "";}
+
+function renderHeader(){
+  var log = LOGS[state.log], v = log.video, uc = log.user_confirmation;
+  document.getElementById("title").textContent = v.title;
+  document.getElementById("meta").innerHTML = esc(v.channel) + " ／ " + Math.floor(v.duration_s / 60) + "分" + (v.duration_s % 60) + "秒 ／ 公開 " + esc(v.uploaded) + " ／ <a href='" + esc(v.url) + "' target='_blank' rel='noopener'>YouTubeで開く</a>";
+  document.getElementById("chips").innerHTML = '<span class="chip">' + esc(v.regulation) + '</span><span class="chip">解析日 ' + esc(v.analyzed) + '</span><span class="chip">映像 1080p 60fps で再確認（' + (log.method && log.method.recheck_1080p ? esc(log.method.recheck_1080p.date) : "未") + '）</span>' +
+    (uc && uc.status === "all_correct" ? '<span class="chip ok" title="' + esc(uc.note) + '">✔ ユーザー確認済み ' + esc(uc.date) + '（' + esc(uc.scope) + '）</span>' : '');
+  document.getElementById("confirm-note").textContent = uc && uc.status === "all_correct" ? "この試合ログは " + uc.date + " にユーザーが全イベントを確認済みです。今後の確認は不要で、不安な項目だけClaudeが確認を依頼します（確認用のボタンは「確認モード」で出せます）。" : "";
+  document.title = "試合ログ: " + v.title;
+}
+function renderTabs(){
+  var log = LOGS[state.log], html = "";
+  log.battles.forEach(function(b, i){html += '<button type="button" data-i="' + i + '" aria-pressed="' + (i === state.battle) + '">' + esc(b.id) + '（' + (b.result === "win" ? "勝ち" : esc(b.result)) + '）</button>';});
+  var nav = document.getElementById("tabs"); nav.innerHTML = html;
+  Array.prototype.forEach.call(nav.querySelectorAll("button"), function(btn){btn.addEventListener("click", function(){state.battle = +btn.dataset.i; renderAll();});});
+}
+function renderSummary(){
+  var log = LOGS[state.log], b = log.battles[state.battle];
+  var lost = (b.ko.player_lost || []).join("・") || "なし", won = (b.ko.opponent_lost || []).join("・") || "なし";
+  document.getElementById("summary").innerHTML = '<div class="card" id="summary-card"><b>' + esc(b.id) + '</b> ／ 相手: ' + esc(b.opponent.name) + ' ／ 選出画面 ' + esc(b.video_time.team_select) + ' ／ 対戦 ' + esc(b.video_time.battle) +
+    '<br>こちらのひんし: ' + esc(lost) + ' ／ 相手のひんし: ' + esc(won) + '</div>';
+}
+
+/* ---------- 選出（ポケモンカード） ---------- */
+function renderTeams(){
+  var log = LOGS[state.log], b = log.battles[state.battle], vid = log.video.id;
+  var broughtNicks = {}; b.player_brought.forEach(function(n){broughtNicks[n.split("(")[0]] = true;});
+  CARDS = {};
+  var html = '<h3 id="team-player" class="sub" style="margin:6px 0">こちら（' + esc(log.player.name) + '）の手持ち' + (log.player.party_seen_source ? '（' + esc(log.player.party_seen_source.t) + ' の選出画面・' + esc(log.player.party_seen_source.verified) + '）' : '') + '</h3><div class="dgrid" id="player-cards">';
+  log.player.party_seen.forEach(function(m, i){
+    var id = vid + "/player/" + i; CARDS[id] = fromPlayer(m);
+    html += cardHTML(id, !!broughtNicks[m.nickname]);
+  });
+  html += '</div>';
+  var seen = b.opponent.party_seen_keys || [], brought = {};
+  (b.opponent.brought || []).forEach(function(n){brought[n.replace(/[♀♂]|\(メガ\)/g, "")] = true;});
+  html += '<h3 id="team-opponent" class="sub" style="margin:14px 0 6px">相手（' + esc(b.opponent.name) + '）</h3><div class="grid" id="opp-cards">';
+  var list = seen.length ? seen : (b.opponent.brought_keys || []);
+  list.forEach(function(m, i){
+    var id = vid + "/" + b.id + "/opp/" + i; CARDS[id] = fromOpp(m);
+    var c = merged(id), v = viewOf(c), used = seen.length ? brought[m.name.replace(/[♀♂]|\(メガ\)/g, "")] : true;
+    html += '<div class="card mon-card ' + (used ? "brought" : "") + '" data-open="' + esc(id) + '" tabindex="0" role="button" aria-label="' + esc(c.species) + 'の詳細を開く">' + monImg({name: c.species, img: v.img}) + '<div class="txt"><b>' + esc(c.species) + '</b> ' + genderChip(c.gender) + (used ? '<br><span class="sub">' + (seen.length ? "この試合で出た" : "この試合で出た（6体は未確認）") + '</span>' : '<br><span class="sub">クリックで詳細</span>') + (edits[id] ? '<br><span class="badge edited">編集あり</span>' : '') + '</div></div>';
+  });
+  html += '</div>';
+  document.getElementById("teams-body").innerHTML = html;
+}
+function rerenderCard(id){
+  var brought = false;
+  Array.prototype.forEach.call(document.querySelectorAll('.dcard[data-id="' + id.replace(/"/g, '\\"') + '"]'), function(el){
+    brought = el.classList.contains("brought");
+    var tmp = document.createElement("div"); tmp.innerHTML = cardHTML(id, brought); el.replaceWith(tmp.firstChild);
+  });
+}
+
+/* ---------- 編集の保存 ---------- */
+function setEdit(id, path, value){
+  var base = CARDS[id], e = edits[id] = edits[id] || {}, parts = path.split(".");
+  if(parts[0] === "sp"){e.sp = e.sp || Object.assign({}, merged(id).sp); e.sp[parts[1]] = value === "" ? null : Math.max(0, Math.min(MAX_PER, Math.round(Number(value))));}
+  else if(parts[0] === "moves"){e.moves = e.moves || (merged(id).moves || []).slice(0, 4); while(e.moves.length < 4){e.moves.push("");} e.moves[+parts[1]] = value;}
+  else {
+    e[path] = value;
+    if(path === "species"){                       // 種族を変えたら form_key・画像を引き直す（カタログに無い名前なら form_key を外す）
+      var sp = SP_BY_NAME[value]; e.form_key = sp ? sp[0] : null; e.crop = sp ? null : base.crop;
+    }
+  }
+  saveJSON(EDIT_STORE, edits);
+}
+function clearEdit(id){delete edits[id]; saveJSON(EDIT_STORE, edits);}
+function onField(ev, live){
+  var t = ev.target, f = t.dataset && t.dataset.f, card = t.closest && t.closest(".dcard");
+  if(!f || !card){return;}
+  var id = card.dataset.id;
+  if(live){                                        // 数値入力: グラフだけ更新（入力中のフォーカスを保つ）
+    if(f.indexOf("sp.") !== 0){return;}
+    setEdit(id, f, t.value);
+    var c = merged(id);
+    card.querySelector(".hexwrap").innerHTML = hexHTML(c.sp);
+    card.querySelector(".dc-spcap").innerHTML = spCaption(c.sp);
+    return;
+  }
+  setEdit(id, f, t.type === "checkbox" ? t.checked : t.value);
+  // 確定したらそのカードだけ描き直す（Tab/クリックで次の欄に移った後に描き直し、同じ欄へフォーカスを戻す）
+  setTimeout(function(){
+    var ae = document.activeElement, af = ae && ae.dataset ? ae.dataset.f : null, inCard = !!(ae && ae.closest && ae.closest('.dcard[data-id="' + id + '"]'));
+    rerenderCard(id);
+    if(inCard && af){
+      var el = document.querySelector('.dcard[data-id="' + id + '"] [data-f="' + af + '"]');
+      if(el){el.focus(); if(el.type === "text"){try{el.setSelectionRange(el.value.length, el.value.length);}catch(e){}}}
+    }
+  }, 0);
+}
+function onCardClick(ev){
+  var t = ev.target, btn = t.closest && t.closest("button[data-act]");
+  if(btn && btn.dataset.act === "revert"){var id = btn.closest(".dcard").dataset.id; clearEdit(id); rerenderCard(id); renderTeams(); return;}
+}
+["teams-body", "dlg-body"].forEach(function(cid){
+  var el = document.getElementById(cid);
+  el.addEventListener("input", function(ev){if(ev.target.type === "number"){onField(ev, true);}});
+  el.addEventListener("change", function(ev){onField(ev, false);});
+  el.addEventListener("click", onCardClick);
+});
+document.getElementById("teams-body").addEventListener("click", function(ev){
+  var open = ev.target.closest && ev.target.closest("[data-open]");
+  if(open){openDialog(open.dataset.open);}
+});
+document.getElementById("teams-body").addEventListener("keydown", function(ev){
+  if((ev.key === "Enter" || ev.key === " ") && ev.target.dataset && ev.target.dataset.open){ev.preventDefault(); openDialog(ev.target.dataset.open);}
+});
+function openDialog(id){
+  var dlg = document.getElementById("dlg");
+  document.getElementById("dlg-body").innerHTML = cardHTML(id, false);
+  if(typeof dlg.showModal === "function"){dlg.showModal();} else {dlg.setAttribute("open", "");}
+}
+document.getElementById("dlg-close").addEventListener("click", function(){var d = document.getElementById("dlg"); if(d.close){d.close();} else {d.removeAttribute("open");} renderTeams();});
+document.getElementById("dlg").addEventListener("close", function(){renderTeams();});
+
+/* ---------- 編集モード ---------- */
+document.getElementById("btn-edit").addEventListener("click", function(){
+  var on = !document.body.classList.contains("edit-on");
+  document.body.classList.toggle("edit-on", on);
+  this.setAttribute("aria-pressed", on); this.textContent = on ? "✏ 編集モード（オン）" : "✏ 編集モード";
+  document.getElementById("edit-hint").textContent = on ? "編集はこのブラウザに自動保存されます。文字を入れたら Tab/Enter で確定。数値は入力するとグラフがすぐ変わります（空欄=不明）。" : "カードの内容（種族・持ち物・特性・性格・能力ポイント・技など）を直せます。";
+  renderTeams();
+  var dlg = document.getElementById("dlg"); if(dlg.open){var card = document.querySelector("#dlg-body .dcard"); if(card){openDialog(card.dataset.id);}}
+});
+document.getElementById("btn-edit-export").addEventListener("click", function(){
+  var out = {schema: "champions-card-edits-v1", exported: new Date().toISOString(), cards: Object.keys(edits).map(function(id){var b = CARDS[id] || {}; return {id: id, original: {nickname: b.nickname, species: b.species}, edits: edits[id]};})};
+  var ta = document.getElementById("edit-export"); ta.style.display = "block"; ta.value = JSON.stringify(out, null, 2); ta.focus(); ta.select();
+});
+document.getElementById("btn-edit-reset").addEventListener("click", function(){
+  if(window.confirm("この端末に保存したカードの編集をすべて元に戻します。よろしいですか？")){edits = {}; saveJSON(EDIT_STORE, edits); renderTeams();}
+});
+
+/* ---------- タイムライン ---------- */
+function maxHpOf(log, nick){var m = log.player.party_seen.filter(function(x){return x.nickname === nick;})[0]; return m && m.max_hp;}
+function renderEvents(){
+  var log = LOGS[state.log], b = log.battles[state.battle];
+  var onlyDmg = document.getElementById("f-dmg").checked, onlyTodo = document.getElementById("f-todo").checked;
+  var html = "", shown = 0, checked = 0;
+  b.events.forEach(function(e){
+    var r = review[log.video.id + "/" + e.id] || {};
+    if(r.mark){checked++;}
+    if(onlyDmg && !e.damage_observed){return;}
+    if(onlyTodo && r.mark){return;}
+    if(document.getElementById("f-v").checked && e.verified === "1080p"){return;}
+    shown++;
+    var mons = (e.mons || []).map(function(m){return monImg(m, "sm");}).join("");
+    var hp = "";
+    Object.keys(e.hp || {}).forEach(function(nick){
+      var seq = e.hp[nick], mx = maxHpOf(log, nick), last = seq[seq.length - 1];
+      var pct = mx ? Math.max(0, Math.min(100, Math.round(100 * last / mx))) : 0;
+      hp += '<div class="hp"><span>' + esc(nick) + '</span><span class="bar"><i style="width:' + pct + '%"></i></span><span>' + seq.join(" → ") + (mx ? " / " + mx : "") + '</span></div>';
+    });
+    var dmg = "";
+    if(e.damage_observed){
+      var d = e.damage_observed;
+      dmg = '<span class="pill">観測 ' + esc(d.attacker) + '「' + esc(d.move) + "」→ " + esc(d.defender) + " " + esc(d.damage) + "ダメージ</span>" + (d.status ? '<span class="pill ' + statusClass(d.status) + '">' + esc(d.status) + "</span>" : "");
+    }
+    if(e.overlay){dmg += '<span class="pill">投稿者の計算表示: ' + esc(e.overlay.text) + "（" + esc(e.overlay.attacker) + " → " + esc(e.overlay.defender) + "）</span>";}
+    html += '<article class="event ' + (r.mark === "ok" ? "ok" : r.mark === "ng" ? "ng" : "") + '" id="ev-' + esc(e.id) + '">' +
+      '<div class="time"><a href="' + esc(ytLink(log, e.seconds)) + '" target="_blank" rel="noopener" title="YouTubeのこの時刻で開く">' + esc(e.t) + '</a><span class="turn">' + (e.turn ? "ターン" + e.turn : "") + '</span>' + vbadge(e.verified) + '</div>' +
+      '<div class="body"><div class="mons">' + mons + '</div><div>' + esc(e.text) + '</div>' + hp + '<div>' + dmg + '</div>' +
+      '<div class="review" data-id="' + esc(e.id) + '"><button type="button" data-mark="ok" class="' + (r.mark === "ok" ? "on-ok" : "") + '">✔ 合っている</button>' +
+      '<button type="button" data-mark="ng" class="' + (r.mark === "ng" ? "on-ng" : "") + '">✘ 違う</button>' +
+      '<input type="text" placeholder="メモ（正しい内容など）" value="' + esc(r.note || "") + '" aria-label="メモ"></div></div>' +
+      '<div class="frame">' + (e.frame ? '<img src="' + esc(e.frame) + '" alt="' + esc(e.t) + 'の場面" data-full="' + esc(e.frame) + '">' : '<span class="none">フレームなし（動画ファイルが無い環境）</span>') + '</div></article>';
+  });
+  document.getElementById("events").innerHTML = html || '<div class="card sub">条件に合うイベントがありません</div>';
+  document.getElementById("review-count").textContent = "確認済み " + checked + " / " + b.events.length + "（" + shown + "件表示）";
+}
+function renderVerification(){
+  var v = LOGS[state.log].verification || {}, html = '<dl class="ver">';
+  Object.keys(v).forEach(function(k){
+    var val = v[k];
+    if(typeof val === "object"){val = Object.keys(val).map(function(x){return x + " " + val[x];}).join(" ／ ");}
+    html += '<dt>' + esc(k) + '</dt><dd><span class="pill ' + statusClass(val) + '">' + esc(String(val).split(":")[0].slice(0, 12)) + '</span> ' + esc(val) + '</dd>';
+  });
+  document.getElementById("ver-body").innerHTML = html + '</dl>';
+}
+function key(e){return LOGS[state.log].video.id + "/" + e;}
+document.getElementById("events").addEventListener("click", function(ev){
+  var t = ev.target;
+  if(t.tagName === "IMG" && t.dataset.full){var lb = document.getElementById("lightbox"); lb.querySelector("img").src = t.dataset.full; lb.style.display = "flex"; return;}
+  var btn = t.closest && t.closest(".review button");
+  if(btn){var id = btn.parentElement.dataset.id, k = key(id), cur = review[k] || {}; cur.mark = cur.mark === btn.dataset.mark ? "" : btn.dataset.mark; review[k] = cur; saveJSON(STORE, review); renderEvents();}
+});
+document.getElementById("events").addEventListener("change", function(ev){
+  var t = ev.target;
+  if(t.tagName === "INPUT" && t.type === "text"){var id = t.parentElement.dataset.id, k = key(id); review[k] = review[k] || {}; review[k].note = t.value; saveJSON(STORE, review);}
+});
+document.getElementById("lightbox").addEventListener("click", function(){this.style.display = "none";});
+["f-dmg", "f-todo", "f-v"].forEach(function(id){document.getElementById(id).addEventListener("change", renderEvents);});
+document.getElementById("btn-review-mode").addEventListener("click", function(){
+  var on = !document.body.classList.contains("review-on");
+  document.body.classList.toggle("review-on", on); this.setAttribute("aria-pressed", on); this.textContent = on ? "確認モード（オン）" : "確認モード（通常は不要）";
+});
+document.getElementById("btn-export").addEventListener("click", function(){
+  var log = LOGS[state.log], out = [];
+  log.battles.forEach(function(b){b.events.forEach(function(e){var r = review[log.video.id + "/" + e.id]; if(r && (r.mark || r.note)){out.push({video: log.video.id, event: e.id, time: e.t, text: e.text, mark: r.mark || "", note: r.note || ""});}});});
+  var ta = document.getElementById("export"); ta.style.display = "block"; ta.value = JSON.stringify(out, null, 2); ta.focus(); ta.select();
+});
+document.getElementById("btn-clear").addEventListener("click", function(){
+  if(window.confirm("この端末に保存した確認結果（✔/✘・メモ）をすべて消します。よろしいですか？")){review = {}; saveJSON(STORE, review); renderEvents();}
+});
+
+function renderAll(){renderHeader(); renderTabs(); renderSummary(); renderTeams(); renderEvents(); renderVerification();}
+if(LOGS.length){renderAll();} else {document.getElementById("summary").innerHTML = '<div class="card">data.js がありません。scripts/step04_build_viewer.py を実行してください。</div>';}
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>
