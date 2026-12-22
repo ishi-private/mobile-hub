@@ -14,6 +14,12 @@
     color: #222;
   }
   .wrap { max-width: 880px; margin: 0 auto; }
+  nav.top { display: flex; gap: 14px; align-items: center; font-size: 0.82rem; padding: 0 0 12px; flex-wrap: wrap; }
+  nav.top a, nav.sub a { text-decoration: none; color: #666; }
+  nav.sub { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; font-size: 0.78rem; }
+  nav.sub a { border: 1px solid #ccc; border-radius: 999px; padding: 4px 12px; }
+  nav.top a[aria-current], nav.sub a[aria-current] { color: #222; font-weight: 600; }
+  nav.sub a[aria-current] { border-color: #2f5fb8; }
   h1 { font-size: 1.3rem; margin: 0 0 4px; }
   .sub { color: #777; font-size: 0.85rem; line-height: 1.6; margin-bottom: 20px; }
   .panel { background: #fff; border-radius: 12px; border: 1px solid #e5e5ea; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 16px; margin-bottom: 16px; }
@@ -85,6 +91,10 @@
   .findings { margin: 14px 0 0; padding-left: 1.2em; font-size: 0.82rem; line-height: 1.7; }
   @media (prefers-color-scheme: dark) {
     body { background: #16161a; color: #eee; }
+    nav.top a, nav.sub a { color: #aaa; }
+    nav.sub a { border-color: #3a3a42; }
+    nav.top a[aria-current], nav.sub a[aria-current] { color: #eee; }
+    nav.sub a[aria-current] { border-color: #7aa2f7; }
     .panel { background: #1f1f24; border-color: #2b2b31; }
     .panel .desc, .status { color: #aaa; }
     .sub { color: #999; }
@@ -114,6 +124,22 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="nijisanji/index.html">にじさんじ</a>
+    <a href="nijisanji/activity.html">最近の活動</a>
+    <a href="nijisanji/asmr.html">ASMR</a>
+    <a href="nijisanji/karaoke.html">カラオケ</a>
+    <a href="nijisanji/articles.html">まとめ記事</a>
+    <a href="nijisanji/gallery.html">画像集</a>
+    <a href="nijisanji/wiki.html" aria-current="true">Wiki</a>
+    <a href="nijisanji/edit.html">推しを編集</a>
+  </nav>
+  <nav class="sub" id="wiki-nav" aria-label="Wiki 関係のページ">
+    <a href="nijisanji/wiki.html">Wiki トップ</a>
+    <a href="nijisanji/wiki-draft.html">更新案</a>
+    <a href="nijisanji/matome.html">まとめ調査</a>
+    <a href="links.html" aria-current="page">網羅率・ページ名検索</a>
+  </nav>
   <h1 id="links-title">リンク集</h1>
   <div class="sub">よく使う外部サイトへのリンクと、サイト内のページを探すための検索です。</div>
 
@@ -431,6 +457,8 @@
     if (window.WIKIWIKI_PAGES) window.LinksPage.initSearch();
     else document.getElementById("wiki-count").textContent = "ページ一覧データを読み込めませんでした";
     window.LinksPage.initDashboard();
+    // 上のダッシュボードが後から伸びて位置がずれるので、# 付きで開いたときは描き終えてから合わせ直す
+    var t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView();
   }
   files.forEach(function (f) {
     var s = document.createElement("script");

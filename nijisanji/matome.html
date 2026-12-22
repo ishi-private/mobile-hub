@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wiki まとめ調査｜にじさんじ｜mobile-hub</title>
 <!--
-  にじさんじ Wiki「まとめ」ページの調査結果（2026-12-17〜18 の調査。にじさんじトップ index.html から小さくリンク）。
+  にじさんじ Wiki「まとめ」ページの調査結果（2026-12-17〜18 の調査。タブ「Wiki」＝wiki.html から）。
   wiki の URL は ::cmd/ls2_1（filter が効く）を使う。::cmd/lsx はコマンド形式だと filter を無視するため使わない。
-  網羅率ダッシュボード・ページ名検索は ../links.html（2026-12-18 に mobile-hub トップのカードは外し、ここからだけリンク）。
+  網羅率ダッシュボード・ページ名検索は ../links.html（2026-12-18 に mobile-hub トップのカードは外した。2026-12-22 からはタブ「Wiki」の2段目からも開ける）。
   2026-12-21: 「まとめページの整理」（#niji-wiki-sort）を追加。まとめページ（第一階層）ごとに 見る／保留／不要・種類・メモを付ける。
   保存は curation-store.js の wiki（クラウド）。ページ名は ../data/wikiwiki-pages.js、索引の掲載は ../data/matome-index-links.js（scrape/01・02）。
 -->
@@ -20,6 +20,10 @@
   nav.top { display: flex; gap: 14px; align-items: center; font-size: 0.82rem; padding: 12px 0; flex-wrap: wrap; }
   nav.top a { text-decoration: none; color: var(--sub); }
   nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  nav.top a[aria-current="true"] { color: var(--ink); font-weight: 600; }
+  nav.sub { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; font-size: 0.78rem; }
+  nav.sub a { text-decoration: none; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  nav.sub a[aria-current="page"] { color: var(--ink); border-color: var(--accent); font-weight: 600; }
   h1 { font-size: 1.6rem; margin: 12px 0 2px; }
   .lead { color: var(--sub); font-size: 0.86rem; margin: 0 0 16px; }
 
@@ -74,8 +78,15 @@
     <a href="karaoke.html">カラオケ</a>
     <a href="articles.html">まとめ記事</a>
     <a href="gallery.html">画像集</a>
+    <a href="wiki.html" aria-current="true">Wiki</a>
     <a href="edit.html">推しを編集</a>
-    <a href="matome.html" aria-current="page">Wiki まとめ調査</a>
+  </nav>
+
+  <nav class="sub" id="wiki-nav" aria-label="Wiki 関係のページ">
+    <a href="wiki.html">Wiki トップ</a>
+    <a href="wiki-draft.html">更新案</a>
+    <a href="matome.html" aria-current="page">まとめ調査</a>
+    <a href="../links.html">網羅率・ページ名検索</a>
   </nav>
 
   <h1 id="matome-title">にじさんじ Wiki「まとめ」ページの調査結果</h1>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki｜にじさんじ｜mobile-hub</title>
+<!--
+  にじさんじ Wiki に関するページの入口（2026-12-22 ユーザー指示）。にじさんじの各ページのタブ「Wiki」から開く。
+  Wiki 関係のページを増やしたら、ここのカードと、Wiki 関係ページの2段目のタブ（nav.sub。wiki / wiki-draft / matome / ../links.html の4か所）に足す。
+  辿れないページが無いかは scrape/test/reach_check.py で確かめる。
+-->
+<link rel="stylesheet" href="special-list.css?v=20261222i">
+<style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0 0 22px; }
+  .cards a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .cards a:hover, .cards a:focus-visible { border-color: var(--accent); }
+  .cards b { display: block; font-size: 1rem; margin-bottom: 4px; }
+  .cards span { display: block; color: var(--sub); font-size: 0.78rem; line-height: 1.6; }
+  h2 { font-size: 1rem; margin: 0 0 8px; }
+  form.find { display: flex; gap: 8px; margin: 0 0 22px; }
+  form.find input { flex: 1; min-width: 0; max-width: 420px; font: inherit; font-size: 1rem; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  form.find button { font: inherit; font-size: 0.86rem; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  ul.ext { list-style: none; margin: 0; padding: 0 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  ul.ext li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.88rem; }
+  ul.ext li:first-child { border-top: 0; }
+  ul.ext a { color: #b9c4ff; }
+  ul.ext span { display: block; color: var(--sub); font-size: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="activity.html">最近の活動</a>
+    <a href="asmr.html">ASMR</a>
+    <a href="karaoke.html">カラオケ</a>
+    <a href="articles.html">まとめ記事</a>
+    <a href="gallery.html">画像集</a>
+    <a href="wiki.html" aria-current="page">Wiki</a>
+    <a href="edit.html">推しを編集</a>
+  </nav>
+
+  <nav class="sub" id="wiki-nav" aria-label="Wiki 関係のページ">
+    <a href="wiki.html" aria-current="page">Wiki トップ</a>
+    <a href="wiki-draft.html">更新案</a>
+    <a href="matome.html">まとめ調査</a>
+    <a href="../links.html">網羅率・ページ名検索</a>
+  </nav>
+
+  <h1 id="wiki-title">Wiki</h1>
+  <p class="lead">にじさんじ Wiki に関するページの入口。</p>
+
+  <form class="find" id="wiki-find" action="../links.html#wiki-search" method="get">
+    <input type="hidden" name="wiki" value="nijisanji">
+    <input type="search" name="q" placeholder="Wiki のページ名で検索" aria-label="Wiki のページ名で検索" enterkeyhint="search" required>
+    <button type="submit">検索</button>
+  </form>
+
+  <h2>mobile-hub のページ</h2>
+  <div class="cards" id="wiki-cards">
+    <a id="wiki-card-draft" href="wiki-draft.html"><b>更新案</b><span>Wiki に反映する前に中身を確かめる。ASMR まとめに足す行と、歌枠の歌唱曲</span></a>
+    <a id="wiki-card-matome" href="matome.html"><b>まとめ調査</b><span>「まとめ」ページの調査結果と、見る／保留／不要の整理</span></a>
+    <a id="wiki-card-coverage" href="../links.html#matome-dashboard"><b>網羅率</b><span>「まとめ」ページが Wiki の索引にどれだけ載っているか</span></a>
+    <a id="wiki-card-search" href="../links.html#wiki-search"><b>ページ名検索</b><span>Wiki の全ページ名から、語句の組み合わせや除外で絞り込む</span></a>
+  </div>
+
+  <h2>にじさんじ Wiki（外部サイト）</h2>
+  <ul class="ext" id="wiki-external">
+    <li><a href="https://wikiwiki.jp/nijisanji/" target="_blank" rel="noopener">トップページ ↗</a></li>
+    <li><a href="https://wikiwiki.jp/nijisanji/%E3%81%9F%E3%82%81%E3%81%97%E3%81%8C%E3%81%8D/ASMR%E3%81%BE%E3%81%A8%E3%82%81" target="_blank" rel="noopener">ためしがき/ASMRまとめ ↗</a><span>更新案（ASMR）の反映先</span></li>
+    <li><a href="https://wikiwiki.jp/nijisanji/%E6%AD%8C%E5%94%B1%E3%81%BE%E3%81%A8%E3%82%81" target="_blank" rel="noopener">歌唱まとめ ↗</a></li>
+    <li><a href="https://wikiwiki.jp/nijisanji/%E3%81%9F%E3%82%81%E3%81%97%E3%81%8C%E3%81%8D" target="_blank" rel="noopener">ためしがき ↗</a><span>下書きを置く場所</span></li>
+    <li><a href="https://wikiwiki.jp/nijisanji/%E7%B7%A8%E9%9B%86%E8%AB%87%E7%BE%A9" target="_blank" rel="noopener">編集談義 ↗</a><span>大きな変更を前もって知らせる・相談する場所</span></li>
+    <li><a href="https://wikiwiki.jp/nijisanji/%E7%B7%A8%E9%9B%86%E6%96%B9%E9%87%9D" target="_blank" rel="noopener">編集方針 ↗</a></li>
+  </ul>
+</div>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

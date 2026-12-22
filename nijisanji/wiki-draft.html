@@ -9,7 +9,7 @@
   データ: ../data/nijisanji-wiki-draft.js（scrape/12_build_wiki_draft.py。PC で作る）
   行ごとのチェックを外すとコピーする文から除かれる。外した行はこの端末の localStorage（nijisanji-wiki-draft-off）にだけ残る。
 -->
-<link rel="stylesheet" href="special-list.css?v=20261222h">
+<link rel="stylesheet" href="special-list.css?v=20261222i">
 <style>
   .note { font-size: 0.8rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; line-height: 1.7; }
   .note ol { margin: 4px 0 0; padding-left: 1.4em; }
@@ -34,12 +34,21 @@
 <div class="wrap">
   <nav class="top" id="site-nav" data-hub-slot>
     <a href="index.html">にじさんじ</a>
+    <a href="activity.html">最近の活動</a>
     <a href="asmr.html">ASMR</a>
     <a href="karaoke.html">カラオケ</a>
-    <a href="matome.html">Wiki まとめ調査</a>
-    <a href="wiki-draft.html" aria-current="page">Wiki 更新案</a>
+    <a href="articles.html">まとめ記事</a>
+    <a href="gallery.html">画像集</a>
+    <a href="wiki.html" aria-current="true">Wiki</a>
+    <a href="edit.html">推しを編集</a>
     <span class="spacer"></span>
     <span class="upd" id="wd-updated"></span>
+  </nav>
+  <nav class="sub" id="wiki-nav" aria-label="Wiki 関係のページ">
+    <a href="wiki.html">Wiki トップ</a>
+    <a href="wiki-draft.html" aria-current="page">更新案</a>
+    <a href="matome.html">まとめ調査</a>
+    <a href="../links.html">網羅率・ページ名検索</a>
   </nav>
   <h1 id="wd-title">Wiki 更新案 <small id="wd-count"></small></h1>
   <div class="note" id="wd-howto">

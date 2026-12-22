@@ -9,6 +9,10 @@ a { color: inherit; }
 nav.top { display: flex; gap: 14px; align-items: center; font-size: 0.82rem; padding: 12px 0; flex-wrap: wrap; }
 nav.top a { text-decoration: none; color: var(--sub); }
 nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+nav.top a[aria-current="true"] { color: var(--ink); font-weight: 600; }
+nav.sub { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; font-size: 0.78rem; }
+nav.sub a { text-decoration: none; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+nav.sub a[aria-current="page"] { color: var(--ink); border-color: var(--accent); font-weight: 600; }
 nav.top .spacer { flex: 1; }
 nav.top .upd { font-size: 0.72rem; color: var(--sub); }
 h1 { font-size: 1.7rem; margin: 8px 0 2px; letter-spacing: 0.04em; }

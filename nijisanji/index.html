@@ -7,7 +7,7 @@
 <!--
   にじさんじ トップ＝推しのページ（2026-12-18。当初の oshi.html をトップに統合）。
   推しユニット＝大きな画像（公式ユニット画像 or メンバーの顔コラージュ）を先に、その下に個人単位の推しライバー＝全身画像のヒーローカード。
-  Wiki「まとめ」調査の結果は matome.html（右上に小さくリンクするだけ）。
+  Wiki「まとめ」調査の結果は matome.html（タブ「Wiki」＝wiki.html から）。
   画像はすべて wiki の該当ページへのリンク。推しの選択は edit.html で編集（oshi-store.js：クラウド→この端末→既定値）。
   画像は にじさんじ公式サイト（images.microcms-assets.io）を直接参照（ホットリンク）。ダウンロード・再配布はしない。
 -->
@@ -30,7 +30,6 @@
   nav.top a { text-decoration: none; color: var(--sub); }
   nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
   nav.top .spacer { flex: 1; }
-  nav.top a.small-link { font-size: 0.74rem; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
   .hero { padding: 26px 0 20px; }
   .hero .kicker { font-size: 0.72rem; letter-spacing: 0.35em; color: #f78fb3; font-weight: 700; }
   .hero h1 { margin: 6px 0 6px; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: 0.02em;
@@ -109,10 +108,10 @@
     <a href="karaoke.html">カラオケ</a>
     <a href="articles.html">まとめ記事</a>
     <a href="gallery.html">画像集</a>
+    <a href="wiki.html">Wiki</a>
     <a href="edit.html">推しを編集</a>
     <span class="spacer"></span>
     <span id="oshi-source"></span>
-    <a class="small-link" id="niji-matome-link" href="matome.html">📄 Wiki まとめ調査</a>
   </nav>
 
   <header class="hero" id="oshi-hero">
