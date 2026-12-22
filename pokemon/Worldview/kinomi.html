@@ -84,6 +84,15 @@
   .kn-d-links { margin-top: 12px; font-size: 0.72rem; }
   .kn-d-links a { color: var(--pk-accent); margin-right: 14px; }
 </style>
+<script>/* 読み込めない画像を隠す（公開版だけ） */
+addEventListener("error", function (e) {
+  var i = e.target; if (!i || i.tagName !== "IMG") return;
+  i.style.display = "none";
+  var t = i.closest(".pk-thumb"); if (!t || [].some.call(t.querySelectorAll("img"), function (x) { return x.style.display !== "none"; })) return;
+  t.style.display = "none";
+  var c = t.nextElementSibling || (t.parentElement && t.parentElement.nextElementSibling);
+  if (c && c.classList.contains("pk-thumb-credit")) c.style.display = "none";
+}, true);</script>
 </head>
 <body class="pk-body">
 

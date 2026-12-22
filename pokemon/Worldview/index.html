@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>世界観 ポータル</title>
 <link rel="stylesheet" href="../shared/portal.css">
+<script>/* 読み込めない画像を隠す（公開版だけ） */
+addEventListener("error", function (e) {
+  var i = e.target; if (!i || i.tagName !== "IMG") return;
+  i.style.display = "none";
+  var t = i.closest(".pk-thumb"); if (!t || [].some.call(t.querySelectorAll("img"), function (x) { return x.style.display !== "none"; })) return;
+  t.style.display = "none";
+  var c = t.nextElementSibling || (t.parentElement && t.parentElement.nextElementSibling);
+  if (c && c.classList.contains("pk-thumb-credit")) c.style.display = "none";
+}, true);</script>
 </head>
 <body class="pk-body">
 
@@ -17,7 +26,7 @@
     <h1>世界観 ポータル</h1>
     <p>
       ポケモンの世界観・設定・ストーリーの<b>深堀り</b>を扱うサブPJ。<br>
-      アニメ作品そのものの情報整理（放送話数・あらすじ・視聴管理等）は従来どおり <code>F:\anime</code>
+      アニメ作品そのものの情報整理（放送話数・あらすじ・視聴管理等）は従来どおり アニメのページ
       側（例: <code>anime-launcher/pokemon-chronicle.html</code>）で扱う。このPJはそこと連携しつつ、
       「加入キャラの時期」「旅した地方」「重要な出来事」といった世界観の深掘り注釈や、
       ゲーム側の世界観調査を担当する。<br>
