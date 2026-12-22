@@ -99,6 +99,9 @@
   .newcollab input { flex: 1 1 200px; }
   .foot { margin-top: 30px; font-size: 0.72rem; color: var(--sub); line-height: 1.8; border-top: 1px solid var(--line); padding-top: 14px; }
   .foot a { color: #c5d3ff; }
+  .im .lb.src { width: 0; min-width: 100%; text-align: left; line-height: 1.45; }
+  .lb.src .when { display: block; color: #ffd479; }
+  .lb.src .srcl { color: inherit; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -108,6 +111,7 @@
     <a href="activity.html">最近の活動</a>
     <a href="asmr.html">ASMR</a>
     <a href="karaoke.html">カラオケ</a>
+    <a href="songs.html">歌動画</a>
     <a href="articles.html">まとめ記事</a>
     <a href="gallery.html" aria-current="page">画像集</a>
     <a href="wiki.html">Wiki</a>
@@ -118,7 +122,7 @@
   <h1>画像集 <small id="g-count"></small></h1>
   <p class="lead">ライバーごとの画像。公式サイトの顔・全身に、自分で画像を追加したり、使わない画像を外したりできます（「✎ 編集」）。<br>
     YouTube の広告スキップ中の覆い（My Blocker）には、動画に出ているライバーの画像を<b>ここに出ている画像からランダムに1枚</b>表示します（拡張への反映は最大6時間後）。<br>
-    「ユニット」はユニットの集合写真で、<a href="../index.html">mobile-hub のトップ</a>の背景にランダムで1枚出ます。<br>
+    「ユニット」はユニットの集合写真で（写真の下は時期と、元のイベント・配信へのリンク）、<a href="../index.html">mobile-hub のトップ</a>の背景にランダムで1枚出ます。<br>
     「番組・コラボ」では、公式番組の動画で出す番組の画像と、大人数コラボで出す画像（キーワードで当てる）を管理します。</p>
 
   <div class="bar">
@@ -142,7 +146,7 @@
 <script src="oshi-store.js?v=20261222b"></script>
 <script src="curation-store.js?v=20261222f"></script>
 <script src="../data/nijisanji-programs.js?v=20261222a"></script>
-<script src="../data/nijisanji-unit-photos.js?v=20261223a"></script>
+<script src="../data/nijisanji-unit-photos.js?v=20261223b"></script>
 <script>
 (function () {
   var S = window.OshiStore, C = window.NijiCuration;
@@ -254,6 +258,11 @@
       if (!x.url || seen[x.url]) return false; seen[x.url] = 1; x.off = !!d.hidden[x.url]; return true;
     });
   }
+  // 写真の時期と元のイベント・配信へのリンク（2026-12-23 ユーザー指示。データは scrape/14）
+  function srcLine(x) {
+    var vid = (x.url.match(/\/vi\/([\w-]{11})/) || [])[1], href = x.link || (vid ? "https://www.youtube.com/watch?v=" + vid : ""), t = esc(x.event || x.title || "集合写真");
+    return (x.when ? '<span class="when">' + esc(x.when) + "</span>" : "") + (href ? '<a class="srcl" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + t + " ↗</a>" : t);
+  }
   function renderUnits() {
     var q = st.q.trim().toLowerCase(), names = (oshi.units || []).slice(), total = 0;
     Object.keys(UP.units).concat(Object.keys(data().unitAdded || {})).forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); });
@@ -265,7 +274,7 @@
         (ims.length ? "" : '<span class="empty" style="padding:8px 12px">集合写真がありません。「✎ 編集」から追加できます</span>') +
         ims.map(function (x) {
           return '<div class="im' + (x.off ? " off" : "") + '" data-url="' + esc(x.url) + '"><a class="v" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><img class="wide" loading="lazy" referrerpolicy="no-referrer" alt="' + esc(n + " " + (x.title || "集合写真")) + '"' +
-            (x.w ? ' width="' + x.w + '" height="' + x.h + '"' : "") + ' src="' + esc(thumb(x.url).replace("name=large", "name=small")) + '"></a><span class="lb" title="' + esc(x.title) + '">' + esc(x.title || "集合写真") + "</span>" +
+            (x.w ? ' width="' + x.w + '" height="' + x.h + '"' : "") + ' src="' + esc(thumb(x.url).replace("name=large", "name=small")) + '"></a><span class="lb src" title="' + esc((x.when ? x.when + " " : "") + (x.event || x.title)) + '">' + srcLine(x) + "</span>" +
             '<div class="ops"><button data-op="toggle">' + (x.off ? "戻す" : "外す") + "</button>" + (x.mine ? '<button data-op="delunit">削除</button>' : "") + "</div></div>";
         }).join("") + '</div><form class="add" data-kind="unit"><input type="url" placeholder="集合写真の URL（https://…）を貼って追加" required><button class="btn" type="submit">＋ 追加</button></form></article>';
     }).join("") || '<div class="empty">該当するユニットがありません</div>';

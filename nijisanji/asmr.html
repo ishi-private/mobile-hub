@@ -11,7 +11,7 @@
   共通部分は special-list.js（判定以外の画面の動き）・special-list.css（見た目）。ASMR とカラオケで同じものを使う。
   URL: asmr.html?l=slug1,slug2&all=1&co=own|guest&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
 -->
-<link rel="stylesheet" href="special-list.css?v=20261222h">
+<link rel="stylesheet" href="special-list.css?v=20261223a">
 <style>
   :root { --glow: #2a2150; --accent: #b48cff; --accent2: #7cc4ff; }
 </style>
@@ -23,6 +23,7 @@
     <a href="activity.html">最近の活動</a>
     <a href="asmr.html" aria-current="page">ASMR</a>
     <a href="karaoke.html">カラオケ</a>
+    <a href="songs.html">歌動画</a>
     <a href="articles.html">まとめ記事</a>
     <a href="gallery.html">画像集</a>
     <a href="wiki.html">Wiki</a>
@@ -39,6 +40,7 @@
 
   <div class="bar" id="sp-bar">
     <div class="seg" id="sp-collab"><button data-v="">すべて</button><button data-v="own">自分の枠</button><button data-v="guest">ゲスト出演</button></div>
+    <div class="seg" id="sp-watch" hidden><button data-v="">視聴: すべて</button><button data-v="none">未視聴</button><button data-v="part">途中</button><button data-v="done">視聴済み</button></div>
     <div class="seg" id="sp-members"><button data-v="">すべて</button><button data-v="only">🔒 メン限</button><button data-v="none">メン限以外</button></div>
     <select id="sp-year" aria-label="年"><option value="">すべての年</option></select>
     <select id="sp-sort" aria-label="並べ替え"><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option></select>
@@ -49,6 +51,7 @@
   </div>
   <div class="tags" id="sp-tags"></div>
 
+  <div class="watchbar" id="sp-watchbar"></div>
   <section id="sp-list"></section>
 
   <section id="sp-cand-sec">
@@ -70,10 +73,11 @@
   </div>
 </div>
 
-<script src="oshi-store.js?v=20261222h"></script>
-<script src="classify.js?v=20261222h"></script>
-<script src="curation-store.js?v=20261222h"></script>
-<script src="special-list.js?v=20261222h"></script>
+<script src="oshi-store.js?v=20261223a"></script>
+<script src="classify.js?v=20261223a"></script>
+<script src="curation-store.js?v=20261223a"></script>
+<script src="watch-store.js?v=20261223a"></script>
+<script src="special-list.js?v=20261223a"></script>
 <script>
 // ASMR の判定・種類（2026-12-22）
 SpecialList.start({

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>歌動画｜にじさんじ｜mobile-hub</title>
+<!--
+  推しの歌動画（歌ってみた・オリジナル曲）のまとめ（2026-12-23 ユーザー指示。歌枠は karaoke.html）。
+  データ: ../data/nijisanji-songs.js（scrape/15。本人のチャンネルの動画＋Wiki の歌動画の欄＝ほかのチャンネルで公開されたコラボも入る）
+  ★（好きな曲）は mobile-hub トップで流れる曲。整理データ part=gallery の songFav・songOff。再生と★の保存は ../hub-player.js
+  URL: songs.html?l=slug1,slug2&k=fav|cover|original&co=solo|collab&y=2025&q=…&sort=new|old
+-->
+<link rel="stylesheet" href="special-list.css?v=20261223a">
+<style>
+  :root { --glow: #1d2f4c; --accent: #ffb14e; --accent2: #ff7eb6; --card2: #2b2540; }
+  .item .thumb { border: 0; padding: 0; width: 100%; cursor: pointer; display: block; font: inherit; color: inherit; }
+  .item .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,.6); border-radius: 999px; padding: 7px 14px; font-size: .8rem; opacity: 0; }
+  .item .thumb:hover .play, .item .thumb:focus-visible .play, .item.now .play { opacity: 1; }
+  .item.now { border-color: var(--accent); }
+  .item.off { opacity: .45; }
+  .item .fav { margin-left: auto; font: inherit; font-size: .78rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--sub); padding: 4px 11px; cursor: pointer; }
+  .item .fav[aria-pressed="true"] { color: #ffd479; border-color: #ffd479; }
+  .who { display: flex; gap: 4px; flex-wrap: wrap; font-size: .7rem; color: var(--sub); }
+  .more-btn { display: block; margin: 16px auto; }
+  .more-btn[hidden] { display: none; }
+  @media (max-width: 640px) {  /* 人の一覧は横に流して、曲がすぐ見えるようにする */
+    .livers { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .viewbar .seg { width: 100%; } .viewbar .seg button { flex: 1 1 auto; font-size: .76rem; padding: 8px 6px; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="index.html">にじさんじ</a>
+    <a href="activity.html">最近の活動</a>
+    <a href="asmr.html">ASMR</a>
+    <a href="karaoke.html">カラオケ</a>
+    <a href="songs.html" aria-current="page">歌動画</a>
+    <a href="articles.html">まとめ記事</a>
+    <a href="gallery.html">画像集</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="edit.html">推しを編集</a>
+    <span class="spacer"></span>
+    <span class="upd" id="so-updated"></span>
+  </nav>
+
+  <h1 id="so-title">歌動画 <small id="so-count"></small></h1>
+  <p class="lead">推しの「歌ってみた」とオリジナル曲。ほかのチャンネルで公開されたコラボも入ります。<b>★ を付けた曲</b>は、<a href="../index.html">mobile-hub のトップ</a>を開いたときにランダムで流れます。歌枠は<a href="karaoke.html">カラオケ</a>へ。</p>
+
+  <div class="viewbar" id="so-viewbar">
+    <div class="seg" id="so-kind"><button data-v="">すべて</button><button data-v="fav">★ 好きな曲</button><button data-v="cover">歌ってみた</button><button data-v="original">オリジナル</button></div>
+    <input type="search" id="so-q" placeholder="曲名・歌っている人・チャンネルで探す" aria-label="曲名・歌っている人・チャンネルで探す">
+  </div>
+  <div class="livers" id="so-livers" aria-label="ライバー"></div>
+  <div class="bar" id="so-bar">
+    <div class="seg" id="so-collab"><button data-v="">すべて</button><button data-v="solo">ソロ</button><button data-v="collab">コラボ</button></div>
+    <select id="so-year" aria-label="年"><option value="">すべての年</option></select>
+    <select id="so-sort" aria-label="並べ替え"><option value="new">新しい順</option><option value="old">古い順</option></select>
+    <button class="curate" id="so-shuffle">🔀 この中からランダムに流す</button>
+    <button class="curate" id="so-curate" aria-pressed="false" title="歌動画でないものを外す">✎ 整理</button>
+    <span class="save" id="so-save"></span>
+    <span class="sum" id="so-sum"></span>
+  </div>
+  <section class="grid" id="so-list"></section>
+  <button class="curate more-btn" id="so-more" hidden>さらに表示</button>
+
+  <div class="foot" id="so-credits">
+    動画: 各チャンネルの YouTube（サムネイルは YouTube の画像を直接表示）。ほかのチャンネルの動画は<a href="https://wikiwiki.jp/nijisanji/" target="_blank" rel="noopener">にじさんじ Wiki</a>の各ライバーの歌動画の欄から集めています。
+    Shorts とメンバー限定の動画は入れていません。「〇〇年ごろ」は YouTube の「1年前」などの表示からのおおよそです。「歌ってみた」「オリジナル」は題名などから自動で分けているので、違うことがあります。
+  </div>
+</div>
+
+<script src="oshi-store.js?v=20261223a"></script>
+<script src="curation-store.js?v=20261223a"></script>
+<script src="../data/nijisanji-songs.js?v=20261223b"></script>
+<script src="../hub-player.js?v=20261223b"></script>
+<script>
+(function () {
+  var D = window.NIJISANJI_SONGS, S = window.OshiStore, P = window.HubPlayer, PAGE = 60;
+  var $ = function (i) { return document.getElementById(i); }, u = new URLSearchParams(location.search);
+  var st = { l: (u.get("l") || "").split(",").filter(Boolean), k: u.get("k") || "", co: u.get("co") || "", y: u.get("y") || "", q: u.get("q") || "", sort: u.get("sort") === "old" ? "old" : "new", shown: PAGE, edit: false };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fold(s) { return String(s || "").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
+  function name(sl) { var l = S.liver(sl); return l ? l.name : sl; }
+  function index() { D.songs.forEach(function (s) { s.f = fold([s.title, s.ch, s.livers.map(name).join(" ")].join(" ")); }); }
+  function pass(s, skip) {
+    if (!st.edit && P.isOff(s.id)) return false;
+    if (skip !== "l" && st.l.length && !st.l.some(function (x) { return s.livers.indexOf(x) >= 0; })) return false;
+    if (st.k === "fav" ? !P.isFav(s.id) : st.k && s.kind !== st.k) return false;
+    if (st.co && (st.co === "collab") !== !!s.collab) return false;
+    if (skip !== "y" && st.y && (s.date || "").slice(0, 4) !== st.y) return false;
+    return !st.q || fold(st.q).split(/\s+/).every(function (w) { return s.f.indexOf(w) >= 0; });
+  }
+  function dur(d) { return d ? Math.floor(d / 60) + ":" + ("0" + d % 60).slice(-2) : ""; }
+  function card(s) {
+    var on = P.isFav(s.id), off = P.isOff(s.id), n = P.now();
+    return '<article class="item' + (n && n.id === s.id ? " now" : "") + (off ? " off" : "") + '" data-id="' + s.id + '"><button type="button" class="thumb" data-a="play" aria-label="' + esc(s.title) + ' を流す"><img alt="" src="https://i.ytimg.com/vi/' + s.id + '/mqdefault.jpg"><span class="play">▶ 流す</span>' + (s.dur ? '<span class="du">' + dur(s.dur) + "</span>" : "") + '</button>' +
+      '<div class="tx"><a class="v t" href="https://www.youtube.com/watch?v=' + s.id + '" target="_blank" rel="noopener">' + esc(s.title) + '</a><div class="who">' + s.livers.map(function (x) { return "<span>" + esc(name(x)) + "</span>"; }).join("・") + (s.other && s.ch ? "<span>（" + esc(s.ch) + " で公開）</span>" : "") + "</div>" +
+      '<div class="s"><span>' + (s.date ? (s.about ? s.date.slice(0, 4) + "年ごろ" : s.date.replace(/-/g, "/")) : "日付不明") + '</span><span class="tg">' + (s.kind === "original" ? "オリジナル" : "歌ってみた") + "</span>" + (s.collab ? '<span class="tg co">コラボ</span>' : "") +
+      '<button type="button" class="fav" data-a="fav" aria-pressed="' + on + '">' + (on ? "★ 好き" : "☆ 好き") + "</button></div></div>" +
+      '<div class="ops"><button type="button" class="' + (off ? "yes" : "no") + '" data-a="off">' + (off ? "一覧に戻す" : "歌動画ではない") + "</button></div></article>";
+  }
+  var list = [];
+  function render() {
+    list = D.songs.filter(function (s) { return pass(s); });
+    list.sort(function (a, b) { var x = a.date || "", y = b.date || ""; return st.sort === "old" ? (x || "9").localeCompare(y || "9") : y.localeCompare(x); });
+    var c = {}, y = {};
+    D.targets.forEach(function (t) { c[t] = 0; });
+    D.songs.forEach(function (s) { if (pass(s, "l")) s.livers.forEach(function (x) { if (x in c) c[x]++; }); if (pass(s, "y") && s.date) y[s.date.slice(0, 4)] = (y[s.date.slice(0, 4)] || 0) + 1; });
+    $("so-livers").innerHTML = '<button class="all" data-l="" aria-pressed="' + !st.l.length + '">すべて</button>' + D.targets.filter(function (t) { return S.liver(t); }).sort(function (a, b) { return c[b] - c[a]; }).map(function (t) {
+      var l = S.liver(t);
+      return '<button data-l="' + esc(t) + '" aria-pressed="' + (st.l.indexOf(t) >= 0) + '" class="' + (c[t] ? "" : "zero") + '" style="--c:' + esc(l.color || "#444") + '">' + (l.face ? '<img src="' + esc(S.img(l.face, 64)) + '" alt="">' : "") + esc(l.name) + ' <span class="n">' + c[t] + "</span></button>";
+    }).join("");
+    if (st.y && !y[st.y]) y[st.y] = 0;
+    $("so-year").innerHTML = '<option value="">すべての年</option>' + Object.keys(y).sort().reverse().map(function (k) { return '<option value="' + k + '"' + (k === st.y ? " selected" : "") + ">" + k + "年（" + y[k] + "）</option>"; }).join("");
+    $("so-sort").value = st.sort;
+    [["so-kind", st.k], ["so-collab", st.co]].forEach(function (a) { [].forEach.call($(a[0]).children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === a[1])); }); });
+    $("so-list").innerHTML = list.slice(0, st.shown).map(card).join("") || '<p class="empty">' + (st.k === "fav" ? "条件に合う★の曲がありません。曲の「☆ 好き」を押すとここに入ります" : "条件に合う曲がありません") + "</p>";
+    $("so-more").hidden = list.length <= st.shown; $("so-more").textContent = "さらに表示（残り " + (list.length - st.shown) + " 曲）";
+    $("so-sum").textContent = list.length + " 曲"; $("so-shuffle").disabled = !list.length;
+    $("so-curate").setAttribute("aria-pressed", String(st.edit)); document.body.classList.toggle("is-curating", st.edit);
+    var q = new URLSearchParams(); if (st.l.length) q.set("l", st.l.join(",")); ["k", "co", "y", "q"].forEach(function (k) { if (st[k]) q.set(k, st[k]); }); if (st.sort === "old") q.set("sort", "old");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+  }
+  function mark() { var n = P.now(); [].forEach.call(document.querySelectorAll("#so-list .item"), function (e) { e.classList.toggle("now", !!n && e.dataset.id === n.id); }); }
+  function reset() { st.shown = PAGE; render(); }
+  $("so-livers").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (!b) return; var v = b.dataset.l, i = st.l.indexOf(v); if (!v) st.l = []; else if (i >= 0) st.l.splice(i, 1); else st.l.push(v); reset(); });
+  $("so-kind").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { st.k = b.dataset.v; reset(); } });
+  $("so-collab").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { st.co = b.dataset.v; reset(); } });
+  $("so-year").addEventListener("change", function () { st.y = this.value; reset(); });
+  $("so-sort").addEventListener("change", function () { st.sort = this.value; reset(); });
+  $("so-q").value = st.q; $("so-q").addEventListener("input", function () { st.q = this.value.trim(); reset(); });
+  $("so-more").addEventListener("click", function () { st.shown += PAGE; render(); });
+  $("so-curate").addEventListener("click", function () { st.edit = !st.edit; render(); });
+  $("so-shuffle").addEventListener("click", function () { if (list.length) { P.play(list[Math.floor(Math.random() * list.length)].id); mark(); } });
+  $("so-list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-a]"); if (!b) return; var id = b.closest(".item").dataset.id;
+    if (b.dataset.a === "play") { P.play(id); mark(); return; }
+    b.disabled = true; $("so-save").textContent = "保存中…"; $("so-save").className = "save";
+    (b.dataset.a === "fav" ? P.toggleFav(id) : P.toggleOff(id)).then(function (r) { $("so-save").textContent = r.where === "cloud" ? "保存しました" : "この端末にだけ保存しました"; })
+      .catch(function (x) { $("so-save").className = "save ng"; $("so-save").textContent = "保存できませんでした: " + x.message; b.disabled = false; });
+  });
+  P.onChange(render);
+  $("so-count").textContent = D.songs.length + " 曲"; $("so-updated").textContent = "更新 " + D.fetchedAt.slice(0, 16).replace("T", " ");
+  S.loadRoster(function () { index(); P.start({ auto: false }).then(render); });
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>

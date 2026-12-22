@@ -1,7 +1,7 @@
 /* mobile-hub トップの背景: にじさんじのユニットの集合写真をランダムに1枚（2026-12-23 ユーザー指示）
    画像の一覧 = data/nijisanji-unit-photos.js（scrape/14）＋画像集の「ユニット」タブで追加したもの − 外したもの（整理データ part=gallery の unitAdded / hidden）。
    先にユニットを等しい確率で選び、その中から1枚（枚数の多いユニットに偏らせない）。前回と同じ画像は避ける。
-   全員が見えるよう画像は切り取らない: PC はカードの右側、スマホは画面の上に出し、余白は同じ画像をぼかして埋める。
+   全員が見えるよう画像は切り取らない: PC は右上（右下にミニプレイヤー hub-player.js）、スマホは画面の上に出し、余白は同じ画像をぼかして埋める。
    画像が1枚も読めないときは何もしない（元の見た目のまま）。画像は配信元から直接表示する（保存・再配布はしない） */
 (function () {
   var P = window.NIJISANJI_UNIT_PHOTOS, C = window.NijiCuration, LAST = "hub-bg-last";
@@ -23,12 +23,15 @@
     ".has-bg .badge{background:#33333e;color:#ccc}",
     "#hub-bg-cap{display:none}",
     ".has-bg #hub-bg-cap{display:flex;gap:8px;align-items:center;font-size:.76rem;color:#e4e4ee;text-shadow:0 1px 4px #000}",
-    "#hub-bg-cap a{color:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    "#hub-bg-cap .tx{min-width:0}#hub-bg-cap .tx>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    "#hub-bg-cap a{color:inherit}#hub-bg-cap .wh{font-size:.72rem;color:#c9c9d6}#hub-bg-cap .wh a{margin-left:8px}",
     "#hub-bg-cap button{flex:none;font:inherit;color:#fff;background:rgba(20,20,30,.7);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;cursor:pointer}",
     /* スマホ・縦長: 画像は上に固定、その下から中身が始まる（スクロールするとカードが画像の上に重なる） */
     "@media (max-width:999px){#hub-bg img{top:0;left:0;width:100%;height:min(56.25vw,46vh);object-position:top}.has-bg body{padding-top:calc(min(56.25vw,46vh) + 10px)}#hub-bg-cap{margin-bottom:14px}}",
     /* PC: カードは左、画像は右側いっぱい */
-    "@media (min-width:1000px){#hub-bg img{left:540px;top:24px;width:calc(100% - 564px);height:calc(100% - 88px)}.has-bg .grid{margin:0;width:480px}#hub-bg-cap{position:fixed;right:24px;bottom:20px;max-width:calc(100% - 564px)}}"
+    "@media (min-width:1000px){#hub-bg img{left:540px;top:24px;width:calc(100% - 564px);height:calc(100% - 100px);object-position:right top}.has-player #hub-bg img{height:calc(100% - 330px);min-height:300px}.has-bg .grid{margin:0;width:480px}#hub-bg-cap{position:fixed;left:540px;bottom:24px;max-width:calc(100% - 920px)}}",
+    /* 幅が狭い PC: 説明は写真とミニプレイヤーの間に1行で */
+    "@media (min-width:1000px) and (max-width:1239px){#hub-bg-cap{left:auto;right:24px;max-width:calc(100% - 564px)}.has-player #hub-bg-cap{bottom:286px}.has-player #hub-bg img{height:calc(100% - 370px)}}"
   ].join("\n");
   document.head.appendChild(css);
 
@@ -36,8 +39,8 @@
   var blur = document.createElement("i"), im = document.createElement("img"); im.referrerPolicy = "no-referrer"; im.alt = "";
   bg.appendChild(blur); bg.appendChild(im);
   var cap = document.createElement("div"); cap.id = "hub-bg-cap";
-  var link = document.createElement("a"), next = document.createElement("button"); next.type = "button"; next.textContent = "🔀 別の写真";
-  cap.appendChild(next); cap.appendChild(link);
+  var tx = document.createElement("div"), link = document.createElement("a"), wh = document.createElement("span"), next = document.createElement("button"); next.type = "button"; next.textContent = "🔀 別の写真";
+  tx.className = "tx"; wh.className = "wh"; link.target = "_blank"; link.rel = "noopener"; tx.appendChild(link); tx.appendChild(wh); cap.appendChild(next); cap.appendChild(tx);
   document.body.insertBefore(bg, document.body.firstChild);
   document.body.insertBefore(cap, bg.nextSibling);
 
@@ -61,8 +64,11 @@
     probe.onerror = function () { show(tries - 1); };
     probe.onload = function () {
       im.src = p.photo.url; blur.style.backgroundImage = 'url("' + p.photo.url.replace(/["\\]/g, "") + '")';
-      link.href = "nijisanji/gallery.html?tab=unit&q=" + encodeURIComponent(p.unit);
-      link.textContent = p.unit + (p.photo.title ? "｜" + p.photo.title : "");
+      // 1行目 = 元のイベント・配信（リンク）、2行目 = 時期と画像集（2026-12-23 ユーザー指示）
+      var x = p.photo, vid = (x.url.match(/\/vi\/([\w-]{11})/) || [])[1], g = "nijisanji/gallery.html?tab=unit&q=" + encodeURIComponent(p.unit);
+      link.href = x.link || (vid ? "https://www.youtube.com/watch?v=" + vid : g);
+      link.textContent = p.unit + "｜" + (x.event || x.title || "追加した写真") + " ↗"; link.title = link.textContent;
+      wh.textContent = x.when || ""; var ga = document.createElement("a"); ga.href = g; ga.textContent = "画像集"; if (!x.when) ga.style.margin = "0"; wh.appendChild(ga);
       document.documentElement.classList.add("has-bg"); next.disabled = false;
       try { localStorage.setItem(LAST, p.photo.url); } catch (e) { /* 無視 */ }
     };

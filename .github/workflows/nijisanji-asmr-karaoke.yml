@@ -45,11 +45,21 @@ jobs:
           --out-dir data
           --cache _updater/cache
           --max-exact 0
+      - name: 歌動画（songs.html・トップのミニプレイヤー）を集める。失敗したら前回のデータを使う（2026-12-23）
+        continue-on-error: true
+        timeout-minutes: 60
+        run: >-
+          python _updater/15_fetch_songs.py
+          --roster data/nijisanji-roster.js
+          --pages data/wikiwiki-pages.js
+          --out-dir data
+          --cache _updater/cache
+          --max-meta 0
       - name: commit と push（データだけ）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nijisanji-asmr.js data/nijisanji-karaoke.js _updater/cache/video-times.json _updater/cache/nijisanji-channels.json _updater/cache/wiki-videos.json
+          git add data/nijisanji-asmr.js data/nijisanji-karaoke.js _updater/cache/video-times.json _updater/cache/nijisanji-channels.json _updater/cache/wiki-videos.json data/nijisanji-songs.js _updater/cache/song-channels.json _updater/cache/wiki-songs.json _updater/cache/song-meta.json _updater/cache/song-approx.json
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -q -m "nijisanji: ASMR・カラオケを自動更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do
