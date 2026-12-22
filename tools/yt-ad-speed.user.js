@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         My Blocker（iPad 版・YouTube 広告の早送り）
 // @namespace    mobile-hub
-// @version      0.2.0
+// @version      0.2.1
 // @description  YouTube の広告をミュート＋倍速で早送りし、広告中は動きのない覆い（直前の画面かサムネイル）を重ねる。他サイトの埋め込みプレーヤーにも効く
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
@@ -36,12 +36,17 @@
   // 終端手前へシークしても広告が終わらない（位置が進まない）とき、この時間後に「終端の1秒手前へシークして再生」をもう1回だけ試す（0.2.0〜）
   var SEEK2_AFTER_MS = 2500;
   var SEEK2_MARGIN_S = 1.0;
+  // 0.2.1〜: 広告が一時停止のまま進まないときは、ミュートした上で play() を促す（iPad の実ログ 2026-12-23: ミニプレーヤーの1回目のポッドで
+  // 広告の video が paused=1 のまま 28 秒。倍速もシークも、再生されていなければ広告は終わらない。2本目で play() したら0.5秒で終わった）
+  var PLAY_KICK_MS = 800;   // この間隔で再試行
+  var PLAY_KICK_MAX = 8;    // 1本の広告で最大何回
+  var DUR_EPS_S = 0.5;      // 長さがこれ未満しか変わらなければ同じ広告（WebKit はシーク後に長さが少し変わり、別の広告と誤判定して止まっていた）
   // 観測ログ（0.2.0〜、利用者の指示「モバイルでスキップに10秒以上かかる。状況を観測して改善」）: 広告ポッド1つごとに、
   // 倍率を受け付けたか・実効倍率・シークした時刻と前後の位置・終わった時刻を、自分の Worker（/mb-ios-log）へ送る。
   // 送るのは広告の動きだけ（動画ID・ページの種類・端末の UA）。ページあたり最大 LOG_MAX 件
   var LOG_URL = 'https://anime-favorites-sync.kazitayoshiki.workers.dev/mb-ios-log';
   var LOG_MAX = 12;
-  var VERSION = '0.2.0';
+  var VERSION = '0.2.1';
   var CAP_EVERY_TICKS = 3; // 本編の画面を写し取る間隔（≒0.9秒。iPad の負担を抑える）
   var CAP_MAX_W = 960;
 
@@ -120,11 +125,11 @@
     var t = v.currentTime, dur = v.duration;
     // ポッド内で次の広告に替わった（長さが変わった／先頭へ巻き戻った）ら計り直す
     // 長さが分かっていない間（NaN）は NaN !== NaN になるので、「分からない→分からない」は同じ広告とみなす。分からない→分かった も同じ広告
-    var durChanged = fast && !(dur === fast.dur || (isNaN(dur) && isNaN(fast.dur)) || isNaN(fast.dur));
+    var durChanged = fast && !(dur === fast.dur || (isNaN(dur) && isNaN(fast.dur)) || isNaN(fast.dur) || (isFinite(dur) && Math.abs(dur - fast.dur) < DUR_EPS_S));
     if (fast && isNaN(fast.dur) && isFinite(dur)) fast.dur = dur;
     if (!fast || durChanged || t < fast.lastT - 1) {
       if (fast && fast.ad) fast.ad.end = now - ep.at;
-      fast = { at: now, dur: dur, lastT: t, lastTAt: now, seeked: false, seek2: false, rateIdx: fast ? fast.rateIdx : 0, t0: null, t0At: 0 };
+      fast = { at: now, dur: dur, lastT: t, lastTAt: now, seeked: false, seek2: false, endKick: false, playAt: 0, playN: 0, rateIdx: fast ? fast.rateIdx : 0, t0: null, t0At: 0 };
       if (ep && ep.ads.length < 8) { fast.ad = { at: now - ep.at, dur: isFinite(dur) ? +dur.toFixed(1) : null, seek: [] }; ep.ads.push(fast.ad); }
     }
     if (fast.ad && fast.ad.dur === null && isFinite(dur)) fast.ad.dur = +dur.toFixed(1);
@@ -134,6 +139,27 @@
     setRate(v, fast);
     if (fast.ad && fast.ad.rate == null) fast.ad.rate = v.playbackRate;
     if (t !== fast.lastT) { fast.lastT = t; fast.lastTAt = now; }
+    // 一時停止のままなら再生を促す（ミュート済みなので Safari の自動再生の制限に掛からない）
+    if (v.paused && v.readyState >= 2 && fast.playN < PLAY_KICK_MAX && now - fast.playAt > PLAY_KICK_MS) {
+      fast.playAt = now; fast.playN++;
+      var rec = fast.ad && fast.ad.play !== undefined ? fast.ad.play : (fast.ad ? (fast.ad.play = []) : null);
+      var entry = rec && rec.length < 8 ? { at: now - ep.at, t: +t.toFixed(2) } : null;
+      if (entry) rec.push(entry);
+      try {
+        var pp = v.play();
+        if (pp && pp.then) pp.then(function () { if (entry) entry.ok = 1; }, function (e) { if (entry) entry.err = String(e && e.name || e).slice(0, 40); });
+      } catch (e) { if (entry) entry.err = String(e && e.name || e).slice(0, 40); }
+      log('ad paused -> play() #' + fast.playN + ' (t=' + t.toFixed(1) + ')');
+    }
+    // 終端の手前で止まった（シーク済み・未シークに関わらず）→ 終端1秒手前へ戻して再生を促す（1回だけ）
+    if (!fast.endKick && isFinite(dur) && dur > 1 && t >= dur - SEEK_MARGIN_S - 0.2 && now - fast.lastTAt > 1500) {
+      fast.endKick = true;
+      try { v.currentTime = Math.max(0, dur - SEEK2_MARGIN_S); } catch (_) {}
+      try { var pk = v.play(); if (pk && pk.catch) pk.catch(function () {}); } catch (_) {}
+      if (fast.ad) fast.ad.seek.push({ at: now - ep.at, why: 'endkick', from: +t.toFixed(2), to: +(dur - SEEK2_MARGIN_S).toFixed(2), paused: v.paused ? 1 : 0, rs: v.readyState });
+      log('stuck at end -> endkick (t=' + t.toFixed(1) + '/' + dur.toFixed(1) + ')');
+      return;
+    }
     // 2段目: 終端手前へシークしたのに位置が進まないまま広告が終わらない → 終端の1秒手前へシークして再生を促す（1回だけ）
     if (fast.seeked && !fast.seek2 && isFinite(dur) && now - fast.seekedAt > SEEK2_AFTER_MS && now - fast.lastTAt > SEEK2_AFTER_MS - 500) {
       fast.seek2 = true;
