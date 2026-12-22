@@ -9,6 +9,7 @@
   ユニットのメンバー全員の YouTube 配信・動画を1ページにまとめ、ゲームはシリーズ（ゲーム名）ごと、それ以外は雑談・歌枠などの種類ごとにまとめて表示する。
   データ: ../data/nijisanji-activity.js（scrape/04。yt-dlp の配信・動画一覧＋RSS。日付は直近15件以外は日単位の概算）
   分類はこのページの classify()（タイトルの【】等から判定。表記ゆれは GAME_ALIASES で吸収）。規則を直してもデータの取り直しは不要。
+  最初に選ばれるユニットは、?unit= が無ければ開くたびにランダム（2026-12-23）
   URL: activity.html?unit=Idios ／ activity.html?unit=推しライバー ／ &days=14&view=series|timeline&m=<slug>
   2026-12-21: データは GitHub Actions が30分ごとに更新（「今すぐ更新」ボタンで即時起動）。分類規則は classify.js に切り出し、
   「整理」モードで手直し（シリーズ名の統合・種類の変更・非表示・まとめ記事への追加）ができる。手直しは curation-store.js でクラウドに保存。
@@ -279,7 +280,11 @@
 
   function render() {
     var groups = groupsList();
-    var g = groups.filter(function (x) { return x.key === state.unit; })[0] || groups[0];
+    var g = groups.filter(function (x) { return x.key === state.unit; })[0];
+    if (!g) {  // URL で指定が無いとき（開いた直後）は推しユニットからランダムに選ぶ（2026-12-23 ユーザー指示）
+      var us = groups.filter(function (x) { return x.key !== "推しライバー"; });
+      g = us[Math.floor(Math.random() * us.length)] || groups[0];
+    }
     if (!g) { $("act-body").innerHTML = '<div class="empty">推しが選ばれていません。<a href="edit.html">推しを編集</a></div>'; return; }
     state.unit = g.key;
     $("act-units").innerHTML = groups.map(function (x) {

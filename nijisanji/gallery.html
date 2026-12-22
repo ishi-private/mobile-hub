@@ -14,7 +14,8 @@
     公式番組 = ../data/nijisanji-programs.js（scrape/10。公式サイトの番組一覧と各番組の動画一覧・判定キーワード）。キーワードの追加は整理データ programKeys {番組ID: [語]}
     コラボ画像 = 整理データ collabs [{id, name, keys: [語], url, addedAt}]。タイトルにキーワードが入っていればその画像
   画像は公式の配信元（images.microcms-assets.io・i.ytimg.com）や追加した URL を直接表示（ホットリンク）。ダウンロード・再配布はしない。
-  URL: gallery.html?all=1（全員）&l=slug（1人だけ）&q=…&tab=sp（番組・コラボ）
+  ユニット（2026-12-23 追加）: ユニットの集合写真 = ../data/nijisanji-unit-photos.js（scrape/14）＋整理データ unitAdded {ユニット名: [{url, addedAt}]} − hidden。mobile-hub トップの背景（hub-bg.js）が使う
+  URL: gallery.html?all=1（全員）&l=slug（1人だけ）&q=…&tab=sp（番組・コラボ）&tab=unit（ユニット）
 -->
 <style>
   :root { color-scheme: dark; --bg: #0d0e1a; --ink: #f2f2f7; --sub: #a9abc4; --line: rgba(255,255,255,0.1); }
@@ -80,6 +81,11 @@
   @media (max-width: 560px) { .liver .en { display: none; } .im a.v { height: 180px; } .im img.sq { width: 180px; } .im img { max-width: 200px; } }
   .liver .cnt { white-space: nowrap; }
   .im img.wide { max-width: 420px; }
+  .imgs.wrapimg { flex-wrap: wrap; overflow: visible; }
+  .imgs.wrapimg .im { max-width: 100%; }
+  .imgs.wrapimg .im .lb { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .liver .cnt a { margin-left: 8px; }
+  @media (max-width: 560px) { .imgs.wrapimg .im a.v { height: auto; } .imgs.wrapimg .im img.wide { width: 100%; max-width: 100%; height: auto; } }
   .keys { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 14px 12px; font-size: 0.74rem; color: var(--sub); }
   .key { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid var(--line); color: var(--ink); }
   .key.mine { border-color: rgba(124,140,255,0.6); }
@@ -112,10 +118,11 @@
   <h1>画像集 <small id="g-count"></small></h1>
   <p class="lead">ライバーごとの画像。公式サイトの顔・全身に、自分で画像を追加したり、使わない画像を外したりできます（「✎ 編集」）。<br>
     YouTube の広告スキップ中の覆い（My Blocker）には、動画に出ているライバーの画像を<b>ここに出ている画像からランダムに1枚</b>表示します（拡張への反映は最大6時間後）。<br>
+    「ユニット」はユニットの集合写真で、<a href="../index.html">mobile-hub のトップ</a>の背景にランダムで1枚出ます。<br>
     「番組・コラボ」では、公式番組の動画で出す番組の画像と、大人数コラボで出す画像（キーワードで当てる）を管理します。</p>
 
   <div class="bar">
-    <div class="seg" id="g-tab"><button data-v="livers">ライバー</button><button data-v="sp">番組・コラボ</button></div>
+    <div class="seg" id="g-tab"><button data-v="livers">ライバー</button><button data-v="unit">ユニット</button><button data-v="sp">番組・コラボ</button></div>
     <div class="seg" id="g-scope"><button data-v="oshi">推し</button><button data-v="all">全員</button></div>
     <input type="search" id="g-q" placeholder="名前で絞り込み">
     <button class="btn" id="g-edit" aria-pressed="false">✎ 編集</button>
@@ -135,6 +142,7 @@
 <script src="oshi-store.js?v=20261222b"></script>
 <script src="curation-store.js?v=20261222f"></script>
 <script src="../data/nijisanji-programs.js?v=20261222a"></script>
+<script src="../data/nijisanji-unit-photos.js?v=20261223a"></script>
 <script>
 (function () {
   var S = window.OshiStore, C = window.NijiCuration;
@@ -142,7 +150,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var LABEL = { head: "顔", cropped: "上半身", fullbody: "全身" };
   var params = new URLSearchParams(location.search);
-  var st = { tab: params.get("tab") === "sp" ? "sp" : "livers", scope: params.get("all") === "1" ? "all" : "oshi", q: params.get("q") || "", only: params.get("l") || "", shown: 40 };
+  var st = { tab: ["sp", "unit"].indexOf(params.get("tab")) >= 0 ? params.get("tab") : "livers", scope: params.get("all") === "1" ? "all" : "oshi", q: params.get("q") || "", only: params.get("l") || "", shown: 40 };
   var PG = window.NIJISANJI_PROGRAMS || { channels: [], programs: [] };
   var G = null, oshi = null, cur = { data: {}, rev: "" };
 
@@ -238,13 +246,39 @@
     $("g-sum").textContent = "番組" + progs.length + "・コラボ画像" + collabs.length;
     $("g-count").textContent = "番組・コラボ";
   }
+  // ── ユニット（集合写真）──
+  var UP = window.NIJISANJI_UNIT_PHOTOS || { units: {} };
+  function unitImages(name) {
+    var d = data(), seen = {};
+    return (UP.units[name] || []).concat(((d.unitAdded || {})[name] || []).map(function (a) { return { url: a.url, title: "追加", mine: true }; })).filter(function (x) {
+      if (!x.url || seen[x.url]) return false; seen[x.url] = 1; x.off = !!d.hidden[x.url]; return true;
+    });
+  }
+  function renderUnits() {
+    var q = st.q.trim().toLowerCase(), names = (oshi.units || []).slice(), total = 0;
+    Object.keys(UP.units).concat(Object.keys(data().unitAdded || {})).forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); });
+    names = names.filter(function (n) { var u = S.unit(n); return !q || (n + " " + ((u && u.reading) || "") + " " + ((u && u.members) || []).join(" ")).toLowerCase().indexOf(q) >= 0; });
+    $("g-list").innerHTML = names.map(function (n) {
+      var u = S.unit(n) || {}, ims = unitImages(n), on = ims.filter(function (x) { return !x.off; }).length; total += on;
+      return '<article class="liver" style="--c:#7c8cff" data-unit="' + esc(n) + '"><header><span class="dot"></span><span class="nm">' + esc(n) + '</span><span class="en">' + esc(u.reading || "") + "</span>" +
+        '<span class="cnt">' + on + "枚" + (on < ims.length ? "（外し中 " + (ims.length - on) + "）" : "") + (u.wiki ? '<a href="' + esc(S.wikiUrl(u.wiki)) + '" target="_blank" rel="noopener">Wiki ↗</a>' : "") + '</span></header><div class="imgs wrapimg">' +
+        (ims.length ? "" : '<span class="empty" style="padding:8px 12px">集合写真がありません。「✎ 編集」から追加できます</span>') +
+        ims.map(function (x) {
+          return '<div class="im' + (x.off ? " off" : "") + '" data-url="' + esc(x.url) + '"><a class="v" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><img class="wide" loading="lazy" referrerpolicy="no-referrer" alt="' + esc(n + " " + (x.title || "集合写真")) + '"' +
+            (x.w ? ' width="' + x.w + '" height="' + x.h + '"' : "") + ' src="' + esc(thumb(x.url).replace("name=large", "name=small")) + '"></a><span class="lb" title="' + esc(x.title) + '">' + esc(x.title || "集合写真") + "</span>" +
+            '<div class="ops"><button data-op="toggle">' + (x.off ? "戻す" : "外す") + "</button>" + (x.mine ? '<button data-op="delunit">削除</button>' : "") + "</div></div>";
+        }).join("") + '</div><form class="add" data-kind="unit"><input type="url" placeholder="集合写真の URL（https://…）を貼って追加" required><button class="btn" type="submit">＋ 追加</button></form></article>';
+    }).join("") || '<div class="empty">該当するユニットがありません</div>';
+    $("g-sum").textContent = names.length + "ユニット・" + total + "枚";
+    $("g-count").textContent = "ユニット";
+  }
   function splitKeys(v) { return String(v || "").split(/[、,，\n]/).map(function (k) { return k.trim(); }).filter(function (k) { return k.length >= 3; }); }
 
   function render() {
     [].forEach.call($("g-tab").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === st.tab)); });
-    $("g-scope").style.display = st.tab === "sp" ? "none" : "";
-    $("g-q").placeholder = st.tab === "sp" ? "番組名・キーワードで絞り込み" : "名前で絞り込み";
-    if (st.tab === "sp") { renderSpecial(); bindImgErrors(); syncUrl(); return; }
+    $("g-scope").style.display = st.tab === "livers" ? "" : "none";
+    $("g-q").placeholder = st.tab === "sp" ? "番組名・キーワードで絞り込み" : st.tab === "unit" ? "ユニット名・メンバーで絞り込み" : "名前で絞り込み";
+    if (st.tab !== "livers") { (st.tab === "sp" ? renderSpecial : renderUnits)(); bindImgErrors(); syncUrl(); return; }
     var q = st.q.trim().toLowerCase();
     var list = order().filter(function (l) { return !q || (l.name + " " + (l.enName || "") + " " + l.slug).toLowerCase().indexOf(q) >= 0; });
     var html = list.slice(0, st.shown).map(card).join("");
@@ -264,7 +298,7 @@
   function syncUrl() {
     var u = new URL(location.href);
     ["all", "q", "l", "tab"].forEach(function (k) { u.searchParams.delete(k); });
-    if (st.tab === "sp") u.searchParams.set("tab", "sp");
+    if (st.tab !== "livers") u.searchParams.set("tab", st.tab);
     else if (st.scope === "all") u.searchParams.set("all", "1");
     if (st.q) u.searchParams.set("q", st.q);
     if (st.only) u.searchParams.set("l", st.only);
@@ -295,6 +329,15 @@
     if (b.dataset.op === "delcollab") {
       var cid = b.closest(".liver").dataset.cid, curl = b.closest(".im").dataset.url;
       saving(function (d) { d.collabs = (d.collabs || []).filter(function (c) { return c.id !== cid; }); if (d.hidden) delete d.hidden[curl]; }, "削除しました");
+      return;
+    }
+    if (b.dataset.op === "delunit") {
+      var un = b.closest(".liver").dataset.unit, uurl = b.closest(".im").dataset.url;
+      saving(function (d) {
+        d.unitAdded = d.unitAdded || {}; d.unitAdded[un] = (d.unitAdded[un] || []).filter(function (a) { return a.url !== uurl; });
+        if (!d.unitAdded[un].length) delete d.unitAdded[un];
+        if (d.hidden) delete d.hidden[uurl];
+      }, "削除しました");
       return;
     }
     var url = b.closest(".im").dataset.url, slug = b.closest(".liver").dataset.slug;
@@ -331,6 +374,14 @@
     }
     var inp = form.querySelector("input"), url = inp.value.trim(), slug = form.closest(".liver").dataset.slug;
     if (!/^https:\/\/[^\s"'<>]+$/.test(url)) { $("g-save").className = "save err"; $("g-save").textContent = "https:// で始まる画像の URL を入れてください"; return; }
+    if (fk === "unit") {
+      var uname = form.closest(".liver").dataset.unit;
+      if (unitImages(uname).some(function (x) { return x.url === url; })) { $("g-save").className = "save err"; $("g-save").textContent = "この画像はもう入っています"; return; }
+      probeImage(url, function () {
+        saving(function (d) { d.unitAdded = d.unitAdded || {}; (d.unitAdded[uname] = d.unitAdded[uname] || []).push({ url: url, addedAt: new Date().toISOString() }); }, "追加しました");
+      });
+      return;
+    }
     if (images(slug).some(function (x) { return x.url === url; })) { $("g-save").className = "save err"; $("g-save").textContent = "この画像はもう入っています"; return; }
     probeImage(url, function () {
       saving(function (d) {
@@ -347,7 +398,7 @@
     probe.onerror = function () { $("g-save").className = "save err"; $("g-save").textContent = "画像を読み込めませんでした（画像そのものの URL か確認してください）"; };
     probe.src = url;
   }
-  $("g-tab").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.tab = b.dataset.v; st.shown = 40; render(); });
+  $("g-tab").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (st.tab !== b.dataset.v) { st.q = ""; $("g-q").value = ""; } st.tab = b.dataset.v; st.shown = 40; render(); });
   $("g-scope").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.scope = b.dataset.v; st.only = ""; st.shown = 40; render(); });
   var qt; $("g-q").value = st.q;
   $("g-q").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { st.q = $("g-q").value; st.shown = 40; render(); }, 200); });
