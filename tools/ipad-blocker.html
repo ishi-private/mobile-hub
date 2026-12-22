@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPad で YouTube の広告を早送りする</title>
+<style>
+  body { margin: 0; background: #14161c; color: #e8e8ea; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.7; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  .lead { color: #a9adb8; font-size: 14px; margin: 0 0 22px; }
+  ol { padding-left: 1.4em; }
+  li { margin: 0 0 14px; }
+  li b { color: #fff; }
+  .btn { display: inline-block; margin: 6px 0; padding: 12px 18px; border-radius: 10px; background: linear-gradient(90deg, #ff7aa8, #ffb36b); color: #1a1a1a; font-weight: 700; text-decoration: none; }
+  .note { background: #1e2129; border: 1px solid #2c303b; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #c9ccd4; }
+  .note p { margin: 0 0 6px; }
+  code { background: #262a34; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  small { color: #8f94a0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>iPad で YouTube の広告を早送りする</h1>
+  <p class="lead">PC の My Blocker と同じく、広告をミュートして早送りし、広告の間は動きのない画面（直前の場面かサムネイル）で隠します。カラオケ・ASMR ページのミニプレーヤーにも効きます。</p>
+
+  <ol>
+    <li><b>App Store で「Userscripts」を入れる</b>（無料）<br>
+      <a class="btn" href="https://apps.apple.com/app/id1463298887">App Store で開く</a></li>
+    <li><b>Userscripts アプリを開き、スクリプトを置くフォルダを決める</b><br>
+      <small>フォルダを選ぶボタン（Set Userscripts Directory など）から、「このiPad内」の好きなフォルダを選びます。</small></li>
+    <li><b>Safari で Userscripts をオンにする</b><br>
+      設定 → アプリ → Safari → 機能拡張 → Userscripts をオンにし、「その他のWebサイト」を<b>許可</b>にします。<br>
+      <small>サイトごとに許可する場合は、少なくとも <code>www.youtube.com</code> を許可してください（ミニプレーヤーの中身は YouTube のページです）。</small></li>
+    <li><b>スクリプトを入れる</b>: この iPad の Safari で下のボタンを開き、アドレスバーの機能拡張ボタン（<span aria-hidden="true">🧩</span>）→ Userscripts →「Install」を押します。<br>
+      <a class="btn" href="yt-ad-speed.user.js">スクリプトを開く</a><br>
+      <small>「Install」が出ないときは、ボタンを長押しして「リンク先のファイルをダウンロード」し、ファイル App で手順2のフォルダへ移します。</small></li>
+    <li><b>確かめる</b>: カラオケページで曲を再生し、広告の間に「⏩ 広告を早送り中…」が出れば動いています。</li>
+  </ol>
+
+  <div class="note">
+    <p><b>PC 版との違い</b></p>
+    <p>・スキップボタンは押しません（iPad の Safari では、YouTube が受け付ける本物のクリックを送れないため）。代わりに早送りし、早送りが効かないときは広告の終わり近くまで進めます。</p>
+    <p>・ライバー画像は出ません（直前の場面かサムネイルと文字だけ）。</p>
+    <p>・スクリプトの更新は Userscripts アプリの更新確認で受け取れます。</p>
+  </div>
+</main>
+<script src="/mobile-hub/hub-header.js"></script>
+</body>
+</html>
