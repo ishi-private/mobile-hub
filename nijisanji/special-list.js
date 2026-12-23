@@ -226,13 +226,17 @@
     }
     // 画面下の小さなプレーヤー（YouTube の公式の埋め込み。元の配信の再生として数えられる）
     // 再生位置の記録（2026-12-23）: YouTube の IFrame API で、再生中は15秒ごと・一時停止・終了・閉じるときに NijiWatch へ記録する
+    // 曲のミニプレイヤー（mini-player.js）がページを重ねて開いているときは、親ページに置く（My Blocker の広告スキップは最上位ページ直下の埋め込みだけが対象）
+    var SL = window.SongLoop, PW = (SL && SL.host) || window, PD = PW.document;
+    function $p(id) { return PD.getElementById(id); }
+    function spClose() { plStop(); var p = $p("sp-player"); if (p) p.remove(); document.body.classList.remove("has-player"); if (window.SongLoop) window.SongLoop.hush(false); }
     var ytApiP = null, pl = null;  // pl = { id, player, timer, lastAt }
     function ytApi() {
       if (!ytApiP) ytApiP = new Promise(function (ok) {
-        if (window.YT && window.YT.Player) return ok();
-        var prev = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = function () { if (prev) try { prev(); } catch (e) {} ok(); };
-        loadScript("https://www.youtube.com/iframe_api");
+        if (PW.YT && PW.YT.Player) return ok();
+        var prev = PW.onYouTubeIframeAPIReady;
+        PW.onYouTubeIframeAPIReady = function () { if (prev) try { prev(); } catch (e) {} ok(); };
+        var sc = PD.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; PD.head.appendChild(sc);
       });
       return ytApiP;
     }
@@ -251,10 +255,16 @@
     }
     function plStop() { if (!pl) return; plRecord(true); clearInterval(pl.timer); if (W) W.flush(false); pl = null; }
     function play(id, t, name) {
-      plStop();
-      var p = $("sp-player");
-      if (!p) { p = document.createElement("div"); p.id = "sp-player"; document.body.appendChild(p);
-        p.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) { plStop(); p.remove(); document.body.classList.remove("has-player"); } }); }
+      plStop(); SL = window.SongLoop; PW = (SL && SL.host) || window; PD = PW.document; if (SL) SL.hush(true);
+      var p = $p("sp-player");
+      if (!p) { p = PD.createElement("div"); p.id = "sp-player"; PD.body.appendChild(p);
+        if (PD !== document) {  // 見た目（このページの CSS の #sp-player の部分と色）を親へ写す
+          var cs = getComputedStyle(document.documentElement), st2 = PD.createElement("style"), out = "";
+          Array.prototype.forEach.call(document.styleSheets, function (h) { try { Array.prototype.forEach.call(h.cssRules, function (r) { if (r.selectorText && r.selectorText.indexOf("#sp-player") >= 0) out += r.cssText; }); } catch (e) { /* ほかのサイトの CSS */ } });
+          st2.textContent = out + "#sp-player{z-index:960!important;font-family:sans-serif}"; p.stEl = st2; PD.head.appendChild(st2);
+          ["--line", "--ink", "--accent2"].forEach(function (k) { p.style.setProperty(k, cs.getPropertyValue(k)); }); p.style.color = cs.getPropertyValue("--ink");
+        }
+        p.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) spClose(); }); }
       var head = '<div class="ph"><span>' + esc(name) + '</span><a href="' + yt(id) + "&t=" + t + 's" target="_blank" rel="noopener">YouTube で開く ↗</a><button data-close="1" aria-label="閉じる">✕</button></div>';
       var plain = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + "?start=" + t + '&autoplay=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="プレーヤー"></iframe>';
       document.body.classList.add("has-player");
@@ -263,11 +273,11 @@
       // IFrame API にプレーヤーを作らせる（作り済みの iframe に後から繋ぐと、開始位置が効かず再生位置も取れなかった）
       p.innerHTML = head + '<div id="sp-player-frame" class="frame"></div>';
       var me = pl = { id: id, player: null, timer: 0, lastAt: Date.now(), start: t, seeked: false };
-      var fallback = setTimeout(function () { if (pl === me && !me.player) { pl = null; var f = $("sp-player-frame"); if (f) f.outerHTML = plain; } }, 6000);
+      var fallback = setTimeout(function () { if (pl === me && !me.player) { pl = null; var f = $p("sp-player-frame"); if (f) f.outerHTML = plain; } }, 6000);
       ytApi().then(function () {
-        if (pl !== me || !$("sp-player-frame")) return;
+        if (pl !== me || !$p("sp-player-frame")) return;
         clearTimeout(fallback);
-        me.player = new window.YT.Player("sp-player-frame", {
+        me.player = new PW.YT.Player("sp-player-frame", {
           videoId: id, host: "https://www.youtube.com",
           playerVars: { start: t, autoplay: 1, playsinline: 1, rel: 0 },
           events: {
@@ -393,7 +403,7 @@
       e.preventDefault(); play(a.dataset.play, +a.dataset.t, a.dataset.n);
     });
     if ($("sp-watch")) $("sp-watch").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; st.w = b.dataset.v; setSeg("sp-watch", st.w); upd(); });
-    window.addEventListener("pagehide", plStop);
+    window.addEventListener("pagehide", spClose); window.addEventListener("sd-leave", spClose);
     $("sp-curate").addEventListener("click", function () { curating = !curating; this.setAttribute("aria-pressed", String(curating)); document.body.classList.toggle("is-curating", curating); });
     $("sp-list").addEventListener("click", function (e) {
       var b = e.target.closest("button[data-act]"); if (!b) return; e.preventDefault();

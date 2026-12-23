@@ -8,7 +8,7 @@
   推しの歌動画（歌ってみた・オリジナル曲）のまとめ（2026-12-23 ユーザー指示。歌枠は karaoke.html）。
   データ: ../data/nijisanji-songs.js（scrape/15。本人のチャンネルの動画＋Wiki の歌動画の欄＝ほかのチャンネルで公開されたコラボも入る）
   ★（好きな曲）は mobile-hub トップで流れる曲。整理データ part=gallery の songFav・songOff。再生と★の保存は ../hub-player.js
-  上の「推しの歌エンドレス」（横に送るランダム再生。song-loop.js。2026-12-23 ユーザー指示）は「七瀬さんの話エンドレス」https://endless-7.netlify.app/ の配色・配置・動きを手本にした。
+  上の「推しの歌エンドレス」（横に送るランダム再生。mini-player.js。2026-12-23 ユーザー指示）は「七瀬さんの話エンドレス」https://endless-7.netlify.app/ の配色・配置・動きを手本にした。
   ロゴ・イラストは転用せず、図形は自作、人物はにじさんじ公式サイトの画像。下は情報ソース一覧、その下の「一覧から探す」が従来の歌動画の一覧。
   URL（一覧の絞り込み。付いていれば一覧を開く）: songs.html?l=slug1,slug2&k=fav|cover|original&co=solo|collab&y=2025&q=…&sort=new|old
 -->
@@ -76,6 +76,9 @@
   .opts { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 26px 20px 0; }
   .opts .ps { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; } .opts button, .opts select { font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink); background: #fff; border: 3px solid var(--red); border-radius: 7px; padding: 7px 14px; cursor: pointer; }
   .opts button[aria-pressed="true"] { background: #d95554; color: #fff; } .opts button span { font-weight: 500; font-size: .76rem; margin-left: 4px; }
+  .nx { display: none; justify-content: center; align-items: center; gap: 12px; margin: 14px 20px 0; font-size: .9rem; position: relative; z-index: 2; } .lp-on .nx { display: flex; } .nx span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nx button { flex: none; font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--red); border-radius: 7px; padding: 4px 12px; cursor: pointer; }
+  .myst .pic { display: grid; place-items: center; font-size: calc(var(--w) * .2); font-weight: 900; color: var(--red); }
   #lp-msg { text-align: center; min-height: 1.6em; margin: 8px 20px 0; font-size: .86rem; font-weight: 700; color: #b83b3a; position: relative; z-index: 2; }
   /* 情報ソース */
   .credit { position: relative; z-index: 2; width: 80%; max-width: 1180px; box-sizing: border-box; margin: 26px auto 50px; padding: 30px 5%; background: var(--cream); border: 9px solid var(--red); line-height: 1.6; }
@@ -139,17 +142,18 @@
       <h1 class="logo" id="so-title"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="78" r="66" fill="#fff" stroke="#bfdfff" stroke-width="4"/><circle cx="75" cy="78" r="57" fill="#eb8d8c" stroke="#d95554" stroke-width="3"/><g fill="none" stroke="#f7b9b8" stroke-width="2"><circle cx="75" cy="78" r="47"/><circle cx="75" cy="78" r="39"/><circle cx="75" cy="78" r="31"/></g><circle cx="75" cy="78" r="22" fill="#ffe3e4"/><path d="M71 90V66l14-4v21" fill="none" stroke="#d95554" stroke-width="4" stroke-linejoin="round"/><circle cx="67" cy="90" r="5" fill="#d95554"/><circle cx="81" cy="84" r="5" fill="#d95554"/></svg><b>推しの歌<i>エンドレス</i></b></h1>
       <div class="clock"><p>聴いた時間</p><b id="lp-clock">00:00:00</b></div>
     </div>
-    <div class="stagewrap"><div class="stage" id="lp-stage"><div class="track" id="lp-track"></div><div class="screen" id="lp-screen"><div id="lp-yt"></div></div></div><div class="arws"><button type="button" class="arw prev" data-go="-1" disabled>まえの曲<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button><button type="button" class="arw next" data-go="1">つぎの曲<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button></div></div>
+    <div class="stagewrap"><div class="stage" id="lp-stage"><div class="track" id="lp-track"></div><div class="screen" id="lp-screen"></div></div><div class="arws"><button type="button" class="arw prev" data-go="-1" disabled>まえの曲<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button><button type="button" class="arw next" data-go="1">つぎの曲<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button></div></div>
     <div class="opts"><div class="ps" id="lp-pool" role="group" aria-label="流す曲"><button type="button" data-v="song">歌動画<span></span></button><button type="button" data-v="live">歌枠の1曲<span></span></button><button type="button" data-v="all">ぜんぶ<span></span></button><button type="button" data-v="fav">★ 好きな曲<span></span></button></div>
       <select id="lp-who" aria-label="だれの曲を流すか"></select></div>
+    <p class="nx"><span id="lp-next"></span><button type="button" data-skip="1">⏭ 今すぐ次へ</button></p>
     <p id="lp-msg" role="status"></p>
   </section>
-  <template id="lp-intro"><div class="in"><div class="bd"><p><em>推しの歌</em>が<em>ずっと続く！</em><br>なにが来るかは<em>おたのしみ</em></p><p class="sm">ライバーの歌を1曲ずつランダムに流します。気に入らなければ「つぎの曲」へ。</p><button type="button" class="start">視聴を開始！</button></div><img class="art" id="lp-art" alt=""></div></template>
+  <template id="lp-intro"><div class="in"><div class="bd"><p><em>推しの歌</em>が<em>ずっと続く！</em><br>なにが来るかは<em>おたのしみ</em></p><p class="sm">最初の1曲はランダム。そのあとは「つぎの曲」を押すと出る9曲から選べます。</p><button type="button" class="start">視聴を開始！</button></div><img class="art" id="lp-art" alt=""></div></template>
 
   <section class="credit" id="lp-credit" aria-label="情報ソース一覧"><svg class="c c2" viewBox="0 0 220 130" aria-hidden="true"><g stroke-linecap="round" stroke-width="12"><g stroke="#ffd4d7" transform="translate(5 5)"><path d="M40 100L170 8"/><path d="M150 62L212 18"/></g><path stroke="#eb6968" d="M40 100L170 8"/><path stroke="#b5e063" d="M150 62L212 18"/><path stroke="#eb6968" d="M18 116h.1"/><path stroke="#b5e063" d="M130 77h.1"/></g></svg><svg class="c c1" viewBox="0 0 108 110" aria-hidden="true"><circle cx="55" cy="11" r="5" fill="#ffd4d7"/><circle cx="52" cy="8" r="5" fill="#eb6968"/><circle cx="40" cy="26" r="5" fill="#ffd4d7"/><circle cx="37" cy="23" r="5" fill="#eb6968"/><circle cx="70" cy="26" r="5" fill="#ffd4d7"/><circle cx="67" cy="23" r="5" fill="#eb6968"/><circle cx="25" cy="41" r="5" fill="#ffd4d7"/><circle cx="22" cy="38" r="5" fill="#eb6968"/><circle cx="55" cy="41" r="5" fill="#ffd4d7"/><circle cx="52" cy="38" r="5" fill="#eb6968"/><circle cx="85" cy="41" r="5" fill="#ffd4d7"/><circle cx="82" cy="38" r="5" fill="#eb6968"/><circle cx="10" cy="56" r="5" fill="#ffd4d7"/><circle cx="7" cy="53" r="5" fill="#eb6968"/><circle cx="40" cy="56" r="5" fill="#ffd4d7"/><circle cx="37" cy="53" r="5" fill="#eb6968"/><circle cx="70" cy="56" r="5" fill="#ffd4d7"/><circle cx="67" cy="53" r="5" fill="#eb6968"/><circle cx="100" cy="56" r="5" fill="#ffd4d7"/><circle cx="97" cy="53" r="5" fill="#eb6968"/><circle cx="25" cy="71" r="5" fill="#ffd4d7"/><circle cx="22" cy="68" r="5" fill="#eb6968"/><circle cx="55" cy="71" r="5" fill="#ffd4d7"/><circle cx="52" cy="68" r="5" fill="#eb6968"/><circle cx="85" cy="71" r="5" fill="#ffd4d7"/><circle cx="82" cy="68" r="5" fill="#eb6968"/><circle cx="40" cy="86" r="5" fill="#ffd4d7"/><circle cx="37" cy="83" r="5" fill="#eb6968"/><circle cx="70" cy="86" r="5" fill="#ffd4d7"/><circle cx="67" cy="83" r="5" fill="#eb6968"/><circle cx="55" cy="101" r="5" fill="#ffd4d7"/><circle cx="52" cy="98" r="5" fill="#eb6968"/></svg>
     <h2 id="src-now">いま流れている曲の出典</h2><ul id="lp-src"></ul>
     <h2 id="src-about">このページについて</h2>
-    <ul><li>推しの歌を、曲単位でランダムに流し続ける個人のページです（非公式）。</li><li>YouTube の公式の埋め込みプレーヤーを使っています。</li><li><b>★ を付けた歌動画</b>は、<a href="../index.html">mobile-hub のトップ</a>を開いたときにも流れます。</li></ul>
+    <ul><li>推しの歌を、曲単位で流し続ける個人のページです（非公式）。何も選ばなければランダムに続きます。</li><li>にじさんじのほかのページに移っても、右下の小さなプレイヤーで流れ続けます。</li><li>YouTube の公式の埋め込みプレーヤーを使っています。</li><li><b>★ を付けた歌動画</b>は、<a href="../index.html">mobile-hub のトップ</a>を開いたときにも流れます。</li></ul>
     <h2 id="src-list">情報ソース</h2>
     <ul>
       <li>歌動画（<span id="so-count"></span>）: 各ライバーの YouTube チャンネルと、<a href="https://wikiwiki.jp/nijisanji/" target="_blank" rel="noopener">にじさんじ Wiki</a> の各ライバーの歌動画の欄</li>
@@ -190,8 +194,8 @@
 <script src="curation-store.js?v=20261223a"></script>
 <script src="../data/nijisanji-songs.js?v=20261223b"></script>
 <script src="../data/nijisanji-gallery.js?v=20261223a"></script>
-<script src="../hub-player.js?v=20261223d"></script>
-<script src="song-loop.js?v=20261223a"></script>
+<script src="../hub-player.js?v=20261223e"></script>
+<script src="../mini-player.js?v=b05bd123ba"></script>
 <script>
 (function () {
   var D = window.NIJISANJI_SONGS, S = window.OshiStore, P = window.HubPlayer, L = window.SongLoop, PAGE = 60;
@@ -275,7 +279,7 @@
     if (a) $("lp-intro").content.querySelector("img").src = G[a].fullbody + "?h=1000&fm=webp";
     people();
     P.ready.then(function () {
-      L.start({ v: D.fetchedAt.slice(0, 10), name: name, onChange: mark, onSets: function (n) { $("src-live").textContent = "（" + n.toLocaleString() + " 曲）"; people(); } });
+      L.start({ onChange: mark, onSets: function (n, k) { if (k) window.NIJISANJI_KARAOKE = k; $("src-live").textContent = "（" + n.toLocaleString() + " 曲）"; people(); } });
       render();
     });
   });

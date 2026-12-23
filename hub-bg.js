@@ -1,7 +1,7 @@
 /* mobile-hub トップの背景: にじさんじのユニットの集合写真をランダムに1枚（2026-12-23 ユーザー指示）
    画像の一覧 = data/nijisanji-unit-photos.js（scrape/14）＋画像集の「ユニット」タブで追加したもの − 外したもの（整理データ part=gallery の unitAdded / hidden）。
    先にユニットを等しい確率で選び、その中から1枚（枚数の多いユニットに偏らせない）。前回と同じ画像は避ける。
-   全員が見えるよう画像は切り取らない: PC は右上（右下にミニプレイヤー hub-player.js）、スマホは画面の上に出し、余白は同じ画像をぼかして埋める。
+   全員が見えるよう画像は切り取らない: PC は右上（右下にミニプレイヤー mini-player.js）、スマホは画面の上に出し、余白は同じ画像をぼかして埋める。
    画像が1枚も読めないときは何もしない（元の見た目のまま）。画像は配信元から直接表示する（保存・再配布はしない） */
 (function () {
   var P = window.NIJISANJI_UNIT_PHOTOS, C = window.NijiCuration, LAST = "hub-bg-last";
@@ -29,9 +29,9 @@
     /* スマホ・縦長: 画像は上に固定、その下から中身が始まる（スクロールするとカードが画像の上に重なる） */
     "@media (max-width:999px){#hub-bg img{top:0;left:0;width:100%;height:min(56.25vw,46vh);object-position:top}.has-bg body{padding-top:calc(min(56.25vw,46vh) + 10px)}#hub-bg-cap{margin-bottom:14px}}",
     /* PC: カードは左、画像は右側いっぱい */
-    "@media (min-width:1000px){#hub-bg img{left:540px;top:24px;width:calc(100% - 564px);height:calc(100% - 100px);object-position:right top}.has-player #hub-bg img{height:calc(100% - 330px);min-height:300px}.has-bg .grid{margin:0;width:480px}#hub-bg-cap{position:fixed;left:540px;bottom:24px;max-width:calc(100% - 920px)}}",
+    "@media (min-width:1000px){#hub-bg img{left:540px;top:24px;width:calc(100% - 564px);height:calc(100% - 100px);object-position:right top}.sd-pad #hub-bg img{height:calc(100% - 330px);min-height:300px}.has-bg .grid{margin:0;width:480px}#hub-bg-cap{position:fixed;left:540px;bottom:24px;max-width:calc(100% - 920px)}}",
     /* 幅が狭い PC: 説明は写真とミニプレイヤーの間に1行で */
-    "@media (min-width:1000px) and (max-width:1239px){#hub-bg-cap{left:auto;right:24px;max-width:calc(100% - 564px)}.has-player #hub-bg-cap{bottom:286px}.has-player #hub-bg img{height:calc(100% - 370px)}}"
+    "@media (min-width:1000px) and (max-width:1239px){#hub-bg-cap{left:auto;right:24px;max-width:calc(100% - 564px)}.sd-pad #hub-bg-cap{bottom:286px}.sd-pad #hub-bg img{height:calc(100% - 370px)}}"
   ].join("\n");
   document.head.appendChild(css);
 

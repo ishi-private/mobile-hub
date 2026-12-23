@@ -119,10 +119,8 @@
 <!-- 背景: にじさんじのユニットの集合写真をランダム表示（hub-bg.js の正本は templates/hub-bg.js） -->
 <script src="nijisanji/curation-store.js?v=20261223a"></script>
 <script src="data/nijisanji-unit-photos.js?v=20261223b"></script>
-<script src="hub-bg.js?v=20261223b"></script>
-<!-- 右下のミニプレイヤー: 好きな曲（★）をランダムに流す（正本は templates/hub-player.js。★は nijisanji/songs.html で付ける） -->
-<script src="data/nijisanji-songs.js?v=20261223b"></script>
-<script src="hub-player.js?v=20261223d"></script>
-<script>if (window.HubPlayer) HubPlayer.start({ auto: true });</script>
+<script src="hub-bg.js?v=20261223c"></script>
+<!-- 右下のミニプレイヤー（mini-player.js）は build.ps1 がここに読み込みの1行を入れる -->
+<script src="/mobile-hub/mini-player.js?v=b05bd123ba"></script>
 </body>
 </html>
