@@ -1,5 +1,8 @@
 /* mobile-hub のミニプレイヤー（独立した部品。2026-12-23 ユーザー指示）＋ 推しの歌エンドレス（nijisanji/songs.html の舞台）
    ・全ページの右下に出る。プレーヤーは1つだけ。読み込みの1行は build.ps1 が全ページに入れる（ページごとに書かない。songs.html だけは舞台が使うので自分で書く）。
+   ・右下では動画を映さない（2026-12-23 ユーザー指示）。出るのはサムネイルと曲名・ボタンだけで、∧ を押すと上に動画が開く（∨ で戻る。覚えるのはそのタブの間だけ）。舞台（songs.html）は動画のページなので映す。
+     閉じている間も動画の枠は消さず、スキップボタンの所だけを透明にしてサムネイルに重ねる（.min .v）。My Blocker は「枠がその位置で一番手前にあるとき」しかボタンを押せないため。
+     ボタンの位置は枠の右から12px・下から25px・大きさ114×36（2026-12-23 実測、枠の幅228・312で同じ）。押せるようにするのは広告の間・マウスのある端末だけ。
    ・同じ所から再開: 曲・キューを localStorage mini-player-state、再生位置を mini-player-pos {k: 曲, t: 秒, p: 流れていたか, at: 時刻} に入れる。
      ✕ で閉じても、タブを閉じても、再読み込みしても、次は同じ曲の同じ位置から。広告の間（状態 -1）の時刻は広告の位置なので記録しない。
    ・ページを移っても曲を止めない: 最初に開いたページ（親）がプレーヤーを持ち続け、同じドメイン内のリンクは画面いっぱいの iframe に開いて上に重ねる。
@@ -21,7 +24,7 @@
   if (parentHost) { parentHost.adopt(window); return; }
 
   // ══ ここから親（プレーヤーを持つページ）══
-  var LS = { pool: "song-loop-pool", who: "song-loop-who", off: "song-loop-off", state: "mini-player-state", pos: "mini-player-pos" }, FRESH = 600000, MAX = 480, PICK = 9;
+  var LS = { pool: "song-loop-pool", who: "song-loop-who", off: "song-loop-off", state: "mini-player-state", pos: "mini-player-pos", video: "mini-player-video" }, FRESH = 600000, MAX = 480, PICK = 9;
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 無視 */ } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -30,7 +33,8 @@
   var INTRO = { intro: true }, MYST = { myst: true };
   var D, P, S, pool = get(LS.pool) || "song", who = get(LS.who), songs = [], sets = null, setsP = null, setsNg = false, setsCb = [];
   var q = [INTRO], i = 0, recent = [];              // q[i] = 今の曲、q[i+1]〜 = キュー
-  var player = null, ready = false, started = false, errs = 0, moving = 0, played = 0, seek = null, wd = null, dead = 0, armed = false, asked = false, hushed = false, cueAt = 0;
+  var player = null, ready = false, started = false, errs = 0, moving = 0, played = 0, seek = null, wd = null, dead = 0, armed = false, asked = false, hushed = false, cueAt = 0, paused = false, video = false;
+  try { video = sessionStorage.getItem(LS.video) === "1"; } catch (e) { /* 無視 */ }
   var restored = false, resumeAt = null, from = 0;  // restored = 前回の続きを読み込んだ（まだ流していない）、resumeAt = {k, t} 次に流すときの開始位置、from = 今の曲を流し始めた位置
   var SOLO = /\/(pokemon\/Matome\/op-ed|self\/anime-(op-ed|medley))\.html$/, PAGE_PLAYER = "#mini-player-bar:not([hidden]),#ae-player:not([hidden])";
   var PATH = location.origin + location.pathname, TOP = PATH === ROOT || PATH === ROOT + "index.html", AUTO = TOP || PATH.indexOf(NJ) === 0 || PATH === ROOT + "links.html";
@@ -111,12 +115,14 @@
       "#sd,#sd *,#sd-pick,#sd-pick *,#sd-fab{box-sizing:border-box;letter-spacing:normal}",
       "#sd{position:fixed;right:16px;bottom:16px;width:320px;z-index:950;background:#fff;color:#464646;border:4px solid #eb6968;border-radius:10px;overflow:hidden;box-shadow:4px 4px 0 #a14b4a,0 8px 26px rgba(0,0,0,.35);font:500 13px/1.4 'M PLUS 1','Hiragino Sans','Yu Gothic',sans-serif}",
       "#sd .v{position:relative;aspect-ratio:16/9;background:#000}#sd iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}",
-      "#sd .hint{position:absolute;left:0;right:0;bottom:0;text-align:center;background:rgba(0,0,0,.78);color:#fff;padding:6px;pointer-events:none}#sd .hint[hidden]{display:none}",
-      "#sd .t{display:block;padding:7px 10px 0;color:#464646;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sd .n{padding:1px 10px 0;font-size:11px;color:#6f6464;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      "#sd .hint{margin:7px 9px 0;text-align:center;background:#464646;color:#fff;border-radius:6px;padding:5px;pointer-events:none}#sd.stage .hint{position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0;background:rgba(0,0,0,.78);padding:6px}#sd .hint[hidden]{display:none}",
+      "#sd .h{min-width:0}#sd .th{display:none}#sd .t{display:block;padding:7px 10px 0;color:#464646;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sd .n{padding:1px 10px 0;font-size:11px;color:#6f6464;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       "#sd .b{display:flex;gap:6px;padding:7px 9px 9px;align-items:center}",
       "#sd button,#sd-pick button,#sd-fab{font:inherit;font-weight:700;color:#464646;background:#fff;border:2px solid #eb6968;border-radius:7px;padding:5px 9px;cursor:pointer;white-space:nowrap}",
-      "#sd button.m,#sd-pick button.m,#sd-fab{background:#d95554;border-color:#d95554;color:#fff}#sd .x{margin-left:auto}#sd [data-sd=fav][aria-pressed=true]{color:#b87400;border-color:#f0a92c}",
-      "#sd.stage{position:absolute;right:auto;bottom:auto;border:0;border-radius:0;box-shadow:none;background:#000}#sd.stage.fix{position:fixed}#sd.stage .t,#sd.stage .n,#sd.stage .b{display:none}#sd.stage .v{aspect-ratio:auto;height:100%}",
+      "#sd button.m,#sd-pick button.m,#sd-fab{background:#d95554;border-color:#d95554;color:#fff}#sd .c{margin-left:auto;line-height:0}#sd .c svg{width:16px;height:18px;transition:transform .2s}#sd .c[aria-expanded=true] svg{transform:rotate(180deg)}#sd [data-sd=fav][aria-pressed=true]{color:#b87400;border-color:#f0a92c}",
+      "#sd.stage{position:absolute;right:auto;bottom:auto;border:0;border-radius:0;box-shadow:none;background:#000}#sd.stage.fix{position:fixed}#sd.stage .h,#sd.stage .b{display:none}#sd.stage .v{aspect-ratio:auto;height:100%}",
+      "#sd.min .h{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:9px;align-content:center;height:58px;padding:8px 9px 0 8px}#sd.min .th{display:block;grid-row:1/3;width:88px;height:50px;object-fit:cover;border-radius:5px;background:#fcd3d9}#sd.min .t{padding:0;align-self:end}#sd.min .n{padding:2px 0 0}",
+      "#sd.min .v{position:absolute;left:8px;top:8px;width:88px;height:50px;aspect-ratio:auto;overflow:hidden;opacity:0;pointer-events:none;z-index:1}#sd.min .v iframe{inset:auto;left:-207px;top:-112px;width:320px;height:180px}@media (hover:hover) and (pointer:fine){#sd.min.ad .v{pointer-events:auto}}",
       "#sd.off{visibility:hidden;pointer-events:none}",
       "#sd-fab{position:fixed;right:16px;bottom:16px;z-index:950;padding:10px 15px;font:700 14px 'M PLUS 1','Hiragino Sans',sans-serif;box-shadow:3px 3px 0 #a14b4a}#sd-fab[hidden]{display:none}",
       "#sd-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#fff}html.sd-cover,html.sd-cover body{overflow:hidden!important}html.sd-cover body>*:not(#sd):not(#sd-fab):not(#sd-frame):not(#sd-pick):not(#sp-player){visibility:hidden!important}",
@@ -130,21 +136,34 @@
       "#sd-pick .q{margin:12px 0 0;padding:0;list-style:none;font-size:13px}#sd-pick .q li{display:flex;gap:8px;align-items:center;padding:3px 0;border-top:1px dashed #f0c4c4}#sd-pick .q span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sd-pick .q button{padding:1px 8px;border-width:1px}",
       "#sd-pick .f{display:flex;gap:8px;flex-wrap:wrap;margin:10px -18px -16px;padding:10px 18px 12px;position:sticky;bottom:-16px;background:#fff9ef;border-top:2px solid #f0c4c4}#sd-pick .f button{padding:8px 14px}#sd-pick .f .r{margin-left:auto}",
       "#sd button:focus-visible,#sd-pick button:focus-visible,#sd-fab:focus-visible{outline:3px solid #3d8fdc;outline-offset:2px}",
-      "@media (max-width:768px){#sd{right:8px;bottom:8px;width:236px}#sd button{padding:5px 7px;font-size:12px}#sd-pick .p{padding:10px 10px 12px;border-width:5px}#sd-pick .g{gap:6px}#sd-pick .g b{font-size:11px;margin:4px 5px 0}#sd-pick .g small{font-size:10px;margin:0 5px 5px}#sd-pick .g button{border-width:2px}#sd-pick .f button{padding:8px 10px;font-size:12px}}"
+      "@media (max-width:768px){#sd{right:8px;bottom:8px;width:284px}#sd button{padding:5px 7px;font-size:12px}#sd-pick .p{padding:10px 10px 12px;border-width:5px}#sd-pick .g{gap:6px}#sd-pick .g b{font-size:11px;margin:4px 5px 0}#sd-pick .g small{font-size:10px;margin:0 5px 5px}#sd-pick .g button{border-width:2px}#sd-pick .f button{padding:8px 10px;font-size:12px}}"
     ].join("\n");
     document.head.appendChild(e);
   }
   function build() {
     css();
     sd = document.createElement("section"); sd.id = "sd"; sd.className = "off"; sd.setAttribute("aria-label", "ミニプレイヤー");
-    sd.innerHTML = '<div class="v"><div id="sd-yt"></div><div class="hint" hidden>▶ 画面をタップすると流れます</div></div><a class="t" target="_blank" rel="noopener"></a><div class="n"></div>' +
-      '<div class="b"><button type="button" class="m" data-sd="pick">つぎの曲</button><button type="button" data-sd="skip" title="今すぐ次へ" aria-label="今すぐ次の曲へ">⏭</button><button type="button" data-sd="fav"></button><button type="button" class="x" data-sd="close" aria-label="プレイヤーを閉じる">✕</button></div>';
+    sd.innerHTML = '<div class="v"><div id="sd-yt"></div></div><div class="h"><img class="th" alt=""><a class="t" target="_blank" rel="noopener"></a><div class="n"></div></div><div class="hint" role="status" hidden></div>' +
+      '<div class="b"><button type="button" data-sd="pause"></button><button type="button" class="m" data-sd="pick">つぎの曲</button><button type="button" data-sd="skip" title="今すぐ次へ" aria-label="今すぐ次の曲へ">⏭</button><button type="button" data-sd="fav"></button><button type="button" class="c" data-sd="video"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 8 5.5l5 5"/></svg></button><button type="button" data-sd="close" aria-label="プレイヤーを閉じる">✕</button></div>';
     if (!fab) makeFab(); fab.onclick = null; fab.dataset.sd = "open"; fab.hidden = true; document.body.appendChild(sd);
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-sd]"); if (!b) return; var a = b.dataset.sd;
-      if (a === "pick") pick(); if (a === "skip") go(1); if (a === "close") close(); if (a === "open") open();
+      if (a === "pick") pick(); if (a === "skip") go(1); if (a === "close") close(); if (a === "open") open(); if (a === "pause") toggle(); if (a === "video") showVideo(!video);
       if (a === "fav") fav(b, q[i].id);
     });
+  }
+  function hint(t) { var h = sd.querySelector(".hint"); h.textContent = t || ""; h.hidden = !t; }
+  function btns() {
+    var b = sd.querySelector("[data-sd=pause]"), c = sd.querySelector("[data-sd=video]"), t = paused ? "▶" : "⏸";
+    if (b.textContent !== t) { b.textContent = t; b.title = paused ? "再生" : "一時停止"; b.setAttribute("aria-label", b.title); }
+    if (c.getAttribute("aria-expanded") !== String(video)) { c.setAttribute("aria-expanded", String(video)); c.title = video ? "動画をしまう" : "動画を出す"; c.setAttribute("aria-label", c.title); }
+  }
+  function showVideo(on) { video = on; try { sessionStorage.setItem(LS.video, on ? "1" : ""); } catch (e) { /* 無視 */ } place(); }
+  function toggle() {
+    if (!ready || !started) return;
+    if (paused) { paused = false; if (player.getPlayerState() !== 5 && player.getCurrentTime() > 0) player.playVideo(); else cue(); }
+    else { paused = true; armed = false; hint(""); player.pauseVideo(); var p = readPos(); if (p) { p.p = false; set(LS.pos, JSON.stringify(p)); } }
+    btns();
   }
   function makeFab() { fab = document.createElement("button"); fab.type = "button"; fab.id = "sd-fab"; fab.textContent = "🎵 曲を流す"; document.body.appendChild(fab); }
   function fav(b, id) { b.disabled = true; P.toggleFav(id).catch(function (x) { say("★を保存できませんでした: " + x.message); }).then(function () { b.disabled = false; }); }
@@ -154,16 +173,16 @@
   function paint() {
     var x = q[i]; save();
     if (x.key) {
-      var t = sd.querySelector(".t"); t.textContent = "♪ " + x.title; t.title = x.title; t.href = url(x); sd.querySelector(".n").textContent = names(x) + "｜" + nextText();
+      var t = sd.querySelector(".t"); t.textContent = "♪ " + x.title; t.title = x.title; t.href = url(x); var th = sd.querySelector(".th"), im = "https://i.ytimg.com/vi/" + x.id + "/mqdefault.jpg"; if (th.src !== im) th.src = im; sd.querySelector(".n").textContent = names(x) + "｜" + nextText();
       var f = sd.querySelector("[data-sd=fav]"), on = P.isFav(x.id); f.hidden = !x.song; f.style.display = x.song ? "" : "none"; f.textContent = on ? "★" : "☆"; f.setAttribute("aria-pressed", String(on)); f.setAttribute("aria-label", on ? "好きな曲から外す" : "好きな曲に入れる");
     }
     if (view) view.paint(); if (pk) pk.paint(); place();
   }
-  function say(t) { if (view) view.say(t); if (pk) pk.say(t); }
+  function say(t) { if (view) view.say(t); if (pk) pk.say(t); if (!view && !pk && sd) hint(t); }
   function count() { if (view) view.count(); }
 
   // ── プレーヤーの置き場所 ──
-  var padStyle = "html.sd-pad body{padding-bottom:270px!important}";
+  var padStyle = "html.sd-pad body{padding-bottom:290px!important}html.sd-pad.sd-min body{padding-bottom:140px!important}";
   function place() {
     if (!sd) return; var x = q[i], shut = !started || hushed || !x.key || !!get(LS.off), st = null;
     if (view && !shut) {
@@ -171,12 +190,14 @@
       if (r.height && h > r.height * .45) st = r;
     }
     sd.classList.toggle("stage", !!st); sd.classList.toggle("fix", !!st && !!frame); sd.classList.toggle("off", shut || (!!st && moving > 0));
+    var min = !st && !video, yf = sd.querySelector(".v iframe"); sd.classList.toggle("min", min); btns();
+    if (yf && yf.tabIndex !== (min ? -1 : 0)) { yf.tabIndex = min ? -1 : 0; yf.setAttribute("aria-hidden", String(min)); }
     if (st) { sd.style.cssText = "left:" + (st.left + (frame ? 0 : scrollX)) + "px;top:" + (st.top + (frame ? 0 : scrollY)) + "px;width:" + st.width + "px;height:" + st.height + "px"; }
     else sd.style.cssText = corner(8);
     fab.style.cssText = corner(16);
     var ft = started || restored ? "▶ 曲の続き" : "🎵 曲を流す"; if (fab.textContent !== ft) fab.textContent = ft;
     fab.hidden = !(booted && !hushed && get(LS.off) || (booted && !started && !view && !hushed));
-    var w = frame ? frame.contentWindow : window; try { w.document.documentElement.classList.toggle("sd-pad", !shut && !st); } catch (e) { /* 読み込み中 */ }
+    var w = frame ? frame.contentWindow : window; try { w.document.documentElement.classList.toggle("sd-pad", !shut && !st); w.document.documentElement.classList.toggle("sd-min", min); } catch (e) { /* 読み込み中 */ }
   }
   // ページ側の右下・下端に固定された部品（推しを編集・保存バー）と重ならないように持ち上げる
   var lift = 0;
@@ -296,7 +317,7 @@
 
   // ── 再生 ──
   function cue() {
-    var x = q[i]; clearTimeout(moving); seek = wd = null; armed = asked = false; sd.querySelector(".hint").hidden = true;
+    var x = q[i]; clearTimeout(moving); seek = wd = null; armed = asked = paused = false; hint("");
     if (!x.key) { moving = 0; if (ready) player.pauseVideo(); return; }
     if (ready) player.pauseVideo();
     moving = setTimeout(function () {  // 舞台ではカードが着いてから重ねる
@@ -324,7 +345,7 @@
   function hush(on) { why.api = !!on; hushing(); }
   function hushing() {
     var on = why.api || why.page; if (hushed === on) return; hushed = on; if (!sd) return; place(); if (!started || get(LS.off)) return;
-    if (on) { was = !ready || player.getPlayerState() !== 2; if (ready) { savePos(true); player.pauseVideo(); } }
+    if (on) { was = !paused && (!ready || player.getPlayerState() !== 2); if (ready) { savePos(true); player.pauseVideo(); } }
     else if (was) { if (ready && player.getPlayerState() !== 5 && player.getCurrentTime() > 0) player.playVideo(); else cue(); }
   }
   function pagePlayer() {
@@ -357,7 +378,9 @@
       player = new window.YT.Player("sd-yt", { videoId: f.id, width: "100%", height: "100%", host: "https://www.youtube.com", playerVars: { playsinline: 1, rel: 0 }, events: {
         onReady: function () { ready = true; if (started && !get(LS.off)) cue(); },
         onStateChange: function (e) {
-          if (e.data === 1) { errs = 0; armed = false; asked = true; sd.querySelector(".hint").hidden = true; if (chan) chan.postMessage("play"); }
+          if (e.data === 1) { errs = 0; armed = paused = false; asked = true; hint(""); if (chan) chan.postMessage("play"); }
+          if (e.data === 2 && !moving) paused = true;
+          btns();
           if (e.data === 2 && !hushed && !get(LS.off)) savePos(false);  // 手で止めた: 次に開いたときも勝手に流さない
           if (e.data === 0 && started && !moving && !hushed && q[i].key) go(1);
         },
@@ -375,9 +398,9 @@
     if (!wd) return false; var st = player.getPlayerState(), t = player.getCurrentTime() || 0, now = Date.now();
     if (st === 1 && (!from || t > from - 8)) { wd = null; dead = 0; return false; }
     // ブラウザに自動再生を止められた: 案内を出し、最初のタップで流す
-    if (!asked && now - cueAt > 4500 && st !== 1 && st !== 3 && t < .2) { armed = asked = true; sd.querySelector(".hint").hidden = false; }
-    if (armed && t > .2) { armed = false; sd.querySelector(".hint").hidden = true; }
-    if (st === 2 || st === 5 || armed || document.hidden) { wd.at = wd.from = now; return false; }  // 一時停止中・裏のタブは数えない
+    if (!asked && now - cueAt > 4500 && st !== 1 && st !== 3 && t < .2) { armed = asked = true; hint("▶ 画面をタップすると流れます"); }
+    if (armed && t > .2) { armed = false; hint(""); }
+    if (st === 2 || st === 5 || paused || armed || document.hidden) { wd.at = wd.from = now; return false; }  // 一時停止中・裏のタブは数えない
     if (Math.abs(t - wd.t) > .2) { wd.t = t; wd.at = now; }
     if (now - wd.at < 25000 && !(x.stream && now - wd.from > 75000)) return false;
     wd = null; if (again()) return true;
@@ -386,7 +409,8 @@
   }
   setInterval(function () {
     if (!booted) { if (fab) fab.hidden = pagePlayer(); return; } lifts(); pagePlayer(); if (!view) place(); syncUrl();
-    var x = q[i]; if (!ready || !x.key || moving || hushed || !started || get(LS.off)) return;
+    var x = q[i]; if (!ready || !x.key || moving || hushed || !started || get(LS.off)) { if (sd) sd.classList.remove("ad"); return; }
+    sd.classList.toggle("ad", player.getPlayerState() === -1 && !paused && !armed);  // 広告の間は状態が -1
     if (stuck(x)) return;
     if (player.getPlayerState() !== 1) return;  // 広告の間は -1
     played += .5; if (view) view.clock();
@@ -395,7 +419,9 @@
     savePos(true); if (!x.stream) return;
     if (t >= x.end - .5 && t < x.end + 20) go(1);
   }, 500);
-  function tap(e) { if (!armed || (e.target.closest && e.target.closest("[data-sd],[data-go],[data-skip],.start"))) return; armed = false; sd.querySelector(".hint").hidden = true; if (ready) player.playVideo(); }
+  function tap(e) { if (!armed || (e.target.closest && e.target.closest("[data-sd],[data-go],[data-skip],.start"))) return; armed = false; hint(""); if (!ready) return; player.playVideo();
+    // 動画そのものを押さないと流れない端末（iPhone など）では、動画を出して押してもらう
+    setTimeout(function () { var s = player.getPlayerState(); if (!paused && !hushed && !get(LS.off) && s !== 1 && s !== 3 && !(player.getCurrentTime() > .2)) { video = true; place(); armed = true; hint("▶ 動画をタップすると流れます"); } }, 3000); }
 
   // ── ページの移動（曲を止めない）──
   var rs = history.replaceState.bind(history), ps = history.pushState.bind(history);

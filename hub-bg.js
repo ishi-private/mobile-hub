@@ -29,9 +29,9 @@
     /* スマホ・縦長: 画像は上に固定、その下から中身が始まる（スクロールするとカードが画像の上に重なる） */
     "@media (max-width:999px){#hub-bg img{top:0;left:0;width:100%;height:min(56.25vw,46vh);object-position:top}.has-bg body{padding-top:calc(min(56.25vw,46vh) + 10px)}#hub-bg-cap{margin-bottom:14px}}",
     /* PC: カードは左、画像は右側いっぱい */
-    "@media (min-width:1000px){#hub-bg img{left:540px;top:24px;width:calc(100% - 564px);height:calc(100% - 100px);object-position:right top}.sd-pad #hub-bg img{height:calc(100% - 330px);min-height:300px}.has-bg .grid{margin:0;width:480px}#hub-bg-cap{position:fixed;left:540px;bottom:24px;max-width:calc(100% - 920px)}}",
+    "@media (min-width:1000px){#hub-bg img{left:540px;top:24px;width:calc(100% - 564px);height:calc(100% - 100px);object-position:right top}.sd-pad #hub-bg img{height:calc(100% - 330px);min-height:300px}.sd-pad.sd-min #hub-bg img{height:calc(100% - 172px)}.has-bg .grid{margin:0;width:480px}#hub-bg-cap{position:fixed;left:540px;bottom:24px;max-width:calc(100% - 920px)}}",
     /* 幅が狭い PC: 説明は写真とミニプレイヤーの間に1行で */
-    "@media (min-width:1000px) and (max-width:1239px){#hub-bg-cap{left:auto;right:24px;max-width:calc(100% - 564px)}.sd-pad #hub-bg-cap{bottom:286px}.sd-pad #hub-bg img{height:calc(100% - 370px)}}"
+    "@media (min-width:1000px) and (max-width:1239px){#hub-bg-cap{left:auto;right:24px;max-width:calc(100% - 564px)}.sd-pad #hub-bg-cap{bottom:286px}.sd-pad #hub-bg img{height:calc(100% - 370px)}.sd-pad.sd-min #hub-bg-cap{bottom:142px}.sd-pad.sd-min #hub-bg img{height:calc(100% - 226px)}}"
   ].join("\n");
   document.head.appendChild(css);
 
