@@ -164,3 +164,12 @@ ul.perf { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-te
 .watchbar form { display: flex; gap: 6px; }
 .watchbar input { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); width: 10em; }
 .watchbar button { font: inherit; font-size: 0.72rem; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); cursor: pointer; }
+/* 曲のジャンル・未確認（2027-01-02） */
+.tags .gl { font-size: 0.72rem; color: var(--sub); align-self: center; margin-right: 2px; }
+.genres[hidden] { display: none; }
+.gmix { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.gt { display: inline-block; font-size: 0.62rem; line-height: 1.5; color: var(--sub); background: var(--card2); border-radius: 5px; padding: 0 6px; }
+.songs .gt, .songs .q0 { margin: 2px 4px 0 0; }
+.gt.on { color: #1d0f1c; background: var(--accent2); font-weight: 700; }
+.q0 { display: inline-block; font-size: 0.6rem; color: var(--sub); border: 1px dashed var(--line); border-radius: 5px; padding: 0 5px; margin-left: 4px; }
+ul.set li.gh .tm { color: var(--accent2); font-weight: 700; }

@@ -45,7 +45,8 @@
   var PATH = location.origin + location.pathname, TOP = PATH === ROOT || PATH === ROOT + "index.html", AUTO = TOP || PATH.indexOf(NJ) === 0 || PATH === ROOT + "links.html";
   var view = null, baseView = null, me = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), remote = null, since = 0, cmdN = 0, cmds = {}, orphanAt = 0, sd, fab, pk = null, frame = null, booted = false, chan = null;
   if (["all", "song", "live"].indexOf(pool) < 0) pool = "song";
-  var vol = { v: 100, m: false }; try { vol = JSON.parse(get(LS.vol)) || vol; } catch (e) { /* 無視 */ }
+  // 既定の音量は20（2027-01-02 ユーザー指示「音量が大きい」）。前の既定の100のまま残っている端末は1回だけ20に直す
+  var vol = { v: 20, m: false }; try { vol = JSON.parse(get(LS.vol)) || vol; if (!get("mini-player-vol20")) { set("mini-player-vol20", "1"); if (vol.v === 100) { vol.v = 20; set(LS.vol, JSON.stringify(vol)); } } } catch (e) { /* 無視 */ }
   // 音量をページから変えられない端末（iOS）では出さない。iPad は Mac を名乗る
   var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
@@ -235,7 +236,7 @@
       var b = e.target.closest && e.target.closest("[data-sd]"); if (!b) return; var a = b.dataset.sd;
       if (a === "pick") pick(); if (a === "skip") go(1); if (a === "close") close(); if (a === "open") open(); if (a === "pause") toggle(); if (a === "video") showVideo(!video);
       if (a === "vol" || a === "volx") { sd.querySelector(".b").hidden = a === "vol"; sd.querySelector(".vp").hidden = a !== "vol"; volRead(); sd.querySelector(a === "vol" ? ".vp input" : "[data-sd=vol]").focus({ preventScroll: true }); }
-      if (a === "mute") setVol(vol.v || 50, !(vol.m || !vol.v));
+      if (a === "mute") setVol(vol.v || 20, !(vol.m || !vol.v));
     });
   }
   // ── 音量 ──

@@ -201,6 +201,7 @@ def main():
                 elif it["id"] in wdate and not it.get("guest"):
                     it["ts"], it["approx"], it["day"] = day_ts(wdate[it["id"]]), False, True
             rec["items"].sort(key=lambda it: -it["ts"])
+        A04.original_titles([x for r in livers.values() for x in r["items"]], [x for r in ((olds[k] or {}).get("livers") or {}).values() for x in r["items"]], 400)
         data = {"fetchedAt": now, "targets": slugs, "livers": livers}
         out = args.out_dir / th["file"]
         out.parent.mkdir(parents=True, exist_ok=True)

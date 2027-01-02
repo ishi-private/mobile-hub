@@ -12,7 +12,7 @@
   曲名・アーティストで探せる（2026-12-22）: ../data/nijisanji-setlists.js（scrape/11。YouTube のコメント欄のタイムスタンプから。PC の build.ps1 が新しい分を足す）
   URL: karaoke.html?v=song&l=slug1,slug2&all=1&co=solo|collab|guest&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
 -->
-<link rel="stylesheet" href="special-list.css?v=20270102b">
+<link rel="stylesheet" href="special-list.css?v=20270102c">
 <style>
   :root { --glow: #3a1d3c; --accent: #ff7eb6; --accent2: #ffb86b; --card2: #2c1f38; }
 </style>
@@ -35,7 +35,7 @@
   </nav>
 
   <h1 id="sp-title">カラオケ <small id="sp-count"></small></h1>
-  <p class="lead">推しユニットのメンバーと推しライバーのカラオケ（歌枠）配信（チャンネルの全期間）。種類はタイトルから自動で付けています。コラボの配信はセットリストに歌った人が出ます。ライバーを選ぶか名前で検索すると、その人が歌った曲に色が付きます。</p>
+  <p class="lead">推しユニットのメンバーと推しライバーのカラオケ（歌枠）配信（チャンネルの全期間）。「曲のジャンル」を選ぶと、そのジャンルの曲が多い配信から順に並びます。コラボの配信はセットリストに歌った人が出ます。ライバーを選ぶか名前で検索すると、その人が歌った曲に色が付きます。</p>
 
   <div class="viewbar" id="sp-viewbar">
     <div class="seg" id="sp-view"><button data-v="" aria-pressed="true">配信で見る</button><button data-v="song" aria-pressed="false">🎵 曲で探す</button></div>
@@ -56,6 +56,7 @@
     <span class="save" id="sp-save"></span>
     <span class="sum" id="sp-sum"></span>
   </div>
+  <div class="tags genres" id="sp-genres" aria-label="曲のジャンル" hidden></div>
   <div class="tags" id="sp-tags"></div>
 
   <div class="watchbar" id="sp-watchbar"></div>
@@ -77,7 +78,7 @@
   <div class="foot" id="sp-credits">
     配信・動画: 各ライバーの YouTube チャンネル（サムネイルは YouTube の画像を直接表示）。🔒 はメンバー限定（見るにはメンバーシップが必要）。
     日付はメン限以外は正確な公開日時（取得が追いついていないものは概算）、メン限は「◯年前」などからの概算です。毎週1回（月曜）、全期間を見直して更新します（新しい配信は「最近の活動」から30分ごとに入ります）。
-    曲の一覧: YouTube のコメント欄に視聴者の方が書いたタイムスタンプから自動で読み取ったもの（曲名の表記はコメントのまま。抜けや間違いがあることがあります。メン限と、タイムスタンプの無い配信にはありません）。歌った人も、同じコメントのファンマーク（🍹 など）や名前から自動で読み取っています。書かれていない曲は「不明」と出します。ファンマークの表: にじさんじ Wiki。
+    曲の一覧: YouTube のコメント欄に視聴者の方が書いたタイムスタンプから自動で読み取ったもの（抜けや間違いがあることがあります。メン限と、タイムスタンプの無い配信にはありません）。歌った人も、同じコメントのファンマーク（🍹 など）や名前から自動で読み取っています。書かれていない曲は、配信中のチャットの反応が1人に集中していれば「推定」、それも無ければ「不明」と出します。曲名・歌手・ジャンルは、iTunes・Deezer・ニコニコ動画・AniSongDB と照合しています（自動の照合なので誤りもあります）。見つからなかった曲名には「未確認」と付けています。ファンマークの表: にじさんじ Wiki。
     <a href="wiki-draft.html">にじさんじ Wiki への更新案</a>。顔画像: にじさんじ公式サイト（© ANYCOLOR, Inc.）。
   </div>
 </div>
@@ -86,13 +87,14 @@
 <script src="classify.js?v=20261223a"></script>
 <script src="curation-store.js?v=20261223a"></script>
 <script src="watch-store.js?v=20261223a"></script>
-<script src="special-list.js?v=20270102b"></script>
+<script src="special-list.js?v=20270102c"></script>
 <script>
 // カラオケ（歌枠）の判定・種類（2026-12-22）。配信だけ（動画タブの歌ってみたは対象外）
 SpecialList.start({
   label: "カラオケ", field: "karaoke", dataUrl: "../data/nijisanji-karaoke.js", dataVar: "NIJISANJI_KARAOKE", tabs: ["live"],
   hideUpTo: 0,  // 隠さない（ユーザー指示）
   setlists: true,  // セットリストと曲での検索（ユーザー指示 2026-12-22）
+  volume: 20,  // 画面下のプレーヤーの音量の既定（ユーザー指示 2027-01-02）
   collab: true,  // ソロ／コラボを切り替えられるようにする（ユーザー指示）
   pick: /歌枠|うた枠|うたわく|カラオケ|karaoke|singing|\bsing\b|歌配信|お歌|【歌】|歌雑談|歌謡曲|歌リレー|歌うよ|歌います|歌う配信|歌ってく|歌っていく|弾き語り|アカペラ|uta ?waku/i,
   judge: function (it, c, t, v) {
@@ -103,15 +105,17 @@ SpecialList.start({
     if (c.kind === "歌枠" || /歌枠|うた枠|うたわく|カラオケ|karaoke|singing|\bsing\b|歌配信|お歌|【歌】|歌リレー|歌う配信|uta ?waku/i.test(t)) return "yes";
     return "cand";  // 歌雑談・弾き語り・「歌うよ」など、歌が中心か分からないもの
   },
+  // 曲のジャンルは曲DB（scrape/18）から。曲の一覧が無い配信だけ題名で判定する
+  genreTitle: { "アニメ": /アニソン|anime ?song/i, "ボカロ": /ボカロ|vocaloid/i, "洋楽": /洋楽|en ?song|英語/i, "懐メロ（1999年まで）": /昭和|懐メロ/i },
   tags: [
-    ["耐久", /耐久|まで歌|まで終われない|目標|endurance/i], ["リクエスト", /リクエスト|request|リク/i], ["アニソン", /アニソン|anime ?song/i],
-    ["ボカロ", /ボカロ|vocaloid/i], ["誕生日・記念", /誕生日|生誕|記念|周年|birthday|anniversary|万人/i], ["リレー・企画", /リレー|合同|企画|祭/i],
-    ["3D・オフ", /3d|オフ|スタジオ/i], ["弾き語り・アカペラ", /弾き語り|ギター|ピアノ|アカペラ|acapella/i], ["英語・洋楽", /english|洋楽|en ?song|英語/i],
-    ["懐メロ", /昭和|平成|懐メロ|年代/i], ["初見・練習", /初見|練習|はじめて|初めて/i], ["雑談まじり", /雑談|おしゃべり|chat/i]
+    ["耐久", /耐久|まで歌|まで終われない|目標|endurance/i], ["リクエスト", /リクエスト|request|リク/i], 
+    ["誕生日・記念", /誕生日|生誕|記念|周年|birthday|anniversary|万人/i], ["リレー・企画", /リレー|合同|企画|祭/i],
+    ["3D・オフ", /3d|オフ|スタジオ/i], ["弾き語り・アカペラ", /弾き語り|ギター|ピアノ|アカペラ|acapella/i],
+    ["初見・練習", /初見|練習|はじめて|初めて/i], ["雑談まじり", /雑談|おしゃべり|chat/i]
   ]
 });
 </script>
 <script src="/mobile-hub/hub-header.js"></script>
-<script src="/mobile-hub/mini-player.js?v=7b1bd8ea48"></script>
+<script src="/mobile-hub/mini-player.js?v=740ec15534"></script>
 </body>
 </html>

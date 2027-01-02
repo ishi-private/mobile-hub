@@ -56,6 +56,25 @@ def load_js(path, prefix):
     return json.loads(t[len(prefix):].rstrip(";")) if t.startswith(prefix) else None
 
 
+def original_titles(items, old=(), limit=200):
+    """YouTube の一覧は題名を英語に自動翻訳し、長いと「...」で切って返すことがある（共演者の名前が消えてコラボと分からなくなる。2027-01-02）。
+    日本語が無い・切れている題名だけ、oEmbed で配信者が付けた元の題名に直す。確かめたものには ot=1 を付け、次からは前回の結果を使う"""
+    known = {x["id"]: x["title"] for x in old if x.get("ot")}
+    todo = [x for x in items if x["title"].endswith("...") or not re.search(r"[ぁ-んァ-ヶ一-龥]", x["title"])]
+    n = 0
+    for x in todo:
+        if x["id"] in known:
+            x["title"], x["ot"] = known[x["id"]], 1
+        elif n < limit and not x.get("members"):
+            n += 1
+            try:
+                x["title"], x["ot"] = get(f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={x['id']}", True)["title"], 1
+            except Exception as e:  # noqa: BLE001  （限定公開・削除など。次回また試す）
+                print(f"[warn] 元の題名 {x['id']}: {str(e)[:60]}", file=sys.stderr)
+            time.sleep(0.2)
+    return n
+
+
 def targets(roster):
     units, livers = list(DEFAULT_UNITS), list(DEFAULT_LIVERS)
     try:
@@ -192,6 +211,8 @@ def main():
                 livers[s] = {"channelId": cids[s], "fetchedAt": datetime.now(JST).isoformat(timespec="seconds"), "items": items}
                 ok += 1
             print(f"[ok] {s}: {len(items)} 件")
+    n = original_titles([x for r in livers.values() for x in r["items"]], [x for r in ((old or {}).get("livers") or {}).values() for x in r["items"]])
+    print(f"[title] 元の題名を {n} 件確かめた")
     data = {"fetchedAt": datetime.now(JST).isoformat(timespec="seconds"), "days": args.days, "targets": slugs, "livers": livers}
     out.write_text(PREFIX + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     channel_cache.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
