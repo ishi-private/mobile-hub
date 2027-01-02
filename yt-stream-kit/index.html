@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yt-stream-kit｜説明とプライバシーポリシー</title>
+<!-- 2027-01-02 新規。Google の OAuth 設定（ホームページ・プライバシーポリシー）に登録している URL。場所と #privacy を変えない。 -->
+<style>
+  :root { color-scheme:dark; --bg:#14161b; --card:#1f222a; --ink:#eef0f5; --sub:#a9afbd; --line:#353a46; --accent:#8ab8ff; }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 120px; } nav.top { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; padding:12px 0; font-size:.84rem; }
+  a { color:var(--accent); overflow-wrap:anywhere; } nav.top a { color:var(--sub); text-decoration:none; }
+  h1 { font-size:1.5rem; margin:8px 0; } h2 { font-size:1.2rem; margin:34px 0 8px; padding-top:14px; border-top:1px solid var(--line); } h3 { font-size:1rem; margin:20px 0 4px; } p { margin:6px 0; } ul { padding-left:1.3em; margin:6px 0; } .s { color:var(--sub); font-size:.86rem; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot><a href="#about">説明</a><a href="#privacy">プライバシーポリシー</a><a href="#english">English</a></nav>
+  <h1 id="page-title">yt-stream-kit</h1>
+  <section id="about">
+    <p>YouTube のライブ配信を管理するための、個人用のデスクトップツールです。開発者本人が自分のチャンネルで使うもので、配布や一般向けの提供はしていません。</p>
+    <ul>
+      <li>どの再生リストにも入っていない自分の動画を、決めた規則で再生リストに追加する</li>
+      <li>配信中に付けた目印から目次を作り、利用者が操作したときに動画の説明欄へ書き込む</li>
+      <li>配信の経過時間や回線の状態を、配信ソフトの画面に表示する</li>
+    </ul>
+  </section>
+  <section id="privacy">
+    <h2>プライバシーポリシー</h2>
+    <p class="s">2027年1月2日 制定</p>
+    <p>このツールは YouTube API サービスを利用しています。利用には <a href="https://www.youtube.com/t/terms">YouTube 利用規約</a> が適用されます。Google による情報の扱いは <a href="https://policies.google.com/privacy">Google プライバシーポリシー</a> をご覧ください。</p>
+    <h3 id="privacy-data">扱う情報</h3>
+    <p>利用者が許可した YouTube チャンネルの、チャンネル名、動画・ライブ配信・再生リストの名前、ID、公開設定、説明欄などの情報です。</p>
+    <h3 id="privacy-use">使いみち</h3>
+    <p>上に書いた再生リストの整理と、目次の作成だけに使います。広告や分析、AI の学習には使いません。</p>
+    <h3 id="privacy-store">保存と共有</h3>
+    <p>情報は利用者のパソコンの中にだけ保存し、YouTube 以外の第三者へ送信、共有、販売しません。アクセス許可の情報は Windows の機能で暗号化して保存します。Cookie による追跡や、利用状況の収集は行いません。</p>
+    <h3 id="privacy-delete">許可の取り消しと削除</h3>
+    <p>許可は <a href="https://myaccount.google.com/connections">Google アカウントの接続管理</a> からいつでも取り消せます。保存した情報は、パソコンの <code>%LOCALAPPDATA%\yt-stream-kit</code> フォルダを削除すると消えます。</p>
+    <h3 id="privacy-contact">問い合わせ</h3>
+    <p>Google の許可画面に表示される、デベロッパーの連絡先へお願いします。</p>
+  </section>
+  <section id="english" lang="en">
+    <h2>English summary</h2>
+    <p>yt-stream-kit is a personal desktop tool used only by its developer to organize playlists and add chapters to videos on the developer's own YouTube channel. It uses YouTube API Services; the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> apply.</p>
+    <p>It accesses channel, video, live stream and playlist information of the authorized account. The data is stored only on the user's computer, is used only for the features above, and is never shared, sold, or used for advertising or AI training. Access can be revoked at any time from <a href="https://myaccount.google.com/connections">Google Account connections</a>, and stored data can be removed by deleting the local <code>%LOCALAPPDATA%\yt-stream-kit</code> folder.</p>
+  </section>
+</div>
+<script src="/mobile-hub/hub-header.js"></script>
+<script src="/mobile-hub/mini-player.js?v=7b1bd8ea48"></script>
+</body>
+</html>
