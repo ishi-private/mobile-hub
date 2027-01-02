@@ -107,6 +107,16 @@ ul.set a:hover, .perf a:hover { background: var(--card2); }
 .sn { min-width: 0; overflow-wrap: anywhere; }
 .sn small { color: var(--sub); margin-left: 6px; font-weight: 400; }
 ul.set li.hit .sn { font-weight: 700; }
+/* 歌った人（コラボの配信。2027-01-02） */
+.who { display: flex; flex-wrap: wrap; gap: 3px 5px; margin-top: 3px; }
+.pc { display: inline-flex; align-items: center; gap: 3px; font-size: 0.68rem; font-weight: 500; line-height: 1.5; padding: 0 7px 0 2px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); white-space: nowrap; }
+.pc img, .perf .pc img { width: 16px; height: 16px; aspect-ratio: auto; border-radius: 50%; object-fit: cover; background: #2e2b52; }
+.pc.all, .pc.un { padding: 0 7px; } .pc.un { border-style: dashed; }
+.pc.on { color: #1b1020; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+ul.set li.by a, .perf li.by a { background: rgba(255,126,182,0.16); box-shadow: inset 3px 0 0 var(--accent); }
+ul.set li.by a { padding-left: 9px; } ul.set li.by .sn { font-weight: 700; } ul.set li.by + li.by { margin-top: 2px; }
+ul.set li.nb, .perf li.nb, ul.songs > li.nb { opacity: 0.55; }
+.byn { margin-left: 8px; white-space: nowrap; color: var(--accent); font-weight: 700; } .nowho { margin: 0; padding: 2px 10px 6px; font-size: 0.72rem; color: var(--sub); }
 ul.songs { list-style: none; margin: 0; padding: 0; }
 .songs > li { border-bottom: 1px solid var(--line); }
 button.sg { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; font: inherit; font-size: 0.9rem; color: var(--ink); background: none; border: 0; padding: 9px 6px; cursor: pointer; }

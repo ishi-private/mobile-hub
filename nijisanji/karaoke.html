@@ -12,7 +12,7 @@
   曲名・アーティストで探せる（2026-12-22）: ../data/nijisanji-setlists.js（scrape/11。YouTube のコメント欄のタイムスタンプから。PC の build.ps1 が新しい分を足す）
   URL: karaoke.html?v=song&l=slug1,slug2&all=1&co=solo|collab|guest&tag=…&m=only|none&y=2025&q=…&sort=new|old|long
 -->
-<link rel="stylesheet" href="special-list.css?v=20261223a">
+<link rel="stylesheet" href="special-list.css?v=20270102a">
 <style>
   :root { --glow: #3a1d3c; --accent: #ff7eb6; --accent2: #ffb86b; --card2: #2c1f38; }
 </style>
@@ -35,11 +35,11 @@
   </nav>
 
   <h1 id="sp-title">カラオケ <small id="sp-count"></small></h1>
-  <p class="lead">推しユニットのメンバーと推しライバーのカラオケ（歌枠）配信（チャンネルの全期間）。種類はタイトルから自動で付けています。</p>
+  <p class="lead">推しユニットのメンバーと推しライバーのカラオケ（歌枠）配信（チャンネルの全期間）。種類はタイトルから自動で付けています。コラボの配信はセットリストに歌った人が出ます。ライバーを選ぶか名前で検索すると、その人が歌った曲に色が付きます。</p>
 
   <div class="viewbar" id="sp-viewbar">
     <div class="seg" id="sp-view"><button data-v="" aria-pressed="true">配信で見る</button><button data-v="song" aria-pressed="false">🎵 曲で探す</button></div>
-    <input type="search" id="sp-q" placeholder="曲名・アーティスト・配信タイトルで探す" aria-label="曲名・アーティスト・配信タイトルで探す">
+    <input type="search" id="sp-q" placeholder="曲名・アーティスト・歌った人・配信タイトルで探す" aria-label="曲名・アーティスト・歌った人・配信タイトルで探す">
     <span class="hint" id="sp-setinfo"></span>
   </div>
 
@@ -77,7 +77,7 @@
   <div class="foot" id="sp-credits">
     配信・動画: 各ライバーの YouTube チャンネル（サムネイルは YouTube の画像を直接表示）。🔒 はメンバー限定（見るにはメンバーシップが必要）。
     日付はメン限以外は正確な公開日時（取得が追いついていないものは概算）、メン限は「◯年前」などからの概算です。毎週1回（月曜）、全期間を見直して更新します（新しい配信は「最近の活動」から30分ごとに入ります）。
-    曲の一覧: YouTube のコメント欄に視聴者の方が書いたタイムスタンプから自動で読み取ったもの（曲名の表記はコメントのまま。抜けや間違いがあることがあります。メン限と、タイムスタンプの無い配信にはありません）。
+    曲の一覧: YouTube のコメント欄に視聴者の方が書いたタイムスタンプから自動で読み取ったもの（曲名の表記はコメントのまま。抜けや間違いがあることがあります。メン限と、タイムスタンプの無い配信にはありません）。歌った人も、同じコメントのファンマーク（🍹 など）や名前から自動で読み取っています。書かれていない曲は「不明」と出します。ファンマークの表: にじさんじ Wiki。
     <a href="wiki-draft.html">にじさんじ Wiki への更新案</a>。顔画像: にじさんじ公式サイト（© ANYCOLOR, Inc.）。
   </div>
 </div>
@@ -86,7 +86,7 @@
 <script src="classify.js?v=20261223a"></script>
 <script src="curation-store.js?v=20261223a"></script>
 <script src="watch-store.js?v=20261223a"></script>
-<script src="special-list.js?v=20261223b"></script>
+<script src="special-list.js?v=20270102a"></script>
 <script>
 // カラオケ（歌枠）の判定・種類（2026-12-22）。配信だけ（動画タブの歌ってみたは対象外）
 SpecialList.start({
@@ -112,6 +112,6 @@ SpecialList.start({
 });
 </script>
 <script src="/mobile-hub/hub-header.js"></script>
-<script src="/mobile-hub/mini-player.js?v=9bec383213"></script>
+<script src="/mobile-hub/mini-player.js?v=d106e04ab2"></script>
 </body>
 </html>

@@ -10,6 +10,9 @@
      例外は SOLO（自前の YouTube プレーヤーが主役のページ）。iframe の中では My Blocker の広告スキップが効かなくなるので、ふつうに移って続きの位置から流す。
    ・自分から流し始めるのは mobile-hub トップ・にじさんじ・リンク集だけ。ほかのページを直接開いたときは、直前（10分以内）まで流れていれば続きを流し、そうでなければ 🎵 ボタンだけ出す。
    ・ページ側のプレーヤー（PAGE_PLAYER・special-list.js）が開いている間は止めて隠し、閉じたら続きを流す。
+   ・複数のタブ（2027-01-02 ユーザー指示「複数のタブで同じ動画が再生されるように同期」）: 音を出すタブは1つ（started = true）。ほかのタブは remote に相手の状態を写して同じ曲・キューを出し、
+     ⏸・⏭・つぎの曲・✕ は相手へ送る（BroadcastChannel "song-loop"。同じブラウザの中だけ）。全タブで実際に流すと音が重なり、広告もタブの数だけ入るため。
+     ∧（動画を出す）を押すと、そのタブが続きの位置から引き継ぐ（take）。相手が返事をしない・閉じたときも引き継ぐ。両方が流し始めたら since が新しい方が残る。
    ・最初の曲はランダム。「つぎの曲」を押すと候補が9曲出て、選んだ曲がキューに入る（押した順）。キューが空なら曲の終わりでランダムに続ける。
    ・プレーヤーの iframe は必ず親ページの直下に置く（My Blocker の広告スキップが「親が最上位ページの /embed/ID」だけを対象にするため）。
      DOM の中で動かすと読み直しになるので、位置は CSS だけで変える（舞台の枠 #lp-screen が見えていればその上、見えなければ右下）。
@@ -38,8 +41,76 @@
   var restored = false, resumeAt = null, from = 0;  // restored = 前回の続きを読み込んだ（まだ流していない）、resumeAt = {k, t} 次に流すときの開始位置、from = 今の曲を流し始めた位置
   var SOLO = /\/(pokemon\/Matome\/op-ed|self\/anime-(op-ed|medley))\.html$/, PAGE_PLAYER = "#mini-player-bar:not([hidden]),#ae-player:not([hidden])";
   var PATH = location.origin + location.pathname, TOP = PATH === ROOT || PATH === ROOT + "index.html", AUTO = TOP || PATH.indexOf(NJ) === 0 || PATH === ROOT + "links.html";
-  var view = null, baseView = null, sd, fab, pk = null, frame = null, booted = false, chan = null;
+  var view = null, baseView = null, me = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), remote = null, since = 0, cmdN = 0, cmds = {}, orphanAt = 0, sd, fab, pk = null, frame = null, booted = false, chan = null;
   if (["all", "fav", "song", "live"].indexOf(pool) < 0) pool = "song";
+
+  function live() { return started || !!remote; }
+
+  // ── ほかのタブとの同期 ──
+  function post(m) { if (!chan) return; m.id = me; try { chan.postMessage(m); } catch (e) { /* 閉じた後 */ } }
+  function tell() {  // 今の状態をほかのタブへ（音を出しているタブだけ）
+    if (!started || !q[i].key) return;
+    post({ type: "state", since: since, q: q.slice(1), i: i - 1, paused: paused || armed || hushed, played: played, pool: pool, who: who });
+  }
+  function follow(m) {  // 相手の曲・キューを写す。同じ曲は今ある物を使い回す（カードを作り直さない・「つぎの曲」の印がずれない）
+    var mine = started; if (mine) { savePos(true); started = false; clearTimeout(moving); moving = 0; seek = wd = resumeAt = null; was = false; if (ready) player.pauseVideo(); }
+    var have = {}; q.forEach(function (x) { if (x.key) have[x.key] = x; }); songs.forEach(function (x) { if (!have[x.key]) have[x.key] = x; });
+    q = [INTRO].concat(m.q.map(function (x) { return have[x.key] || x; })); i = m.i + 1;
+    remote = m; orphanAt = 0; restored = armed = false; paused = m.paused; played = m.played; pool = m.pool; who = m.who; hint("");
+    if (pool === "live" || pool === "all") loadSets();
+    count(); if (view) view.clock(); paint();
+  }
+  function orphan() {  // 相手がいなくなった: 同じ曲の続きをいつでも流せる状態に戻す
+    if (!remote) return; var p = readPos(); remote = null; restored = true; paused = false;
+    resumeAt = p && p.k === q[i].key && p.t > 3 ? { k: p.k, t: p.t } : null; paint();
+  }
+  function take() {  // このタブで続きを流す
+    var p = readPos(), x = q[i]; cmds = {}; remote = null; restored = paused = false; if (!x.key) return;
+    resumeAt = p && p.k === x.key && p.t > 3 ? { k: p.k, t: p.t } : null; lead(); set(LS.off, ""); paint(); if (ready) cue(); else yt();
+  }
+  function lead() { started = true; since = Date.now(); orphanAt = 0; }
+  // 相手に頼む。1.5秒返事が無ければ、いなくなったとみなして自分で行う
+  function ask(c, arg, alone) {
+    var n = ++cmdN, to = remote.id; cmds[n] = alone || function () {}; post({ type: "cmd", to: to, n: n, c: c, arg: arg });
+    setTimeout(function () { var f = cmds[n]; if (!f) return; delete cmds[n]; if (remote && remote.id === to) orphan(); f(); }, 1500);
+  }
+  function askPlay() { ask("play", null, take); paused = false; btns(); }
+  function obey(m) {
+    post({ type: "ack", to: m.id, n: m.n }); var a = m.arg;
+    if (m.c === "go") go(a); else if (m.c === "song") playSong(a); else if (m.c === "close") close();
+    else if (m.c === "pause") { if (!paused) toggle(); } else if (m.c === "pool") { pool = a.pool; who = a.who; set(LS.pool, pool); set(LS.who, who); if (pool === "live" || pool === "all") loadSets(); count(); tell(); }
+    else if (m.c === "queue") {
+      var have = {}; q.concat(songs).forEach(function (x) { if (x.key) have[x.key] = x; });
+      q = q.slice(0, i + 1).concat(a.map(function (x) { return have[x.key] || x; })); paint();
+    }
+    else if (m.c === "play") {
+      if (hushed) { post({ type: "fail", to: m.id }); return; }  // このタブはページ側のプレーヤーを使っている
+      var t0 = ready ? player.getCurrentTime() || 0 : 0; set(LS.off, ""); if (paused) toggle(); else if (ready && player.getPlayerState() !== 1) player.playVideo(); paint();
+      // 裏のタブでは再生を始められない端末（iPad など）がある。3秒たっても動かなければ、頼んだタブに任せる（広告は状態 -1 のまま時刻が進む）
+      setTimeout(function () { if (!started || paused) return; var s = ready ? player.getPlayerState() : -1, t = ready ? player.getCurrentTime() || 0 : 0; if (s !== 1 && s !== 3 && Math.abs(t - t0) < .3) post({ type: "fail", to: m.id }); }, 3000);
+    }
+  }
+  function hear(m) {
+    if (!m || !m.type || m.id === me || (m.to && m.to !== me)) return;
+    if (m.type === "ask") { if (started) tell(); }
+    else if (m.type === "state") {
+      if (started && (since > m.since || (since === m.since && me > m.id))) { tell(); return; }  // こちらが後から流し始めた
+      if (remote && remote.id !== m.id && remote.since > m.since) return;
+      follow(m);
+    }
+    else if (m.type === "cmd") { if (started) obey(m); }
+    else if (m.type === "ack") delete cmds[m.n];
+    else if (m.type === "fail") { if (remote && remote.id === m.id) take(); }
+    else if (m.type === "bye" && remote && remote.id === m.id) { orphan(); if (m.playing) { orphanAt = Date.now(); adoptSoon(); } }
+  }
+  // 流していたタブが閉じられた: 見えているタブが続きを引き継ぐ（再読み込みなら、そのタブが自分で続きを流すので待つ）
+  function adoptSoon() {
+    setTimeout(function () {
+      if (!orphanAt || Date.now() - orphanAt > 15000 || document.hidden || live() || hushed || get(LS.off)) return;
+      post({ type: "ask" }); setTimeout(function () { if (orphanAt && !live() && !document.hidden && !hushed) take(); }, 400);
+    }, 1500);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && orphanAt) adoptSoon(); });
 
   // ── データ ──
   function libs() {
@@ -156,14 +227,16 @@
   function btns() {
     var b = sd.querySelector("[data-sd=pause]"), c = sd.querySelector("[data-sd=video]"), t = paused ? "▶" : "⏸";
     if (b.textContent !== t) { b.textContent = t; b.title = paused ? "再生" : "一時停止"; b.setAttribute("aria-label", b.title); }
-    if (c.getAttribute("aria-expanded") !== String(video)) { c.setAttribute("aria-expanded", String(video)); c.title = video ? "動画をしまう" : "動画を出す"; c.setAttribute("aria-label", c.title); }
+    var on = video && !remote, ct = remote ? "別のタブで再生中。押すとこのタブに移して動画を出す" : on ? "動画をしまう" : "動画を出す";
+    if (c.title !== ct) { c.setAttribute("aria-expanded", String(on)); c.title = ct; c.setAttribute("aria-label", ct); }
   }
-  function showVideo(on) { video = on; try { sessionStorage.setItem(LS.video, on ? "1" : ""); } catch (e) { /* 無視 */ } place(); }
+  function showVideo(on) { if (remote) { video = true; take(); return; } video = on; try { sessionStorage.setItem(LS.video, on ? "1" : ""); } catch (e) { /* 無視 */ } place(); }
   function toggle() {
+    if (remote) { if (paused) askPlay(); else { ask("pause"); paused = true; btns(); } return; }
     if (!ready || !started) return;
     if (paused) { paused = false; if (player.getPlayerState() !== 5 && player.getCurrentTime() > 0) player.playVideo(); else cue(); }
     else { paused = true; armed = false; hint(""); player.pauseVideo(); var p = readPos(); if (p) { p.p = false; set(LS.pos, JSON.stringify(p)); } }
-    btns();
+    btns(); tell();
   }
   function makeFab() { fab = document.createElement("button"); fab.type = "button"; fab.id = "sd-fab"; fab.textContent = "🎵 曲を流す"; document.body.appendChild(fab); }
   function fav(b, id) { b.disabled = true; P.toggleFav(id).catch(function (x) { say("★を保存できませんでした: " + x.message); }).then(function () { b.disabled = false; }); }
@@ -171,9 +244,9 @@
   function names(x) { var n = x.livers.map(name); return n.slice(0, 3).join("・") + (n.length > 3 ? " ほか" + (n.length - 3) + "人" : ""); }
   function nextText() { var n = q.length - i - 1; return n > 0 ? "つぎ: " + q[i + 1].title + (n > 1 ? "（ほか" + (n - 1) + "曲）" : "") : "つぎ: おまかせ（ランダム）"; }
   function paint() {
-    var x = q[i]; save();
+    var x = q[i]; save(); tell();
     if (x.key) {
-      var t = sd.querySelector(".t"); t.textContent = "♪ " + x.title; t.title = x.title; t.href = url(x); var th = sd.querySelector(".th"), im = "https://i.ytimg.com/vi/" + x.id + "/mqdefault.jpg"; if (th.src !== im) th.src = im; sd.querySelector(".n").textContent = names(x) + "｜" + nextText();
+      var t = sd.querySelector(".t"); t.textContent = "♪ " + x.title; t.title = x.title; t.href = url(x); var th = sd.querySelector(".th"), im = "https://i.ytimg.com/vi/" + x.id + "/mqdefault.jpg"; if (th.src !== im) th.src = im; sd.querySelector(".n").textContent = (remote ? "別のタブで再生中｜" : "") + names(x) + "｜" + nextText();
       var f = sd.querySelector("[data-sd=fav]"), on = P.isFav(x.id); f.hidden = !x.song; f.style.display = x.song ? "" : "none"; f.textContent = on ? "★" : "☆"; f.setAttribute("aria-pressed", String(on)); f.setAttribute("aria-label", on ? "好きな曲から外す" : "好きな曲に入れる");
     }
     if (view) view.paint(); if (pk) pk.paint(); place();
@@ -184,19 +257,19 @@
   // ── プレーヤーの置き場所 ──
   var padStyle = "html.sd-pad body{padding-bottom:290px!important}html.sd-pad.sd-min body{padding-bottom:140px!important}";
   function place() {
-    if (!sd) return; var x = q[i], shut = !started || hushed || !x.key || !!get(LS.off), st = null;
-    if (view && !shut) {
+    if (!sd) return; var x = q[i], shut = !live() || hushed || !x.key || !!get(LS.off), st = null;
+    if (view && !shut && !remote) {
       var r = view.$("lp-screen").getBoundingClientRect(), h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
       if (r.height && h > r.height * .45) st = r;
     }
     sd.classList.toggle("stage", !!st); sd.classList.toggle("fix", !!st && !!frame); sd.classList.toggle("off", shut || (!!st && moving > 0));
-    var min = !st && !video, yf = sd.querySelector(".v iframe"); sd.classList.toggle("min", min); btns();
+    var min = !st && (!video || !!remote), yf = sd.querySelector(".v iframe"); sd.classList.toggle("min", min); btns();
     if (yf && yf.tabIndex !== (min ? -1 : 0)) { yf.tabIndex = min ? -1 : 0; yf.setAttribute("aria-hidden", String(min)); }
     if (st) { sd.style.cssText = "left:" + (st.left + (frame ? 0 : scrollX)) + "px;top:" + (st.top + (frame ? 0 : scrollY)) + "px;width:" + st.width + "px;height:" + st.height + "px"; }
     else sd.style.cssText = corner(8);
     fab.style.cssText = corner(16);
     var ft = started || restored ? "▶ 曲の続き" : "🎵 曲を流す"; if (fab.textContent !== ft) fab.textContent = ft;
-    fab.hidden = !(booted && !hushed && get(LS.off) || (booted && !started && !view && !hushed));
+    fab.hidden = !(booted && !hushed && get(LS.off) || (booted && !live() && !view && !hushed));
     var w = frame ? frame.contentWindow : window; try { w.document.documentElement.classList.toggle("sd-pad", !shut && !st); w.document.documentElement.classList.toggle("sd-min", min); } catch (e) { /* 読み込み中 */ }
   }
   // ページ側の右下・下端に固定された部品（推しを編集・保存バー）と重ならないように持ち上げる
@@ -240,7 +313,7 @@
         Object.keys(dom).forEach(function (n) { dom[n].classList.toggle("now", +n === i); dom[n].inert = +n !== i; });
         [].forEach.call(doc.querySelectorAll("[data-go='-1']"), function (b) { b.disabled = i <= 1; });
         [].forEach.call(doc.querySelectorAll("[data-fav]"), function (b) { var on = P.isFav(b.dataset.fav); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "好きな曲から外す" : "好きな曲に入れる"); });
-        doc.body.classList.toggle("lp-on", started); $("lp-next").textContent = started ? nextText() : "";
+        doc.body.classList.toggle("lp-on", live()); $("lp-next").textContent = live() ? (remote ? "別のタブで再生中（右下の ∧ でこのタブに移せます）｜" : "") + nextText() : "";
         var x = q[i], e = $("lp-src");  // いま流れている曲の出典
         e.innerHTML = !x.key ? "<li>再生を始めると、ここに元の動画が出ます。</li>" : '<li>曲: <b>' + esc(x.title) + "</b>（" + esc(x.kind) + (x.date ? "・" + esc(x.date) : "") + "）</li><li>歌: " + x.livers.map(name).map(esc).join("・") + "</li>" +
           '<li>' + (x.stream ? "元の配信: " : "元の動画: ") + '<a href="' + url(x) + '" target="_blank" rel="noopener">' + esc(x.stream ? x.ch : x.title) + "</a>" + (x.song && x.ch ? "（" + esc(x.ch) + "）" : "") + "</li>";
@@ -250,6 +323,7 @@
       count: function () {
         var a = usable(songs), n = { fav: a.filter(function (x) { return P.isFav(x.id); }).length, song: a.length, live: sets ? usable(sets).length : 0 }; n.all = n.song + n.live;
         [].forEach.call($("lp-pool").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === pool)); b.querySelector("span").textContent = !sets && (b.dataset.v === "live" || b.dataset.v === "all") ? "…" : n[b.dataset.v].toLocaleString(); });
+        if ($("lp-who").value !== who) $("lp-who").value = who;  // 別のタブで変えたとき
         if (note && $("lp-msg").textContent !== note) $("lp-msg").textContent = note;
       }
     };
@@ -259,13 +333,13 @@
       count(); var none = !groups().some(function (g) { return g.length; }) && !(!sets && (pool === "live" || pool === "all"));
       v.say(none ? (pool === "fav" ? "★の曲がありません。カードの ☆ を押すと入ります" : setsNg && pool === "live" ? "歌枠のデータを読み込めませんでした" : "条件に合う曲がありません")
         : pool === "live" || pool === "all" ? "歌枠の曲は長い配信の途中から流すので、始まるまでに広告が多めに入ります（始まらない曲は自動で次へ進みます）" : "");
-      if (!started) first();
+      if (remote) ask("pool", { pool: pool, who: who }); else if (!started) first();
     }
     $("lp-pool").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; pool = b.dataset.v; set(LS.pool, pool); changed(); });
     $("lp-who").addEventListener("change", function () { who = this.value; set(LS.who, who); changed(); });
     $("lp").addEventListener("click", function (e) {
       if (e.target.closest(".start")) { go(1); return; }
-      var g = e.target.closest("[data-go]"); if (g) { if (g.dataset.go === "-1") go(-1); else if (!started) go(1); else pick(); return; }
+      var g = e.target.closest("[data-go]"); if (g) { if (g.dataset.go === "-1") go(-1); else if (!live()) go(1); else pick(); return; }
       if (e.target.closest("[data-skip]")) { go(1); return; }
       var f = e.target.closest("[data-fav]"); if (f) fav(f, f.dataset.fav);
     });
@@ -305,15 +379,17 @@
     el.addEventListener("click", function (e) {
       if (e.target === el) { shut(); return; }
       var b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.n) { var x = list[b.dataset.n], k = q.indexOf(x, i + 1); if (k > i) q.splice(k, 1); else q.push(used(x)); paint(); }
-      else if (b.dataset.del) { q.splice(i + 1 + +b.dataset.del, 1); paint(); }
+      if (b.dataset.n) { var x = list[b.dataset.n], k = q.indexOf(x, i + 1); if (k > i) q.splice(k, 1); else q.push(used(x)); queued(); }
+      else if (b.dataset.del) { q.splice(i + 1 + +b.dataset.del, 1); queued(); }
       else if (b.dataset.p === "re") { list = nine(); cards(); }
-      else if (b.dataset.p === "pool") { pool = pool === "fav" ? "song" : "fav"; set(LS.pool, pool); count(); list = nine(); cards(); if (pool === "fav" && !favs()) pk.say("★の曲がまだありません。プレイヤーの ☆ を押すと入ります"); }
+      else if (b.dataset.p === "pool") { pool = pool === "fav" ? "song" : "fav"; set(LS.pool, pool); if (remote) ask("pool", { pool: pool, who: who }); count(); list = nine(); cards(); if (pool === "fav" && !favs()) pk.say("★の曲がまだありません。プレイヤーの ☆ を押すと入ります"); }
       else if (b.dataset.p === "skip") { shut(); go(1); }
       else if (b.dataset.p === "x") shut();
     });
     document.body.appendChild(el); document.addEventListener("keydown", key); cards(); el.querySelector("[data-p=x]").focus({ preventScroll: true });
   }
+
+  function queued() { paint(); if (remote) ask("queue", q.slice(i + 1)); }
 
   // ── 再生 ──
   function cue() {
@@ -329,22 +405,25 @@
   }
   function go(d) {
     if (!booted) return;
-    if (d > 0 && !started && restored) { restored = false; started = true; set(LS.off, ""); paint(); cue(); return; }  // 前回の続き
+    if (remote) { ask("go", d, function () { go(d); }); return; }
+    if (d > 0 && !started && restored) { restored = false; lead(); set(LS.off, ""); paint(); cue(); return; }  // 前回の続き
     var n = i + d; if (n < 1) return; restored = false; resumeAt = null;
     if (n >= q.length) { var x = auto(); if (!x) { say("条件に合う曲がありません"); return; } q.push(used(x)); }
     if (d > 0) set(LS.off, "");
-    i = n; started = true;
+    i = n; if (!started) lead();
     if (i > 40) { q.splice(1, i - 20); i = 20; }  // 長く流しても溜め込まない
     paint(); cue();
   }
   function first() { restored = false; resumeAt = null; q.length = 1; i = 0; var x = auto(); if (x) q.push(used(x)); paint(); }
-  function close() { savePos(true); set(LS.off, "1"); if (ready) player.pauseVideo(); paint(); }
-  function open() { set(LS.off, ""); if (!started) { go(1); return; } paint(); if (ready && player.getPlayerState() !== 5 && player.getCurrentTime() > 0) player.playVideo(); else cue(); }
+  function close() { if (remote) { ask("close"); set(LS.off, "1"); paint(); return; } savePos(true); set(LS.off, "1"); if (ready) player.pauseVideo(); paint(); }
+  function open() { set(LS.off, ""); if (remote) { paint(); askPlay(); return; } if (!started) { go(1); return; } paint(); if (ready && player.getPlayerState() !== 5 && player.getCurrentTime() > 0) player.playVideo(); else cue(); }
   // ほかのプレーヤーを使う間は止めて隠す。why: api = ページが呼んだ（カラオケ・ASMR の画面下）、page = ページ側のプレーヤーが開いている（PAGE_PLAYER）
   var why = { api: false, page: false }, was = false;
   function hush(on) { why.api = !!on; hushing(); }
   function hushing() {
-    var on = why.api || why.page; if (hushed === on) return; hushed = on; if (!sd) return; place(); if (!started || get(LS.off)) return;
+    var on = why.api || why.page; if (hushed === on) return; hushed = on; if (!sd) return; place();
+    if (remote && !get(LS.off)) { if (on) { was = !paused; if (was) { ask("pause"); paused = true; } } else if (was) { was = false; askPlay(); } return; }
+    tell(); if (!started || get(LS.off)) return;
     if (on) { was = !paused && (!ready || player.getPlayerState() !== 2); if (ready) { savePos(true); player.pauseVideo(); } }
     else if (was) { if (ready && player.getPlayerState() !== 5 && player.getCurrentTime() > 0) player.playVideo(); else cue(); }
   }
@@ -370,16 +449,18 @@
   }
   // 続きの位置から始まらなかったら、次の曲へ飛ばさず同じ曲の頭から流し直す（1回だけ。流し直すと from が頭になる）
   function again() { var x = q[i]; if (!x.key || from <= (x.t || 0)) return false; resumeAt = null; cue(); return true; }
+  var ytOn = false;
   function yt() {
-    var old = window.onYouTubeIframeAPIReady;
+    if (ytOn) return; ytOn = true; var old = window.onYouTubeIframeAPIReady;
     function make() {
       // 最初の動画IDを付けて作る（付けないと iframe の URL が /embed/? になり、My Blocker の広告スキップの対象から外れる）
       var f = q[i].key ? q[i] : q[i + 1] || songs[0];
       player = new window.YT.Player("sd-yt", { videoId: f.id, width: "100%", height: "100%", host: "https://www.youtube.com", playerVars: { playsinline: 1, rel: 0 }, events: {
-        onReady: function () { ready = true; if (started && !get(LS.off)) cue(); },
+        onReady: function () { ready = true; if (remote) return; if (started && !get(LS.off)) cue(); },
         onStateChange: function (e) {
-          if (e.data === 1) { errs = 0; armed = paused = false; asked = true; hint(""); if (chan) chan.postMessage("play"); }
-          if (e.data === 2 && !moving) paused = true;
+          if (!started) { if (e.data === 1) player.pauseVideo(); return; }  // 別のタブに移した後
+          if (e.data === 1) { errs = 0; armed = paused = false; asked = true; hint(""); tell(); }
+          if (e.data === 2 && !moving && !paused) { paused = true; tell(); }
           btns();
           if (e.data === 2 && !hushed && !get(LS.off)) savePos(false);  // 手で止めた: 次に開いたときも勝手に流さない
           if (e.data === 0 && started && !moving && !hushed && q[i].key) go(1);
@@ -398,7 +479,7 @@
     if (!wd) return false; var st = player.getPlayerState(), t = player.getCurrentTime() || 0, now = Date.now();
     if (st === 1 && (!from || t > from - 8)) { wd = null; dead = 0; return false; }
     // ブラウザに自動再生を止められた: 案内を出し、最初のタップで流す
-    if (!asked && now - cueAt > 4500 && st !== 1 && st !== 3 && t < .2) { armed = asked = true; hint("▶ 画面をタップすると流れます"); }
+    if (!asked && now - cueAt > 4500 && st !== 1 && st !== 3 && t < .2) { armed = asked = true; hint("▶ 画面をタップすると流れます"); tell(); }
     if (armed && t > .2) { armed = false; hint(""); }
     if (st === 2 || st === 5 || paused || armed || document.hidden) { wd.at = wd.from = now; return false; }  // 一時停止中・裏のタブは数えない
     if (Math.abs(t - wd.t) > .2) { wd.t = t; wd.at = now; }
@@ -482,8 +563,9 @@
     win.SongLoop = { start: function (c) { attach(win, c); }, playSong: playSong, go: go, now: now, hush: hush, host: window };
   }
   var childFn = null;
-  function now() { var x = q[i]; return started && x.key ? x : null; }
+  function now() { var x = q[i]; return live() && x.key ? x : null; }
   function playSong(id) {  // 一覧から: 今の曲の次に差し込んですぐ流す（キューは残す）
+    if (remote) { ask("song", id, function () { playSong(id); }); return; }
     var x = songs.filter(function (s) { return s.id === id; })[0]; if (!x) return; if (!started && !restored) q.length = i + 1; restored = false;
     q.splice(i + 1, 0, used(x)); go(1); if (view) view.$("lp").scrollIntoView({ block: "start" });
   }
@@ -492,28 +574,35 @@
     if (booted) { paint(); return; } build(); wire(window); booted = true;
     P.onChange(function () { count(); paint(); if (childFn) childFn(); });
     if (pool === "live" || pool === "all") loadSets();
-    if (window.BroadcastChannel) {  // 別のタブで流れ始めたら、こちらは止める
-      chan = new BroadcastChannel("song-loop"); chan.onmessage = function (e) {
-        if (e.data === "ask" && ready && started && player.getPlayerState() === 1) chan.postMessage("busy");
-        if (e.data === "busy") busy = true; if (e.data === "play" && ready && started) player.pauseVideo();
-      };
-      chan.postMessage("ask");
-    }
     var prev = restore(); if (!prev) first(); else paint();
+    channel(); post({ type: "ask" });  // 流しているタブがあれば state が返り、follow で同じ曲になる
     setTimeout(function () {
-      if (!started && (force || (!busy && !get(LS.off) && (prev ? prev.play : !stage)))) go(1);
+      if (remote) { if (force && paused) askPlay(); place(); return; }
+      if (!started && (force || (!get(LS.off) && (prev ? prev.play : !stage)))) go(1);
       yt(); place();
-    }, 250);
+    }, 300);
   }
-  var busy = false;
-  var api = window.SongLoop = { isHost: true, P: null, adopt: adopt, start: function (c) { libs().then(function () { attach(window, c); }); }, playSong: playSong, go: go, now: now, hush: hush, host: window, queue: function () { return q.slice(i + 1); }, player: function () { return player; }, state: function () { return { i: i, started: started, framed: !!frame, stage: sd && sd.classList.contains("stage"), off: sd && sd.classList.contains("off") }; } };
-  window.addEventListener("pagehide", function () { if (ready && player.getPlayerState() === 1) savePos(true); });
+  // まだプレイヤーを出していないページ（🎵 ボタンだけ）も、別のタブで流れ始めたら同じ曲を出す。データを読むのは見えているときだけ
+  var wake = null;
+  function channel() {
+    if (chan || !window.BroadcastChannel) return;
+    chan = new BroadcastChannel("song-loop"); chan.onmessage = function (e) { if (booted) hear(e.data); else if (wake && e.data && e.data.type === "state") wake(); };
+  }
+  var api = window.SongLoop = { isHost: true, P: null, adopt: adopt, start: function (c) { libs().then(function () { attach(window, c); }); }, playSong: playSong, go: go, now: now, hush: hush, host: window, queue: function () { return q.slice(i + 1); }, player: function () { return player; }, state: function () { return { i: i, started: started, remote: remote && remote.id, paused: paused, key: q[i].key, queue: q.length - i - 1, framed: !!frame, stage: sd && sd.classList.contains("stage"), off: sd && sd.classList.contains("off") }; } };
+  window.addEventListener("pagehide", function () { if (!started) return; var on = ready && !paused && !armed && !hushed; if (ready && player.getPlayerState() === 1) savePos(true); post({ type: "bye", playing: on }); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted && booted) { post({ type: "ask" }); tell(); } });
   if (!document.getElementById("lp")) {  // 舞台の無いページ: 読み込みが落ち着いてから右下に出す
     var kick = function () { setTimeout(function () {
       var p = readPos(), go1 = function (force) { return libs().then(function () { boot(false, force); }); };
       if (!get(LS.off) && (AUTO || (p && p.p && Date.now() - p.at < FRESH))) { go1(false).catch(function () { /* データが読めなければ出さない */ }); return; }
       css(); makeFab(); fab.style.cssText = corner(16); if (get(LS.state)) fab.textContent = "▶ 曲の続き";  // ボタンだけ。曲のデータは押されてから読む
-      fab.onclick = function () { fab.disabled = true; go1(true).catch(function () { fab.textContent = "読み込めませんでした"; }).then(function () { fab.disabled = false; }); };
+      var busy = false; wake = function () {
+        if (busy || get(LS.off)) return; if (document.hidden) { late = true; return; }
+        busy = true; go1(false).catch(function () { busy = false; });
+      };
+      var late = false; document.addEventListener("visibilitychange", function () { if (late && !document.hidden && !booted) { late = false; post({ type: "ask" }); } });
+      channel();
+      fab.onclick = function () { busy = true; fab.disabled = true; go1(true).catch(function () { fab.textContent = "読み込めませんでした"; }).then(function () { fab.disabled = false; }); };
     }, 300); };
     if (document.readyState === "complete") kick(); else window.addEventListener("load", kick);
   }
