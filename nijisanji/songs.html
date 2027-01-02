@@ -7,10 +7,10 @@
 <!--
   推しの歌動画（歌ってみた・オリジナル曲）のまとめ（2026-12-23 ユーザー指示。歌枠は karaoke.html）。
   データ: ../data/nijisanji-songs.js（scrape/15。本人のチャンネルの動画＋Wiki の歌動画の欄＝ほかのチャンネルで公開されたコラボも入る）
-  ★（好きな曲）は mobile-hub トップで流れる曲。整理データ part=gallery の songFav・songOff。再生と★の保存は ../hub-player.js
+  ★（お気に入り）は 2027-01-02 にユーザー指示で画面から外した（保存済みの songFav は消していない）。「歌動画ではない」= 整理データ part=gallery の songOff（../hub-player.js）
   上の「推しの歌エンドレス」（横に送るランダム再生。mini-player.js。2026-12-23 ユーザー指示）は「七瀬さんの話エンドレス」https://endless-7.netlify.app/ の配色・配置・動きを手本にした。
   ロゴ・イラストは転用せず、図形は自作、人物はにじさんじ公式サイトの画像。下は情報ソース一覧、その下の「一覧から探す」が従来の歌動画の一覧。
-  URL（一覧の絞り込み。付いていれば一覧を開く）: songs.html?l=slug1,slug2&k=fav|cover|original&co=solo|collab&y=2025&q=…&sort=new|old
+  URL（一覧の絞り込み。付いていれば一覧を開く）: songs.html?l=slug1,slug2&k=cover|original&co=solo|collab&y=2025&q=…&sort=new|old
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700;800;900&display=swap">
@@ -55,7 +55,7 @@
   .cap { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 10px; } .cap p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cap .ct { flex: 1; min-width: 0; } .cap .tt { font-weight: 800; font-size: .95rem; } .cap .by { font-size: .76rem; color: var(--sub); }
   .cap .more { flex: none; font-size: .86rem; font-weight: 700; color: #d14f4e; text-decoration: none; border-bottom: 2px solid var(--red); }
-  .star { flex: none; font: inherit; font-size: 1.5rem; line-height: 1; border: 0; background: none; color: #c9a9a9; cursor: pointer; padding: 6px; } .star[aria-pressed="true"] { color: #f0a92c; }
+  
   .screen { position: absolute; top: 5px; left: calc(50% - var(--w) / 2 + 5px); width: calc(var(--w) - 10px); aspect-ratio: 16/9; background: #000; visibility: hidden; z-index: 3; }
   .screen.on { visibility: visible; } .screen iframe { width: 100%; height: 100%; border: 0; display: block; }
   .arw { position: absolute; top: 50%; z-index: 5; transform: translate(-50%, -62%); display: flex; flex-direction: column; align-items: center; gap: 16px; font: inherit; font-size: 1.15rem; font-weight: 700; color: var(--ink); border: 0; background: none; cursor: pointer; padding: 0; transition: color .5s; white-space: nowrap; }
@@ -108,8 +108,6 @@
   .item .thumb:hover .play, .item .thumb:focus-visible .play, .item.now .play { opacity: 1; }
   .item.now { border-color: var(--accent); }
   .item.off { opacity: .45; }
-  .item .fav { margin-left: auto; font: inherit; font-size: .78rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--sub); padding: 4px 11px; cursor: pointer; }
-  .item .fav[aria-pressed="true"] { color: #ffd479; border-color: #ffd479; }
   .who { display: flex; gap: 4px; flex-wrap: wrap; font-size: .7rem; color: var(--sub); }
   .more-btn { display: block; margin: 16px auto; }
   .more-btn[hidden] { display: none; }
@@ -142,18 +140,18 @@
       <h1 class="logo" id="so-title"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="78" r="66" fill="#fff" stroke="#bfdfff" stroke-width="4"/><circle cx="75" cy="78" r="57" fill="#eb8d8c" stroke="#d95554" stroke-width="3"/><g fill="none" stroke="#f7b9b8" stroke-width="2"><circle cx="75" cy="78" r="47"/><circle cx="75" cy="78" r="39"/><circle cx="75" cy="78" r="31"/></g><circle cx="75" cy="78" r="22" fill="#ffe3e4"/><path d="M71 90V66l14-4v21" fill="none" stroke="#d95554" stroke-width="4" stroke-linejoin="round"/><circle cx="67" cy="90" r="5" fill="#d95554"/><circle cx="81" cy="84" r="5" fill="#d95554"/></svg><b>推しの歌<i>エンドレス</i></b></h1>
       <div class="clock"><p>聴いた時間</p><b id="lp-clock">00:00:00</b></div>
     </div>
-    <div class="stagewrap"><div class="stage" id="lp-stage"><div class="track" id="lp-track"></div><div class="screen" id="lp-screen"></div></div><div class="arws"><button type="button" class="arw prev" data-go="-1" disabled>まえの曲<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button><button type="button" class="arw next" data-go="1">つぎの曲<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button></div></div>
-    <div class="opts"><div class="ps" id="lp-pool" role="group" aria-label="流す曲"><button type="button" data-v="song">歌動画<span></span></button><button type="button" data-v="live">歌枠の1曲<span></span></button><button type="button" data-v="all">ぜんぶ<span></span></button><button type="button" data-v="fav">★ 好きな曲<span></span></button></div>
+    <div class="stagewrap"><div class="stage" id="lp-stage"><div class="track" id="lp-track"></div><div class="screen" id="lp-screen"></div></div><div class="arws"><button type="button" class="arw prev" data-go="-1" disabled>前へ<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button><button type="button" class="arw next" data-go="1">次へ<span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 8c0-4 4-6 7-4l31 22c3 2 3 6 0 8L11 56c-3 2-7 0-7-4z"/><rect x="50" y="3" width="6" height="54" rx="3"/></svg></span></button></div></div>
+    <div class="opts"><div class="ps" id="lp-pool" role="group" aria-label="流す曲"><button type="button" data-v="song">歌動画<span></span></button><button type="button" data-v="live">歌枠の1曲<span></span></button><button type="button" data-v="all">ぜんぶ<span></span></button></div>
       <select id="lp-who" aria-label="だれの曲を流すか"></select></div>
-    <p class="nx"><span id="lp-next"></span><button type="button" data-skip="1">⏭ 今すぐ次へ</button></p>
+    <p class="nx"><span id="lp-next"></span><button type="button" data-pick="1">曲を選ぶ</button></p>
     <p id="lp-msg" role="status"></p>
   </section>
-  <template id="lp-intro"><div class="in"><div class="bd"><p><em>推しの歌</em>が<em>ずっと続く！</em><br>なにが来るかは<em>おたのしみ</em></p><p class="sm">最初の1曲はランダム。そのあとは「つぎの曲」を押すと出る9曲から選べます。</p><button type="button" class="start">視聴を開始！</button></div><img class="art" id="lp-art" alt=""></div></template>
+  <template id="lp-intro"><div class="in"><div class="bd"><p><em>推しの歌</em>が<em>ずっと続く！</em><br>なにが来るかは<em>おたのしみ</em></p><p class="sm">流したい曲があるときは「曲を選ぶ」で、9曲の候補から決められます。</p><button type="button" class="start">視聴を開始！</button></div><img class="art" id="lp-art" alt=""></div></template>
 
   <section class="credit" id="lp-credit" aria-label="情報ソース一覧"><svg class="c c2" viewBox="0 0 220 130" aria-hidden="true"><g stroke-linecap="round" stroke-width="12"><g stroke="#ffd4d7" transform="translate(5 5)"><path d="M40 100L170 8"/><path d="M150 62L212 18"/></g><path stroke="#eb6968" d="M40 100L170 8"/><path stroke="#b5e063" d="M150 62L212 18"/><path stroke="#eb6968" d="M18 116h.1"/><path stroke="#b5e063" d="M130 77h.1"/></g></svg><svg class="c c1" viewBox="0 0 108 110" aria-hidden="true"><circle cx="55" cy="11" r="5" fill="#ffd4d7"/><circle cx="52" cy="8" r="5" fill="#eb6968"/><circle cx="40" cy="26" r="5" fill="#ffd4d7"/><circle cx="37" cy="23" r="5" fill="#eb6968"/><circle cx="70" cy="26" r="5" fill="#ffd4d7"/><circle cx="67" cy="23" r="5" fill="#eb6968"/><circle cx="25" cy="41" r="5" fill="#ffd4d7"/><circle cx="22" cy="38" r="5" fill="#eb6968"/><circle cx="55" cy="41" r="5" fill="#ffd4d7"/><circle cx="52" cy="38" r="5" fill="#eb6968"/><circle cx="85" cy="41" r="5" fill="#ffd4d7"/><circle cx="82" cy="38" r="5" fill="#eb6968"/><circle cx="10" cy="56" r="5" fill="#ffd4d7"/><circle cx="7" cy="53" r="5" fill="#eb6968"/><circle cx="40" cy="56" r="5" fill="#ffd4d7"/><circle cx="37" cy="53" r="5" fill="#eb6968"/><circle cx="70" cy="56" r="5" fill="#ffd4d7"/><circle cx="67" cy="53" r="5" fill="#eb6968"/><circle cx="100" cy="56" r="5" fill="#ffd4d7"/><circle cx="97" cy="53" r="5" fill="#eb6968"/><circle cx="25" cy="71" r="5" fill="#ffd4d7"/><circle cx="22" cy="68" r="5" fill="#eb6968"/><circle cx="55" cy="71" r="5" fill="#ffd4d7"/><circle cx="52" cy="68" r="5" fill="#eb6968"/><circle cx="85" cy="71" r="5" fill="#ffd4d7"/><circle cx="82" cy="68" r="5" fill="#eb6968"/><circle cx="40" cy="86" r="5" fill="#ffd4d7"/><circle cx="37" cy="83" r="5" fill="#eb6968"/><circle cx="70" cy="86" r="5" fill="#ffd4d7"/><circle cx="67" cy="83" r="5" fill="#eb6968"/><circle cx="55" cy="101" r="5" fill="#ffd4d7"/><circle cx="52" cy="98" r="5" fill="#eb6968"/></svg>
     <h2 id="src-now">いま流れている曲の出典</h2><ul id="lp-src"></ul>
     <h2 id="src-about">このページについて</h2>
-    <ul><li>推しの歌を、曲単位で流し続ける個人のページです（非公式）。何も選ばなければランダムに続きます。</li><li>にじさんじのほかのページに移っても、右下の小さなプレイヤーで流れ続けます。</li><li>YouTube の公式の埋め込みプレーヤーを使っています。</li><li><b>★ を付けた歌動画</b>は、<a href="../index.html">mobile-hub のトップ</a>を開いたときにも流れます。</li></ul>
+    <ul><li>推しの歌を、曲単位で流し続ける個人のページです（非公式）。何も選ばなければランダムに続きます。</li><li>にじさんじのほかのページに移っても、右下の小さなプレイヤーで流れ続けます。</li><li>YouTube の公式の埋め込みプレーヤーを使っています。</li></ul>
     <h2 id="src-list">情報ソース</h2>
     <ul>
       <li>歌動画（<span id="so-count"></span>）: 各ライバーの YouTube チャンネルと、<a href="https://wikiwiki.jp/nijisanji/" target="_blank" rel="noopener">にじさんじ Wiki</a> の各ライバーの歌動画の欄</li>
@@ -167,7 +165,7 @@
 
   <details class="browse" id="so-browse"><summary>歌動画を一覧から探す・整理する</summary>
   <div class="viewbar" id="so-viewbar">
-    <div class="seg" id="so-kind"><button data-v="">すべて</button><button data-v="fav">★ 好きな曲</button><button data-v="cover">歌ってみた</button><button data-v="original">オリジナル</button></div>
+    <div class="seg" id="so-kind"><button data-v="">すべて</button><button data-v="cover">歌ってみた</button><button data-v="original">オリジナル</button></div>
     <input type="search" id="so-q" placeholder="曲名・歌っている人・チャンネルで探す" aria-label="曲名・歌っている人・チャンネルで探す">
   </div>
   <div class="livers" id="so-livers" aria-label="ライバー"></div>
@@ -195,12 +193,12 @@
 <script src="../data/nijisanji-songs.js?v=20261223b"></script>
 <script src="../data/nijisanji-gallery.js?v=20261223a"></script>
 <script src="../hub-player.js?v=20261223e"></script>
-<script src="../mini-player.js?v=d106e04ab2"></script>
+<script src="../mini-player.js?v=7b1bd8ea48"></script>
 <script>
 (function () {
   var D = window.NIJISANJI_SONGS, S = window.OshiStore, P = window.HubPlayer, L = window.SongLoop, PAGE = 60;
   var $ = function (i) { return document.getElementById(i); }, u = new URLSearchParams(location.search);
-  var st = { l: (u.get("l") || "").split(",").filter(Boolean), k: u.get("k") || "", co: u.get("co") || "", y: u.get("y") || "", q: u.get("q") || "", sort: u.get("sort") === "old" ? "old" : "new", shown: PAGE, edit: false };
+  var st = { l: (u.get("l") || "").split(",").filter(Boolean), k: ["cover", "original"].indexOf(u.get("k")) >= 0 ? u.get("k") : "", co: u.get("co") || "", y: u.get("y") || "", q: u.get("q") || "", sort: u.get("sort") === "old" ? "old" : "new", shown: PAGE, edit: false };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fold(s) { return String(s || "").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
   function name(sl) { var l = S.liver(sl); return l ? l.name : sl; }
@@ -208,18 +206,17 @@
   function pass(s, skip) {
     if (!st.edit && P.isOff(s.id)) return false;
     if (skip !== "l" && st.l.length && !st.l.some(function (x) { return s.livers.indexOf(x) >= 0; })) return false;
-    if (st.k === "fav" ? !P.isFav(s.id) : st.k && s.kind !== st.k) return false;
+    if (st.k && s.kind !== st.k) return false;
     if (st.co && (st.co === "collab") !== !!s.collab) return false;
     if (skip !== "y" && st.y && (s.date || "").slice(0, 4) !== st.y) return false;
     return !st.q || fold(st.q).split(/\s+/).every(function (w) { return s.f.indexOf(w) >= 0; });
   }
   function dur(d) { return d ? Math.floor(d / 60) + ":" + ("0" + d % 60).slice(-2) : ""; }
   function card(s) {
-    var on = P.isFav(s.id), off = P.isOff(s.id), n = L.now();
+    var off = P.isOff(s.id), n = L.now();
     return '<article class="item' + (n && n.id === s.id ? " now" : "") + (off ? " off" : "") + '" data-id="' + s.id + '"><button type="button" class="thumb" data-a="play" aria-label="' + esc(s.title) + ' を流す"><img alt="" src="https://i.ytimg.com/vi/' + s.id + '/mqdefault.jpg"><span class="play">▶ 流す</span>' + (s.dur ? '<span class="du">' + dur(s.dur) + "</span>" : "") + '</button>' +
       '<div class="tx"><a class="v t" href="https://www.youtube.com/watch?v=' + s.id + '" target="_blank" rel="noopener">' + esc(s.title) + '</a><div class="who">' + s.livers.map(function (x) { return "<span>" + esc(name(x)) + "</span>"; }).join("・") + (s.other && s.ch ? "<span>（" + esc(s.ch) + " で公開）</span>" : "") + "</div>" +
-      '<div class="s"><span>' + (s.date ? (s.about ? s.date.slice(0, 4) + "年ごろ" : s.date.replace(/-/g, "/")) : "日付不明") + '</span><span class="tg">' + (s.kind === "original" ? "オリジナル" : "歌ってみた") + "</span>" + (s.collab ? '<span class="tg co">コラボ</span>' : "") +
-      '<button type="button" class="fav" data-a="fav" aria-pressed="' + on + '">' + (on ? "★ 好き" : "☆ 好き") + "</button></div></div>" +
+      '<div class="s"><span>' + (s.date ? (s.about ? s.date.slice(0, 4) + "年ごろ" : s.date.replace(/-/g, "/")) : "日付不明") + '</span><span class="tg">' + (s.kind === "original" ? "オリジナル" : "歌ってみた") + "</span>" + (s.collab ? '<span class="tg co">コラボ</span>' : "") + "</div></div>" +
       '<div class="ops"><button type="button" class="' + (off ? "yes" : "no") + '" data-a="off">' + (off ? "一覧に戻す" : "歌動画ではない") + "</button></div></article>";
   }
   var list = [];
@@ -237,7 +234,7 @@
     $("so-year").innerHTML = '<option value="">すべての年</option>' + Object.keys(y).sort().reverse().map(function (k) { return '<option value="' + k + '"' + (k === st.y ? " selected" : "") + ">" + k + "年（" + y[k] + "）</option>"; }).join("");
     $("so-sort").value = st.sort;
     [["so-kind", st.k], ["so-collab", st.co]].forEach(function (a) { [].forEach.call($(a[0]).children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === a[1])); }); });
-    $("so-list").innerHTML = list.slice(0, st.shown).map(card).join("") || '<p class="empty">' + (st.k === "fav" ? "条件に合う★の曲がありません。曲の「☆ 好き」を押すとここに入ります" : "条件に合う曲がありません") + "</p>";
+    $("so-list").innerHTML = list.slice(0, st.shown).map(card).join("") || '<p class="empty">' + "条件に合う曲がありません" + "</p>";
     $("so-more").hidden = list.length <= st.shown; $("so-more").textContent = "さらに表示（残り " + (list.length - st.shown) + " 曲）";
     $("so-sum").textContent = list.length + " 曲"; $("so-shuffle").disabled = !list.length;
     $("so-curate").setAttribute("aria-pressed", String(st.edit)); document.body.classList.toggle("is-curating", st.edit);
@@ -259,7 +256,7 @@
     var b = e.target.closest("[data-a]"); if (!b) return; var id = b.closest(".item").dataset.id;
     if (b.dataset.a === "play") { L.playSong(id); return; }
     b.disabled = true; $("so-save").textContent = "保存中…"; $("so-save").className = "save";
-    (b.dataset.a === "fav" ? P.toggleFav(id) : P.toggleOff(id)).then(function (r) { $("so-save").textContent = r.where === "cloud" ? "保存しました" : "この端末にだけ保存しました"; })
+    P.toggleOff(id).then(function (r) { $("so-save").textContent = r.where === "cloud" ? "保存しました" : "この端末にだけ保存しました"; })
       .catch(function (x) { $("so-save").className = "save ng"; $("so-save").textContent = "保存できませんでした: " + x.message; b.disabled = false; });
   });
   P.onChange(render);

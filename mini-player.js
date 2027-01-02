@@ -13,7 +13,9 @@
    ・複数のタブ（2027-01-02 ユーザー指示「複数のタブで同じ動画が再生されるように同期」）: 音を出すタブは1つ（started = true）。ほかのタブは remote に相手の状態を写して同じ曲・キューを出し、
      ⏸・⏭・つぎの曲・✕ は相手へ送る（BroadcastChannel "song-loop"。同じブラウザの中だけ）。全タブで実際に流すと音が重なり、広告もタブの数だけ入るため。
      ∧（動画を出す）を押すと、そのタブが続きの位置から引き継ぐ（take）。相手が返事をしない・閉じたときも引き継ぐ。両方が流し始めたら since が新しい方が残る。
-   ・最初の曲はランダム。「つぎの曲」を押すと候補が9曲出て、選んだ曲がキューに入る（押した順）。キューが空なら曲の終わりでランダムに続ける。
+   ・最初の曲はランダム。「⏭ 次へ」= すぐ次の曲、「曲を選ぶ」= 候補が9曲出て、選んだ曲がキューに入る（押した順）。キューが空なら曲の終わりでランダムに続ける（画面には書かない）。★（お気に入り）は無い（2027-01-02 ユーザー指示）。
+   ・音量（2027-01-02）: 🔊 でつまみを出す。YouTube 側のつまみはこの大きさの枠では下が切れて下げられない（実測）ため。localStorage mini-player-vol {v, m} に覚え、タブ間でも揃える。iPad・iPhone はページから音量を変えられないので出さない（本体のボタンで変える）。
+   ・歌っている人: 曲ごとに x.vo（名前の並び）。歌動画 = データの livers ＋ 題名にあるほかのライバー、歌枠 = setlists の who・cast（scrape/17。その曲を歌った人。読めなければ「歌った人は不明」）。
    ・プレーヤーの iframe は必ず親ページの直下に置く（My Blocker の広告スキップが「親が最上位ページの /embed/ID」だけを対象にするため）。
      DOM の中で動かすと読み直しになるので、位置は CSS だけで変える（舞台の枠 #lp-screen が見えていればその上、見えなければ右下）。
    曲 = 歌動画（data/nijisanji-songs.js）＋歌枠の1曲（data/nijisanji-karaoke.js の配信 × data/nijisanji-setlists.js の開始時刻。次の曲の開始までを1曲とする。メン限は除く）。
@@ -27,7 +29,7 @@
   if (parentHost) { parentHost.adopt(window); return; }
 
   // ══ ここから親（プレーヤーを持つページ）══
-  var LS = { pool: "song-loop-pool", who: "song-loop-who", off: "song-loop-off", state: "mini-player-state", pos: "mini-player-pos", video: "mini-player-video" }, FRESH = 600000, MAX = 480, PICK = 9;
+  var LS = { pool: "song-loop-pool", who: "song-loop-who", off: "song-loop-off", state: "mini-player-state", pos: "mini-player-pos", vol: "mini-player-vol", video: "mini-player-video" }, FRESH = 600000, MAX = 480, PICK = 9;
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 無視 */ } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -42,7 +44,10 @@
   var SOLO = /\/(pokemon\/Matome\/op-ed|self\/anime-(op-ed|medley))\.html$/, PAGE_PLAYER = "#mini-player-bar:not([hidden]),#ae-player:not([hidden])";
   var PATH = location.origin + location.pathname, TOP = PATH === ROOT || PATH === ROOT + "index.html", AUTO = TOP || PATH.indexOf(NJ) === 0 || PATH === ROOT + "links.html";
   var view = null, baseView = null, me = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), remote = null, since = 0, cmdN = 0, cmds = {}, orphanAt = 0, sd, fab, pk = null, frame = null, booted = false, chan = null;
-  if (["all", "fav", "song", "live"].indexOf(pool) < 0) pool = "song";
+  if (["all", "song", "live"].indexOf(pool) < 0) pool = "song";
+  var vol = { v: 100, m: false }; try { vol = JSON.parse(get(LS.vol)) || vol; } catch (e) { /* 無視 */ }
+  // 音量をページから変えられない端末（iOS）では出さない。iPad は Mac を名乗る
+  var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   function live() { return started || !!remote; }
 
@@ -50,13 +55,13 @@
   function post(m) { if (!chan) return; m.id = me; try { chan.postMessage(m); } catch (e) { /* 閉じた後 */ } }
   function tell() {  // 今の状態をほかのタブへ（音を出しているタブだけ）
     if (!started || !q[i].key) return;
-    post({ type: "state", since: since, q: q.slice(1), i: i - 1, paused: paused || armed || hushed, played: played, pool: pool, who: who });
+    post({ type: "state", since: since, q: q.slice(1), i: i - 1, paused: paused || armed || hushed, played: played, pool: pool, who: who, vol: vol });
   }
   function follow(m) {  // 相手の曲・キューを写す。同じ曲は今ある物を使い回す（カードを作り直さない・「つぎの曲」の印がずれない）
     var mine = started; if (mine) { savePos(true); started = false; clearTimeout(moving); moving = 0; seek = wd = resumeAt = null; was = false; if (ready) player.pauseVideo(); }
     var have = {}; q.forEach(function (x) { if (x.key) have[x.key] = x; }); songs.forEach(function (x) { if (!have[x.key]) have[x.key] = x; });
     q = [INTRO].concat(m.q.map(function (x) { return have[x.key] || x; })); i = m.i + 1;
-    remote = m; orphanAt = 0; restored = armed = false; paused = m.paused; played = m.played; pool = m.pool; who = m.who; hint("");
+    remote = m; orphanAt = 0; restored = armed = false; paused = m.paused; played = m.played; pool = m.pool; who = m.who; if (m.vol) { vol = m.vol; volPaint(); } hint("");
     if (pool === "live" || pool === "all") loadSets();
     count(); if (view) view.clock(); paint();
   }
@@ -68,7 +73,7 @@
     var p = readPos(), x = q[i]; cmds = {}; remote = null; restored = paused = false; if (!x.key) return;
     resumeAt = p && p.k === x.key && p.t > 3 ? { k: p.k, t: p.t } : null; lead(); set(LS.off, ""); paint(); if (ready) cue(); else yt();
   }
-  function lead() { started = true; since = Date.now(); orphanAt = 0; }
+  function lead() { volSend(); started = true; since = Date.now(); orphanAt = 0; }
   // 相手に頼む。1.5秒返事が無ければ、いなくなったとみなして自分で行う
   function ask(c, arg, alone) {
     var n = ++cmdN, to = remote.id; cmds[n] = alone || function () {}; post({ type: "cmd", to: to, n: n, c: c, arg: arg });
@@ -77,7 +82,7 @@
   function askPlay() { ask("play", null, take); paused = false; btns(); }
   function obey(m) {
     post({ type: "ack", to: m.id, n: m.n }); var a = m.arg;
-    if (m.c === "go") go(a); else if (m.c === "song") playSong(a); else if (m.c === "close") close();
+    if (m.c === "go") go(a); else if (m.c === "song") playSong(a); else if (m.c === "close") close(); else if (m.c === "vol") setVol(a.v, a.m);
     else if (m.c === "pause") { if (!paused) toggle(); } else if (m.c === "pool") { pool = a.pool; who = a.who; set(LS.pool, pool); set(LS.who, who); if (pool === "live" || pool === "all") loadSets(); count(); tell(); }
     else if (m.c === "queue") {
       var have = {}; q.concat(songs).forEach(function (x) { if (x.key) have[x.key] = x; });
@@ -121,14 +126,22 @@
     ]).then(function () { return window.HubPlayer || load(ROOT + "hub-player.js?v=" + V); }).then(function () {
       D = window.NIJISANJI_SONGS; P = window.HubPlayer; S = window.OshiStore; api.P = P;
       songs = D.songs.map(function (s) {
-        return { key: s.id, id: s.id, t: 0, end: 0, title: s.title, livers: s.livers, kind: s.kind === "original" ? "オリジナル" : "歌ってみた", date: s.about ? (s.date || "").slice(0, 4) + "年ごろ" : (s.date || "").replace(/-/g, "/"), ch: s.ch, song: true };
+        return { key: s.id, id: s.id, t: 0, end: 0, title: s.title, livers: s.livers, kind: s.kind === "original" ? "オリジナル" : "歌ってみた", date: s.about ? (s.date || "").slice(0, 4) + "年ごろ" : (s.date || "").replace(/-/g, "/"), ch: s.ch, song: true, vo: s.livers.map(name).concat(others(s)) };
       });
       return P.ready;
     });
   }
+  // 題名に名前があるのに livers に無い人（データの livers は推しだけ）。2文字以下の名前（叶・える 等）は区切りに挟まれているときだけ
+  function others(s) {
+    var t = s.title.normalize("NFKC"), f = t.replace(/[\s・]/g, "");
+    return window.NIJISANJI_ROSTER.livers.filter(function (l) {
+      if (s.livers.indexOf(l.slug) >= 0) return false; var n = l.name.normalize("NFKC");
+      return n.length > 2 ? f.indexOf(n.replace(/[\s・]/g, "")) >= 0 : new RegExp("(^|[×✕x/、,&+・【\\[(\\s]|by|with)\\s*" + n + "\\s*($|[×✕x/、,&+・】\\])\\s])").test(t);
+    }).map(function (l) { return l.name; });
+  }
   function loadSets() {
     return setsP = setsP || Promise.all([load(ROOT + "data/nijisanji-karaoke.js?v=" + D.fetchedAt.slice(0, 10)), load(ROOT + "data/nijisanji-setlists.js?v=" + D.fetchedAt.slice(0, 10))]).then(function () {
-      var K = window.NIJISANJI_KARAOKE, T = window.NIJISANJI_SETLISTS.sets, by = {}, out = [];
+      var K = window.NIJISANJI_KARAOKE, NS = window.NIJISANJI_SETLISTS, T = NS.sets, W = NS.who || {}, C = NS.cast || {}, by = {}, out = [];
       Object.keys(K.livers).forEach(function (sl) {
         K.livers[sl].items.forEach(function (it) {
           if (it.members || !T[it.id]) return;
@@ -138,7 +151,10 @@
           T[it.id].forEach(function (x, n) {
             var nx = T[it.id][n + 1], end = Math.min(nx ? nx[0] : it.dur || 1e9, x[0] + MAX);
             if (end - x[0] < 45) return;  // 短すぎるものは曲ではないことが多い
-            out.push({ key: it.id + "@" + x[0], id: it.id, t: x[0], end: end, title: x[1] + (x[2] ? " / " + x[2] : ""), livers: ls, kind: "歌枠", date: date, ch: it.title, stream: true });
+            // その曲を歌った人: 0 = 不明、1 = 全員、[slug か名前, "?" = ほかにも]。コラボでない配信は枠の人
+            var w = (W[it.id] || [])[n] || 0, cast = C[it.id], sang = !cast ? null : w === 1 ? cast : w || null;
+            if (sang && !sang.some(function (p) { return p === "?" || S.liver(p) && D.targets.indexOf(p) >= 0; })) return;  // 推しが歌っていない曲は流さない
+            out.push({ vo: !cast ? null : sang ? sang.map(function (p) { return p === "?" ? "ほか" : name(p); }) : ["歌った人は不明（出演: " + cast.map(name).join("・") + "）"], key: it.id + "@" + x[0], id: it.id, t: x[0], end: end, title: x[1] + (x[2] ? " / " + x[2] : ""), livers: sang ? sang.filter(function (p) { return D.targets.indexOf(p) >= 0; }) : ls, kind: "歌枠", date: date, ch: it.title, stream: true });
           });
         });
       });
@@ -151,7 +167,6 @@
   function usable(list) { return list.filter(function (x) { return (!who || x.livers.indexOf(who) >= 0) && !P.isOff(x.id); }); }
   function groups() {
     var a = usable(songs), b = usable(sets || []);
-    if (pool === "fav") return [a.filter(function (x) { return P.isFav(x.id); })];
     if (pool === "song") return [a];
     if (pool === "live") return [b];
     return [a, b];
@@ -161,7 +176,7 @@
     var gs = groups().map(function (g) { return g.filter(function (x) { return avoid.indexOf(x.key) < 0; }); }).filter(function (g) { return g.length; }); if (!gs.length) return null;
     var g = rnd(gs), keep = recent.slice(-Math.min(300, Math.floor(g.length / 2)));
     var c = g.filter(function (x) { return keep.indexOf(x.key) < 0; }); if (!c.length) c = g;
-    if (pool === "fav" || who) return rnd(c);
+    if (who) return rnd(c);
     var by = {}; c.forEach(function (x) { x.livers.forEach(function (l) { (by[l] = by[l] || []).push(x); }); });
     var ls = Object.keys(by).filter(function (l) { return near.indexOf(l) < 0; });
     return ls.length ? rnd(by[rnd(ls)]) : rnd(c);
@@ -170,12 +185,8 @@
   function nine() {
     var out = [], ban = q.slice(i).map(function (x) { return x.key; }), near = [];
     while (out.length < PICK) { var x = draw(ban, near); if (!x) break; out.push(x); ban.push(x.key); near = near.concat(x.livers); }
-    if (pool === "fav" && out.length < PICK) {  // ★だけでは9曲に足りないときは、ほかの歌動画で埋める
-      pool = "song"; while (out.length < PICK) { var y = draw(ban, near); if (!y) break; out.push(y); ban.push(y.key); near = near.concat(y.livers); } pool = "fav";
-    }
     return out;
   }
-  function favs() { return songs.some(function (x) { return P.isFav(x.id) && !P.isOff(x.id); }); }
   function used(x) { recent.push(x.key); return x; }
 
   // ── 見た目（親ページに置く部分。ページの CSS に左右されないよう #sd / #sd-pick の下だけに書く）──
@@ -188,9 +199,10 @@
       "#sd .v{position:relative;aspect-ratio:16/9;background:#000}#sd iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}",
       "#sd .hint{margin:7px 9px 0;text-align:center;background:#464646;color:#fff;border-radius:6px;padding:5px;pointer-events:none}#sd.stage .hint{position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0;background:rgba(0,0,0,.78);padding:6px}#sd .hint[hidden]{display:none}",
       "#sd .h{min-width:0}#sd .th{display:none}#sd .t{display:block;padding:7px 10px 0;color:#464646;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sd .n{padding:1px 10px 0;font-size:11px;color:#6f6464;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      "#sd .b{display:flex;gap:6px;padding:7px 9px 9px;align-items:center}",
+      "#sd .b{display:flex;gap:4px;padding:7px 8px 9px;align-items:center}#sd .b button{padding:5px 7px}",
+      "#sd .vp{display:flex;gap:8px;padding:7px 9px 9px;align-items:center}#sd .vp[hidden],#sd .b[hidden]{display:none}#sd .vp input{flex:1;min-width:0;height:24px;margin:0;accent-color:#d95554;cursor:pointer}#sd .vp output{min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}#sd.stage .vp{display:none}",
       "#sd button,#sd-pick button,#sd-fab{font:inherit;font-weight:700;color:#464646;background:#fff;border:2px solid #eb6968;border-radius:7px;padding:5px 9px;cursor:pointer;white-space:nowrap}",
-      "#sd button.m,#sd-pick button.m,#sd-fab{background:#d95554;border-color:#d95554;color:#fff}#sd .c{margin-left:auto;line-height:0}#sd .c svg{width:16px;height:18px;transition:transform .2s}#sd .c[aria-expanded=true] svg{transform:rotate(180deg)}#sd [data-sd=fav][aria-pressed=true]{color:#b87400;border-color:#f0a92c}",
+      "#sd button.m,#sd-pick button.m,#sd-fab{background:#d95554;border-color:#d95554;color:#fff}#sd .c{margin-left:auto;line-height:0}#sd .c svg{width:16px;height:18px;transition:transform .2s}#sd .c[aria-expanded=true] svg{transform:rotate(180deg)}",
       "#sd.stage{position:absolute;right:auto;bottom:auto;border:0;border-radius:0;box-shadow:none;background:#000}#sd.stage.fix{position:fixed}#sd.stage .h,#sd.stage .b{display:none}#sd.stage .v{aspect-ratio:auto;height:100%}",
       "#sd.min .h{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:9px;align-content:center;height:58px;padding:8px 9px 0 8px}#sd.min .th{display:block;grid-row:1/3;width:88px;height:50px;object-fit:cover;border-radius:5px;background:#fcd3d9}#sd.min .t{padding:0;align-self:end}#sd.min .n{padding:2px 0 0}",
       "#sd.min .v{position:absolute;left:8px;top:8px;width:88px;height:50px;aspect-ratio:auto;overflow:hidden;opacity:0;pointer-events:none;z-index:1}#sd.min .v iframe{inset:auto;left:-207px;top:-112px;width:320px;height:180px}@media (hover:hover) and (pointer:fine){#sd.min.ad .v{pointer-events:auto}}",
@@ -215,13 +227,32 @@
     css();
     sd = document.createElement("section"); sd.id = "sd"; sd.className = "off"; sd.setAttribute("aria-label", "ミニプレイヤー");
     sd.innerHTML = '<div class="v"><div id="sd-yt"></div></div><div class="h"><img class="th" alt=""><a class="t" target="_blank" rel="noopener"></a><div class="n"></div></div><div class="hint" role="status" hidden></div>' +
-      '<div class="b"><button type="button" data-sd="pause"></button><button type="button" class="m" data-sd="pick">つぎの曲</button><button type="button" data-sd="skip" title="今すぐ次へ" aria-label="今すぐ次の曲へ">⏭</button><button type="button" data-sd="fav"></button><button type="button" class="c" data-sd="video"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 8 5.5l5 5"/></svg></button><button type="button" data-sd="close" aria-label="プレイヤーを閉じる">✕</button></div>';
+      '<div class="b"><button type="button" data-sd="pause"></button><button type="button" class="m" data-sd="skip" title="すぐ次の曲にする">⏭ 次へ</button><button type="button" data-sd="pick" title="次に流す曲を候補から選ぶ">曲を選ぶ</button>' + (IOS ? "" : '<button type="button" data-sd="vol" title="音量" aria-label="音量を変える">🔊</button>') + '<button type="button" class="c" data-sd="video"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 8 5.5l5 5"/></svg></button><button type="button" data-sd="close" aria-label="プレイヤーを閉じる">✕</button></div>' +
+      '<div class="vp" hidden><button type="button" data-sd="mute"></button><input type="range" min="0" max="100" step="1" aria-label="音量"><output></output><button type="button" data-sd="volx">戻る</button></div>';
+    sd.querySelector(".vp input").addEventListener("input", function () { setVol(+this.value, false); });
     if (!fab) makeFab(); fab.onclick = null; fab.dataset.sd = "open"; fab.hidden = true; document.body.appendChild(sd);
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-sd]"); if (!b) return; var a = b.dataset.sd;
       if (a === "pick") pick(); if (a === "skip") go(1); if (a === "close") close(); if (a === "open") open(); if (a === "pause") toggle(); if (a === "video") showVideo(!video);
-      if (a === "fav") fav(b, q[i].id);
+      if (a === "vol" || a === "volx") { sd.querySelector(".b").hidden = a === "vol"; sd.querySelector(".vp").hidden = a !== "vol"; volRead(); sd.querySelector(a === "vol" ? ".vp input" : "[data-sd=vol]").focus({ preventScroll: true }); }
+      if (a === "mute") setVol(vol.v || 50, !(vol.m || !vol.v));
     });
+  }
+  // ── 音量 ──
+  function volPaint() {
+    if (!sd || IOS) return; var off = vol.m || !vol.v, e = sd.querySelector(".vp"), n = off ? 0 : vol.v, r = e.querySelector("input"), m = e.querySelector("button");
+    if (+r.value !== n) r.value = n; e.querySelector("output").textContent = n; m.textContent = sd.querySelector("[data-sd=vol]").textContent = off ? "🔇" : "🔊"; m.title = off ? "音を出す" : "消音"; m.setAttribute("aria-label", m.title);
+  }
+  function volSend() { if (!ready || IOS) return; player.setVolume(vol.v); if (vol.m) player.mute(); else player.unMute(); }
+  function setVol(v, m) {
+    volN = 0; vol = { v: v, m: !!m }; set(LS.vol, JSON.stringify(vol)); volPaint();
+    if (remote) ask("vol", vol); else { volSend(); tell(); }
+  }
+  // YouTube 側のボタンで変えたぶんを写す。広告の間は My Blocker が消音するので見ない。広告明けの一瞬を拾わないよう3秒続いたら
+  var volN = 0;
+  function volRead() {
+    if (remote || !ready || !started || IOS || player.getPlayerState() !== 1) { volPaint(); return; }
+    var v = Math.round(player.getVolume()), m = player.isMuted(); volN = v !== vol.v || m !== vol.m ? volN + 1 : 0; if (volN > 6) { volN = 0; vol = { v: v, m: m }; set(LS.vol, JSON.stringify(vol)); tell(); } volPaint();
   }
   function hint(t) { var h = sd.querySelector(".hint"); h.textContent = t || ""; h.hidden = !t; }
   function btns() {
@@ -239,15 +270,14 @@
     btns(); tell();
   }
   function makeFab() { fab = document.createElement("button"); fab.type = "button"; fab.id = "sd-fab"; fab.textContent = "🎵 曲を流す"; document.body.appendChild(fab); }
-  function fav(b, id) { b.disabled = true; P.toggleFav(id).catch(function (x) { say("★を保存できませんでした: " + x.message); }).then(function () { b.disabled = false; }); }
   function url(x) { return "https://www.youtube.com/watch?v=" + x.id + (x.t ? "&t=" + x.t + "s" : ""); }
-  function names(x) { var n = x.livers.map(name); return n.slice(0, 3).join("・") + (n.length > 3 ? " ほか" + (n.length - 3) + "人" : ""); }
-  function nextText() { var n = q.length - i - 1; return n > 0 ? "つぎ: " + q[i + 1].title + (n > 1 ? "（ほか" + (n - 1) + "曲）" : "") : "つぎ: おまかせ（ランダム）"; }
+  function vocals(x) { return x.vo || x.livers.map(name); }
+  function names(x) { var n = vocals(x); return n.slice(0, 3).join("・") + (n.length > 3 ? " ほか" + (n.length - 3) + "人" : ""); }
+  function nextText() { var n = q.length - i - 1; return n > 0 ? "つぎ: " + q[i + 1].title + (n > 1 ? "（ほか" + (n - 1) + "曲）" : "") : ""; }
   function paint() {
     var x = q[i]; save(); tell();
     if (x.key) {
-      var t = sd.querySelector(".t"); t.textContent = "♪ " + x.title; t.title = x.title; t.href = url(x); var th = sd.querySelector(".th"), im = "https://i.ytimg.com/vi/" + x.id + "/mqdefault.jpg"; if (th.src !== im) th.src = im; sd.querySelector(".n").textContent = (remote ? "別のタブで再生中｜" : "") + names(x) + "｜" + nextText();
-      var f = sd.querySelector("[data-sd=fav]"), on = P.isFav(x.id); f.hidden = !x.song; f.style.display = x.song ? "" : "none"; f.textContent = on ? "★" : "☆"; f.setAttribute("aria-pressed", String(on)); f.setAttribute("aria-label", on ? "好きな曲から外す" : "好きな曲に入れる");
+      var t = sd.querySelector(".t"); t.textContent = "♪ " + x.title; t.title = x.title; t.href = url(x); var th = sd.querySelector(".th"), im = "https://i.ytimg.com/vi/" + x.id + "/mqdefault.jpg"; if (th.src !== im) th.src = im; var sn = sd.querySelector(".n"); sn.textContent = [remote ? "別のタブで再生中" : "", "🎤 " + names(x), nextText()].filter(Boolean).join("｜"); sn.title = "歌: " + vocals(x).join("・");
     }
     if (view) view.paint(); if (pk) pk.paint(); place();
   }
@@ -255,6 +285,7 @@
   function count() { if (view) view.count(); }
 
   // ── プレーヤーの置き場所 ──
+  var boxKey = "";
   var padStyle = "html.sd-pad body{padding-bottom:290px!important}html.sd-pad.sd-min body{padding-bottom:140px!important}";
   function place() {
     if (!sd) return; var x = q[i], shut = !live() || hushed || !x.key || !!get(LS.off), st = null;
@@ -271,6 +302,8 @@
     var ft = started || restored ? "▶ 曲の続き" : "🎵 曲を流す"; if (fab.textContent !== ft) fab.textContent = ft;
     fab.hidden = !(booted && !hushed && get(LS.off) || (booted && !live() && !view && !hushed));
     var w = frame ? frame.contentWindow : window; try { w.document.documentElement.classList.toggle("sd-pad", !shut && !st); w.document.documentElement.classList.toggle("sd-min", min); } catch (e) { /* 読み込み中 */ }
+    // トップの背景写真（hub-bg.js）が、プレイヤーの実際の位置と大きさに合わせて並べ直す
+    if (TOP && !frame) { var b = shut || st ? null : sd.getBoundingClientRect(), k = b ? [b.left, b.top, b.right].map(Math.round).join() : ""; if (k !== boxKey) { boxKey = k; window.dispatchEvent(new Event("sd-place")); } }
   }
   // ページ側の右下・下端に固定された部品（推しを編集・保存バー）と重ならないように持ち上げる
   var lift = 0;
@@ -295,10 +328,9 @@
     function cardOf(x, k) {
       var e = doc.createElement("article"); e.className = "sl"; e.style.setProperty("--k", k); e._x = x;
       if (x.intro) { e.classList.add("intro"); e.appendChild($("lp-intro").content.cloneNode(true)); return e; }
-      if (x.myst) { e.classList.add("myst"); e.innerHTML = '<div class="pic">？</div><div class="cap"><div class="ct"><p class="tt">なにが来るかはおたのしみ</p><p class="by">「つぎの曲」で選べます</p></div></div>'; return e; }
+      if (x.myst) { e.classList.add("myst"); e.innerHTML = '<div class="pic">？</div><div class="cap"><div class="ct"><p class="tt">なにが来るかはおたのしみ</p><p class="by">「曲を選ぶ」で決められます</p></div></div>'; return e; }
       e.innerHTML = '<div class="pic"><img alt="" src="https://i.ytimg.com/vi/' + x.id + '/hqdefault.jpg"></div>' +
         '<div class="cap"><div class="ct"><p class="tt" title="' + esc(x.title) + '">' + esc(x.title) + '</p><p class="by">' + esc(names(x)) + '</p></div>' +
-        (x.song ? '<button type="button" class="star" data-fav="' + x.id + '"></button>' : "") +
         '<a class="more" href="' + url(x) + '" target="_blank" rel="noopener">' + (x.stream ? "続きを聴く" : "YouTube") + "</a></div>";
       return e;
     }
@@ -312,16 +344,15 @@
         tr.style.setProperty("--i", i);
         Object.keys(dom).forEach(function (n) { dom[n].classList.toggle("now", +n === i); dom[n].inert = +n !== i; });
         [].forEach.call(doc.querySelectorAll("[data-go='-1']"), function (b) { b.disabled = i <= 1; });
-        [].forEach.call(doc.querySelectorAll("[data-fav]"), function (b) { var on = P.isFav(b.dataset.fav); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "好きな曲から外す" : "好きな曲に入れる"); });
-        doc.body.classList.toggle("lp-on", live()); $("lp-next").textContent = live() ? (remote ? "別のタブで再生中（右下の ∧ でこのタブに移せます）｜" : "") + nextText() : "";
+        doc.body.classList.toggle("lp-on", live()); $("lp-next").textContent = live() ? (remote ? "別のタブで再生中（右下の ∧ でこのタブに移せます）" + (nextText() ? "｜" : "") : "") + nextText() : "";
         var x = q[i], e = $("lp-src");  // いま流れている曲の出典
-        e.innerHTML = !x.key ? "<li>再生を始めると、ここに元の動画が出ます。</li>" : '<li>曲: <b>' + esc(x.title) + "</b>（" + esc(x.kind) + (x.date ? "・" + esc(x.date) : "") + "）</li><li>歌: " + x.livers.map(name).map(esc).join("・") + "</li>" +
+        e.innerHTML = !x.key ? "<li>再生を始めると、ここに元の動画が出ます。</li>" : '<li>曲: <b>' + esc(x.title) + "</b>（" + esc(x.kind) + (x.date ? "・" + esc(x.date) : "") + "）</li><li>歌: " + vocals(x).map(esc).join("・") + "</li>" +
           '<li>' + (x.stream ? "元の配信: " : "元の動画: ") + '<a href="' + url(x) + '" target="_blank" rel="noopener">' + esc(x.stream ? x.ch : x.title) + "</a>" + (x.song && x.ch ? "（" + esc(x.ch) + "）" : "") + "</li>";
         if (cfg.onChange) cfg.onChange();
       },
       clock: function () { $("lp-clock").textContent = [played / 3600, played / 60 % 60, played % 60].map(function (n) { return ("0" + Math.floor(n)).slice(-2); }).join(":"); },
       count: function () {
-        var a = usable(songs), n = { fav: a.filter(function (x) { return P.isFav(x.id); }).length, song: a.length, live: sets ? usable(sets).length : 0 }; n.all = n.song + n.live;
+        var a = usable(songs), n = { song: a.length, live: sets ? usable(sets).length : 0 }; n.all = n.song + n.live;
         [].forEach.call($("lp-pool").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === pool)); b.querySelector("span").textContent = !sets && (b.dataset.v === "live" || b.dataset.v === "all") ? "…" : n[b.dataset.v].toLocaleString(); });
         if ($("lp-who").value !== who) $("lp-who").value = who;  // 別のタブで変えたとき
         if (note && $("lp-msg").textContent !== note) $("lp-msg").textContent = note;
@@ -331,7 +362,7 @@
     $("lp-who").value = who; if ($("lp-who").value !== who) $("lp-who").value = who = "";
     function changed() {
       count(); var none = !groups().some(function (g) { return g.length; }) && !(!sets && (pool === "live" || pool === "all"));
-      v.say(none ? (pool === "fav" ? "★の曲がありません。カードの ☆ を押すと入ります" : setsNg && pool === "live" ? "歌枠のデータを読み込めませんでした" : "条件に合う曲がありません")
+      v.say(none ? (setsNg && pool === "live" ? "歌枠のデータを読み込めませんでした" : "条件に合う曲がありません")
         : pool === "live" || pool === "all" ? "歌枠の曲は長い配信の途中から流すので、始まるまでに広告が多めに入ります（始まらない曲は自動で次へ進みます）" : "");
       if (remote) ask("pool", { pool: pool, who: who }); else if (!started) first();
     }
@@ -339,9 +370,8 @@
     $("lp-who").addEventListener("change", function () { who = this.value; set(LS.who, who); changed(); });
     $("lp").addEventListener("click", function (e) {
       if (e.target.closest(".start")) { go(1); return; }
-      var g = e.target.closest("[data-go]"); if (g) { if (g.dataset.go === "-1") go(-1); else if (!live()) go(1); else pick(); return; }
-      if (e.target.closest("[data-skip]")) { go(1); return; }
-      var f = e.target.closest("[data-fav]"); if (f) fav(f, f.dataset.fav);
+      var g = e.target.closest("[data-go]"); if (g) { go(+g.dataset.go); return; }
+      if (e.target.closest("[data-pick]")) pick();
     });
     // 横になぞる・← → は、選ばずに送る
     var sx = null, sy = 0;
@@ -360,8 +390,8 @@
   // ── つぎの曲を選ぶ（9曲）──
   function pick() {
     if (pk) return; var back = document.activeElement, el = document.createElement("div"), list = nine();
-    el.id = "sd-pick"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "つぎの曲をえらぶ");
-    el.innerHTML = '<div class="p"><h2>つぎの曲をえらぶ</h2><p class="s" role="status"></p><div class="g"></div><ol class="q"></ol><div class="f"><button type="button" data-p="re">🎲 引き直す</button><button type="button" data-p="pool" title="キューが空のとき、どの曲から選ぶか"></button><button type="button" data-p="skip">⏭ 今すぐ次へ</button><button type="button" class="m r" data-p="x">閉じる</button></div></div>';
+    el.id = "sd-pick"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "次に流す曲を選ぶ");
+    el.innerHTML = '<div class="p"><h2>次に流す曲を選ぶ</h2><p class="s" role="status"></p><div class="g"></div><ol class="q"></ol><div class="f"><button type="button" data-p="re">🎲 引き直す</button><button type="button" data-p="skip">⏭ 次へ</button><button type="button" class="m r" data-p="x">閉じる</button></div></div>';
     var hint = function () { return list.length ? (list.length < PICK ? "条件に合う曲は " + list.length + " 曲です。" : "") + "押した順にキューへ入ります。もう一度押すと外れます。" : "条件に合う曲がありません"; };
     function key(e) { if (e.key === "Escape") shut(); }
     function shut() { el.remove(); pk = null; document.removeEventListener("keydown", key); if (back && back.focus) back.focus(); }
@@ -374,7 +404,7 @@
     };
     function cards() {
       el.querySelector(".g").innerHTML = list.map(function (x, n) { return '<button type="button" data-n="' + n + '" title="' + esc(x.title) + '"><img alt="" src="https://i.ytimg.com/vi/' + x.id + '/mqdefault.jpg"><b>' + esc(x.title) + "</b><small>" + esc(names(x)) + "</small><i></i></button>"; }).join("");
-      el.querySelector("[data-p=pool]").textContent = pool === "fav" ? "おまかせ: ★だけ" : "おまかせ: すべて"; pk.say(hint()); pk.paint();
+      pk.say(hint()); pk.paint();
     }
     el.addEventListener("click", function (e) {
       if (e.target === el) { shut(); return; }
@@ -382,7 +412,6 @@
       if (b.dataset.n) { var x = list[b.dataset.n], k = q.indexOf(x, i + 1); if (k > i) q.splice(k, 1); else q.push(used(x)); queued(); }
       else if (b.dataset.del) { q.splice(i + 1 + +b.dataset.del, 1); queued(); }
       else if (b.dataset.p === "re") { list = nine(); cards(); }
-      else if (b.dataset.p === "pool") { pool = pool === "fav" ? "song" : "fav"; set(LS.pool, pool); if (remote) ask("pool", { pool: pool, who: who }); count(); list = nine(); cards(); if (pool === "fav" && !favs()) pk.say("★の曲がまだありません。プレイヤーの ☆ を押すと入ります"); }
       else if (b.dataset.p === "skip") { shut(); go(1); }
       else if (b.dataset.p === "x") shut();
     });
@@ -442,7 +471,8 @@
   function restore() {
     try {
       var s = JSON.parse(get(LS.state) || "null"), p = readPos(); if (!s || !s.q.length || !s.q[s.i - 1]) return null;
-      q = [INTRO].concat(s.q); i = s.i; played = s.played || 0; recent = s.q.map(function (x) { return x.key; }); restored = true;
+      var fresh = {}; songs.forEach(function (x) { fresh[x.key] = x; });
+      q = [INTRO].concat(s.q.map(function (x) { return fresh[x.key] || x; })); i = s.i; played = s.played || 0; recent = s.q.map(function (x) { return x.key; }); restored = true;
       if (p && p.k === q[i].key && p.t > 3) resumeAt = { k: p.k, t: p.t };
       return { play: !p || p.p !== false };
     } catch (e) { return null; }
@@ -456,7 +486,7 @@
       // 最初の動画IDを付けて作る（付けないと iframe の URL が /embed/? になり、My Blocker の広告スキップの対象から外れる）
       var f = q[i].key ? q[i] : q[i + 1] || songs[0];
       player = new window.YT.Player("sd-yt", { videoId: f.id, width: "100%", height: "100%", host: "https://www.youtube.com", playerVars: { playsinline: 1, rel: 0 }, events: {
-        onReady: function () { ready = true; if (remote) return; if (started && !get(LS.off)) cue(); },
+        onReady: function () { ready = true; volSend(); if (remote) return; if (started && !get(LS.off)) cue(); },
         onStateChange: function (e) {
           if (!started) { if (e.data === 1) player.pauseVideo(); return; }  // 別のタブに移した後
           if (e.data === 1) { errs = 0; armed = paused = false; asked = true; hint(""); tell(); }
@@ -465,7 +495,7 @@
           if (e.data === 2 && !hushed && !get(LS.off)) savePos(false);  // 手で止めた: 次に開いたときも勝手に流さない
           if (e.data === 0 && started && !moving && !hushed && q[i].key) go(1);
         },
-        onError: function () { if (hushed || !started || moving || again()) return; if (++errs <= 5) go(1); else say("続けて再生できませんでした。「今すぐ次へ」を押してください"); }  // 埋め込み不可・削除済みは次へ
+        onError: function () { if (hushed || !started || moving || again()) return; if (++errs <= 5) go(1); else say("続けて再生できませんでした。「次へ」を押してください"); }  // 埋め込み不可・削除済みは次へ
       } });
     }
     if (window.YT && window.YT.Player) { make(); return; }
@@ -489,7 +519,7 @@
     go(1); return true;
   }
   setInterval(function () {
-    if (!booted) { if (fab) fab.hidden = pagePlayer(); return; } lifts(); pagePlayer(); if (!view) place(); syncUrl();
+    if (!booted) { if (fab) fab.hidden = pagePlayer() || hushed; return; } lifts(); pagePlayer(); if (!view) place(); syncUrl();
     var x = q[i]; if (!ready || !x.key || moving || hushed || !started || get(LS.off)) { if (sd) sd.classList.remove("ad"); return; }
     sd.classList.toggle("ad", player.getPlayerState() === -1 && !paused && !armed);  // 広告の間は状態が -1
     if (stuck(x)) return;
@@ -497,10 +527,10 @@
     played += .5; if (view) view.clock();
     var t = player.getCurrentTime();
     if (seek) { if (t < seek.t - 8 && seek.n < 3) { seek.n++; player.seekTo(seek.t, true); return; } seek = null; }  // 広告のあと開始位置が効かなかったとき
-    savePos(true); if (!x.stream) return;
+    savePos(true); volRead(); if (!x.stream) return;
     if (t >= x.end - .5 && t < x.end + 20) go(1);
   }, 500);
-  function tap(e) { if (!armed || (e.target.closest && e.target.closest("[data-sd],[data-go],[data-skip],.start"))) return; armed = false; hint(""); if (!ready) return; player.playVideo();
+  function tap(e) { if (!armed || (e.target.closest && e.target.closest("[data-sd],[data-go],[data-pick],.start"))) return; armed = false; hint(""); if (!ready) return; player.playVideo();
     // 動画そのものを押さないと流れない端末（iPhone など）では、動画を出して押してもらう
     setTimeout(function () { var s = player.getPlayerState(); if (!paused && !hushed && !get(LS.off) && s !== 1 && s !== 3 && !(player.getCurrentTime() > .2)) { video = true; place(); armed = true; hint("▶ 動画をタップすると流れます"); } }, 3000); }
 
