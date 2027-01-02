@@ -2,7 +2,7 @@
 // 手編集しないこと。再生成: python anime-db/scrape/step23_sync_local_favorites.py
 // ローカルEdgeのlocalStorage(file://)のスナップショット。mobile-hub公開版のみで使用
 // （favorites.jsが、localStorageキーが未設定の場合のみこれを初期値として使う）。
-// 生成日時: 2026-12-24T16:46:59
+// 生成日時: 2027-01-02T12:59:18
 window.FAVORITES_LOCAL_SYNC = {
   "star": {
     "210": 1,
@@ -42,10 +42,12 @@ window.FAVORITES_LOCAL_SYNC = {
     "25337": 1,
     "25418": 2,
     "25419": 2,
+    "25508": 1,
     "25552": 1,
     "25598": 2,
     "25874": 1,
     "26271": 0,
+    "26693": 1,
     "27014": 0,
     "27437": 0,
     "27537": 1,

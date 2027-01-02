@@ -1,6 +1,22 @@
 // 自動生成ファイル - scrape/01_scan_reports.py で更新（手編集しないこと）（公開用: パス情報除去済み）
-// 最終スキャン: 2026-12-23 17:52:15 / 件数: 101
+// 最終スキャン: 2027-01-02 12:59:26 / 件数: 103
 window.DONE_LOG = [
+  {
+    "date": "2027-01-02",
+    "themeKey": "youtube",
+    "theme": "Youtube",
+    "title": "アセンダンスOBT テオ・テスカトル ソロTA 走者まとめ",
+    "status": "完了",
+    "summary": "- タイムの土台は非公式集計サイト [MH Speedrun Leaderboards](https://foxinvictus.github.io/mh-time-attack/) のデータ（このクエスト66件）。これにYouTube検索で見つけた動画を足した。 - 表の動画は…"
+  },
+  {
+    "date": "2026-12-25",
+    "themeKey": "ops",
+    "theme": "運用基盤",
+    "title": "全ページの最新化手順と自動更新の棚卸し（2026-12-25）",
+    "status": "確認完了・対応は未着手（ユーザー判断待ち）",
+    "summary": "mobile-hub の全ページについて、最新化の手順が明確か、作業量の小さいものが自動更新されているかを確認する。"
+  },
   {
     "date": "2026-12-23",
     "themeKey": "ops",

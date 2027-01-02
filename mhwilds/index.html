@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja" data-hub-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>モンハンワイルズ｜mobile-hub</title>
+<!-- 2027-01-02 新規。サブ武器選び・モンスター図鑑・テオTA。
+     図鑑のデータは scrape/16_build_mhwilds.py → data/mhwilds-monsters.js。動きの文は scrape/mhwilds_notes.json を直す。 -->
+<style>
+  :root { color-scheme: dark; --bg:#14120f; --card:#1f1c18; --card2:#2a2620; --ink:#f3eee6; --sub:#b3a998; --line:#3a342c; --accent:#f0a04b; --hit:#5a3a12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif; }
+  a { color:#ffc27d; } .wrap { max-width:1080px; margin:0 auto; padding:0 14px 120px; }
+  nav.top { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; padding:12px 0; font-size:.84rem; }
+  nav.top a { color:var(--sub); text-decoration:none; padding:4px 0; } nav.top a[aria-current] { color:var(--ink); font-weight:700; border-bottom:2px solid var(--accent); }
+  h1 { font-size:1.5rem; margin:6px 0 2px; } h2 { font-size:1.1rem; margin:30px 0 8px; } .lead,.note { color:var(--sub); font-size:.84rem; margin:0 0 12px; }
+  .panel[hidden],[hidden] { display:none !important; }
+  .pick { background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:14px 16px; } .pick h2 { margin:0 0 4px; font-size:1.25rem; } .pick p { margin:6px 0; }
+  .alts { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; } .alts article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:.88rem; } .alts h3 { margin:0 0 4px; font-size:1rem; } .alts p { margin:4px 0; }
+  .tw { overflow-x:auto; border:1px solid var(--line); border-radius:10px; margin:8px 0 14px; } table { border-collapse:collapse; width:100%; font-size:.84rem; }
+  th,td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; } thead th { background:var(--card2); white-space:nowrap; } tbody th { white-space:nowrap; font-weight:600; } tr:last-child>* { border-bottom:0; }
+  ul,ol { padding-left:1.3em; } li { margin:4px 0; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; } .bar input,.bar select,textarea { font:inherit; font-size:16px; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 10px; } .bar input { flex:1 1 180px; min-width:0; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; } .seg button { font:inherit; font-size:.84rem; color:var(--sub); background:var(--card); border:0; padding:7px 13px; cursor:pointer; } .seg button[aria-pressed=true] { background:var(--accent); color:#201200; font-weight:700; }
+  details.mon { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 8px; } .mon summary { cursor:pointer; padding:10px 14px; display:flex; flex-wrap:wrap; gap:2px 12px; align-items:baseline; list-style:none; } .mon summary::-webkit-details-marker { display:none; }
+  .mon summary b { font-size:1rem; } .mon summary span { color:var(--sub); font-size:.82rem; } .mon summary .best { color:#ffc27d; } .mon .ok { margin-left:auto; }
+  .mon .in { padding:0 14px 14px; display:grid; gap:4px 22px; grid-template-columns:minmax(0,1fr); } @media (min-width:860px) { .mon .in { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }
+  .mon h3 { font-size:.9rem; margin:10px 0 4px; } .mon dl { margin:0; } .mon dt { font-weight:700; margin-top:6px; } .mon dd { margin:0; color:#ddd3c4; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; } td.hi { background:var(--hit); font-weight:700; } .parts th.on { color:var(--accent); }
+  textarea { width:100%; min-height:70px; resize:vertical; } label.ck { display:inline-flex; gap:6px; align-items:center; margin-top:6px; font-size:.86rem; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" id="site-nav" data-hub-slot>
+    <a href="#sub">サブ武器</a><a href="#monsters">モンスター図鑑</a><a href="#ta">テオTA</a><a href="#sources">出典</a>
+  </nav>
+  <h1 id="page-title">モンハンワイルズ</h1>
+  <p class="lead">2027-01-02 調査。アセンダンスの内容は2026年12月のOBT時点で、製品版で変わる可能性があります。</p>
+
+  <section class="panel" id="panel-sub">
+    <div class="pick" id="sub-pick">
+      <h2>サブ武器のおすすめは片手剣</h2>
+      <p>どの相手にも「ガードするか、すり抜けて斬る」という同じ動きで戦え、マルチでは回復役もできます。抜刀したままアイテムを使えるので、立て直しも簡単です。</p>
+      <p>弱みは火力の上限です。ダウン中の大技を覚えると伸びます。</p>
+    </div>
+    <h2 id="sub-why">ハンマーと相性がよい理由</h2>
+    <ul>
+      <li><b>頭に張り付かなくてよい。</b>打撃が最も通るのは、34体中22体で頭です。斬撃で頭が最大なのは13体だけです。</li>
+      <li><b>守りが動きを覚えることに頼らない。</b>ガードとジャストガードがあり、OBTではブースト中のガードがすべてジャストガードになりました。</li>
+      <li><b>マルチで役割がかぶらない。</b>頭は他の人に任せ、脚や尻尾を斬りながら広域化で回復できます。</li>
+      <li><b>覚え直しが少ない。</b>アセンダンスでも操作感は本編とほぼ同じと評価されています。</li>
+    </ul>
+    <h2 id="sub-compare">ほかの候補との比較</h2>
+    <div class="tw"><table>
+      <thead><tr><th>武器</th><th>相手を選ばない</th><th>守り</th><th>マルチ</th><th>扱いやすさ</th><th>OBTの評価（Game8）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">片手剣</th><td>◎ どこでも斬れる</td><td>◎ ガード・無敵の回避</td><td>◎ 広域化で回復</td><td>◎</td><td>B</td></tr>
+        <tr><th scope="row">ライトボウガン</th><td>◎ 離れて弱点を撃てる</td><td>○ OBTでジャスト回避が追加</td><td>○ 位置取りが自由</td><td>○ 弾の管理あり</td><td>A</td></tr>
+        <tr><th scope="row">ランス</th><td>◎ 受けて突くだけ</td><td>◎ ガードが最も堅い</td><td>○ 攻撃を引き受けられる</td><td>○</td><td>B</td></tr>
+        <tr><th scope="row">狩猟笛</th><td>△ スタンは頭狙い</td><td>○ OBTで相殺が強化</td><td>◎ 全員を強化</td><td>△ 管理が多い</td><td>S</td></tr>
+        <tr><th scope="row">ガンランス</th><td>◎ 砲撃は肉質を無視</td><td>◎ ガード</td><td>○</td><td>△ OBTで操作が複雑に</td><td>B</td></tr>
+        <tr><th scope="row">ハンマー（参考）</th><td>△ 頭狙い</td><td>△ ガードなし</td><td>○ スタン</td><td>○</td><td>B</td></tr>
+      </tbody></table></div>
+    <p class="note">◎○△は、攻略サイトの評価と部位データをもとにした当ページの判断です。Game8の評価は火力とブーストアクションを重く見ており、安定性だけの順位ではありません。</p>
+    <h2 id="sub-alts">こういう人は別の武器</h2>
+    <div class="alts">
+      <article><h3>火力も欲しい → ライトボウガン</h3><p>本編では最強格とされる武器です。通常弾の速射だけで幅広い相手に対応できます。</p></article>
+      <article><h3>とにかく倒れたくない → ランス</h3><p>覚えることは「どこでガードするか」だけです。機動力は低めです。</p></article>
+      <article><h3>打撃とスタンを活かしたい → 狩猟笛</h3><p>ハンマーの経験が最も活きますが、頭の動きを覚える必要は残ります。</p></article>
+    </div>
+    <h2 id="sub-start">片手剣の始め方</h2>
+    <ol>
+      <li>慣れた相手で、ガードしてから斬る動きだけを練習する。</li>
+      <li>スキルに広域化を入れ、マルチで回復役を試す。</li>
+      <li>手本を見る: <a href="https://youtu.be/yqch8SVqqaE" target="_blank" rel="noopener">pentan 8'21（武器だけで討伐）</a>、<a href="https://youtu.be/SOK3jY4vRGI" target="_blank" rel="noopener">オルカ 7'59（環境利用なし）</a>、<a href="https://youtu.be/5QaPsaPnFUA" target="_blank" rel="noopener">Rink 7'42（爆弾なし）</a></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="panel-monsters" hidden>
+    <p class="lead">使う武器を選ぶと、よく通る部位の順に並びます。名前を押すと、攻め時・予兆と対処・部位の数値が開きます。</p>
+    <div class="bar">
+      <div class="seg" id="dmg" role="group" aria-label="攻撃の種類"><button data-i="0">打撃（ハンマー）</button><button data-i="1">斬撃（片手剣）</button><button data-i="2">弾</button></div>
+      <input id="mq" type="search" placeholder="名前・動きで検索（例: 突進）" aria-label="モンスターを検索">
+      <select id="mf" aria-label="絞り込み"><option value="">すべて</option><option value="todo">まだ覚えていない</option><option value="done">覚えた</option><option value="memo">メモあり</option></select>
+    </div>
+    <p class="note" id="mcount" aria-live="polite"></p>
+    <div id="mlist"></div>
+    <p class="note" id="mnote">数値は通常状態の肉質で、大きいほどダメージが通ります（45以上に色）。傷や怒り・形態変化では変わります。「覚えた」とメモはこの端末のブラウザだけに保存されます。</p>
+  </section>
+
+  <section class="panel" id="panel-ta" hidden>
+    <p class="lead">OBTのテオ・テスカトル、ソロ討伐の記録と手本。🖼 はサムネイル画像からタイムを読み取ったものです。</p>
+<!--TA-->
+<h2 id="ta-steps">上達の道しるべ</h2>
+<ol><li><b>テオの技を覚える</b>: <a href="https://youtu.be/vHCw1XEY6ho" target="_blank" rel="noopener">Moあいの解説</a> は全技を技名チャプターで区切り、後隙の変わる技も示している。</li><li><b>考え方を知る</b>: <a href="https://youtu.be/prTI38GIpzA" target="_blank" rel="noopener">オア -Oa-</a>（狩猟笛・8分台）は、初心者でもできる意識をテーマにした音声解説。</li><li><b>自分の武器の「武器のみ」動画を手本にする</b>: 爆弾・火事場の最速は後回しでよい。</li><li><b>同じ走者の更新履歴を見比べる</b>: 何を変えて縮めたかが最も学びやすい。<br>ハンマー pepo: <a href="https://youtu.be/QzWNd-Ucp_M" target="_blank" rel="noopener">11'08"90</a> → <a href="https://youtu.be/f5hpk1k5JNA" target="_blank" rel="noopener">9'40"28</a> → <a href="https://youtu.be/nngnHRd6v0Y" target="_blank" rel="noopener">8'38"23</a> → <a href="https://youtu.be/yZjPZURNnIs" target="_blank" rel="noopener">7'53"97</a><br>大剣 Adramelech: <a href="https://youtu.be/PgEDnPfWk1Y" target="_blank" rel="noopener">11'33"94</a> → <a href="https://youtu.be/Ky3G7exc7Fc" target="_blank" rel="noopener">9'34"59</a> → <a href="https://youtu.be/Eaj2h9GFToo" target="_blank" rel="noopener">8'59"81</a> → <a href="https://youtu.be/T5HBQV-d8HU" target="_blank" rel="noopener">8'05"56</a><br>狩猟笛 くえ: <a href="https://youtu.be/BCQ0OF9NOx4" target="_blank" rel="noopener">7'35"93</a> → <a href="https://youtu.be/-d03yonPDQg" target="_blank" rel="noopener">6'57</a> → <a href="https://youtu.be/ibhh9DL2hnc" target="_blank" rel="noopener">6'45</a><br>太刀 Kotori: <a href="https://youtu.be/ZeOJHn4bvM8" target="_blank" rel="noopener">9'56"38</a> → <a href="https://youtu.be/9Etva2OFH7Q" target="_blank" rel="noopener">8'49"02</a> → <a href="https://youtu.be/UfG7K2L6eNo" target="_blank" rel="noopener">8'14"94</a></li><li><b>自分の配信と並べて見る</b>: 攻撃していない時間、被弾と回復、エリア移動、ダウン中の最大火力の4点を比べる。</li><li><b>目標の目安</b>: 集まった投稿では10分切りを節目に挙げる走者が複数いる（miralis、ぴじょん、pepo、オルカ）。10分切り → 9分切り → 8分台前半の順が現実的。</li></ol>
+<h2 id="ta-rules">ルールの違い</h2>
+<div class="tw"><table><thead><tr><th scope="col">区分</th><th scope="col">内容</th><th scope="col">立ち回りの参考度</th></tr></thead><tbody><tr><th scope="row">TA Wikiルール系</th><td>オトモ・罠・閃光・爆弾・環境利用なし、武器だけで討伐</td><td>◎ そのまま普段の狩りに使える</td></tr><tr><th scope="row">標準</th><td>爆弾・火事場なし。オトモや笛バフ、環境利用は動画による</td><td>○</td></tr><tr><th scope="row">爆弾あり</th><td>大タル爆弾Gを併用</td><td>△ 武器の動きだけ見る</td></tr><tr><th scope="row">火事場</th><td>お食事火事場力を発動</td><td>△ 被弾できない上級者向け</td></tr></tbody></table></div>
+<h2 id="ta-weapons">武器種別の上位（ソロ）</h2>
+<div class="tw"><table><thead><tr><th scope="col">武器</th><th scope="col">標準（爆弾・火事場なし）</th><th scope="col">爆弾あり／火事場</th></tr></thead><tbody><tr><th scope="row">大剣</th><td><a href="https://youtu.be/vayFoBdLJK0" target="_blank" rel="noopener">みみた 9'05"99</a>🖼<br><a href="https://youtu.be/JUtKATyCH_g" target="_blank" rel="noopener">Aris MH 9'30</a>（集計値のみ）</td><td>爆弾 <a href="https://youtu.be/T5HBQV-d8HU" target="_blank" rel="noopener">Adramelech 8'05"56</a>、<a href="https://youtu.be/-Igg3dQ_z-s" target="_blank" rel="noopener">HK_MH_OLAY 8'10"79</a></td></tr><tr><th scope="row">太刀</th><td><a href="https://youtu.be/UfG7K2L6eNo" target="_blank" rel="noopener">Kotori 8'14"94</a><br><a href="https://youtu.be/KEpDJ_2_Tm0" target="_blank" rel="noopener">太一 8'19"66</a><br><a href="https://youtu.be/h1-3KthROjE" target="_blank" rel="noopener">Tarotaro 8'30</a>（武器のみ）</td><td>火事場 <a href="https://youtu.be/aBhUeUSAT3o" target="_blank" rel="noopener">Roselia 6'32"91</a>、<a href="https://youtu.be/wFMyuAawymg" target="_blank" rel="noopener">Fu 7'12</a>🖼（爆弾・環境なし）</td></tr><tr><th scope="row">片手剣</th><td><a href="https://youtu.be/5QaPsaPnFUA" target="_blank" rel="noopener">Rink 7'42"19</a>🖼<br><a href="https://youtu.be/5wUwhre0Hwc" target="_blank" rel="noopener">ごま塩 7'48"89</a><br><a href="https://youtu.be/h4Uowsxjn2c" target="_blank" rel="noopener">Louissou 7'56"76</a><br><a href="https://youtu.be/SOK3jY4vRGI" target="_blank" rel="noopener">オルカ 7'59</a>🖼（環境利用なし）</td><td>火事場 <a href="https://youtu.be/sh5QBvYSX0w" target="_blank" rel="noopener">みづき 7'07"23</a></td></tr><tr><th scope="row">双剣</th><td><a href="https://youtu.be/HC0jDQWUjcw" target="_blank" rel="noopener">master c 塗月 8'48"33</a><br><a href="https://youtu.be/goOhjDBmP_c" target="_blank" rel="noopener">Chicken brother Z 8'52"14</a></td><td>爆弾 <a href="https://youtu.be/DoXwynEDM1M" target="_blank" rel="noopener">master c 塗月 8'25"03</a>、<a href="https://youtu.be/cDtexnTI7vs" target="_blank" rel="noopener">SleepyDB 8'30"16</a></td></tr><tr><th scope="row">ハンマー</th><td><a href="https://youtu.be/MgtkoejtT2E" target="_blank" rel="noopener">MHゆうすけ 7'46"74</a>（爆弾・環境利用なし）<br><a href="https://youtu.be/yZjPZURNnIs" target="_blank" rel="noopener">pepo 7'53"97</a>🖼<br><a href="https://youtu.be/3RgZlPmbkx8" target="_blank" rel="noopener">Bhazuka 8'00"95</a>🖼</td><td>参考 <a href="https://youtu.be/hGHCn-FGFcw" target="_blank" rel="noopener">Dynamo_Lynn 7'40</a>🖼（OBT終了後の記録と本人が明記。Freestyle）</td></tr><tr><th scope="row">狩猟笛</th><td><a href="https://youtu.be/svNXmskCTfU" target="_blank" rel="noopener">るみえーる 6'34"12</a><br><a href="https://youtu.be/ibhh9DL2hnc" target="_blank" rel="noopener">くえ 6'45</a><br><a href="https://youtu.be/kj3xJ8ZREss" target="_blank" rel="noopener">uzura 6'47"43</a></td><td>—</td></tr><tr><th scope="row">ランス</th><td><a href="https://youtu.be/qqoQ2W70n2Y" target="_blank" rel="noopener">まりも 7'26"46</a>（笛バフ・突進ガードあり）🖼<br><a href="https://youtu.be/DXyev7X1SPU" target="_blank" rel="noopener">まりも 7'55"71</a>🖼<br><a href="https://youtu.be/saJCdIS-HQQ" target="_blank" rel="noopener">蜂蜜ゆうた 8'29"04</a></td><td>—</td></tr><tr><th scope="row">ガンランス</th><td><a href="https://youtu.be/8DO-DkJ6Cm4" target="_blank" rel="noopener">chanLuahonpo 7'37"28</a><br><a href="https://youtu.be/czHW6b6T9eM" target="_blank" rel="noopener">へぼガンサーのヴェルニア 7'40"66</a><br><a href="https://youtu.be/OsESN8e4lAU" target="_blank" rel="noopener">ガンSakky 7'49"36</a>（笛・爆弾・環境なし）</td><td>爆弾 <a href="https://youtu.be/TVAcFzkxSpQ" target="_blank" rel="noopener">肺病 7'04"39</a></td></tr><tr><th scope="row">スラアク</th><td><a href="https://youtu.be/tgOIyoCLUtM" target="_blank" rel="noopener">Yūsurin 8'17</a>🖼<br><a href="https://youtu.be/_pBgMFbtUvA" target="_blank" rel="noopener">ミツチ 8'40"56</a></td><td>爆弾 <a href="https://youtu.be/ZA_O4BQnxb8" target="_blank" rel="noopener">蝉丸 7'42</a></td></tr><tr><th scope="row">チャアク</th><td><a href="https://youtu.be/hh21DnQcMf4" target="_blank" rel="noopener">しーどまぅん 6'56"31</a><br><a href="https://youtu.be/qEznxlsAs5g" target="_blank" rel="noopener">shiryu 7'18</a><br><a href="https://youtu.be/CktdWUMbsiA" target="_blank" rel="noopener">Lampa 7'35"80</a></td><td>爆弾 <a href="https://youtu.be/CJrp9GapwQQ" target="_blank" rel="noopener">いわたわし 7'01</a></td></tr><tr><th scope="row">操虫棍</th><td><a href="https://youtu.be/xkH4YMHOGxg" target="_blank" rel="noopener">ピエタ 6'36"45</a><br><a href="https://youtu.be/WmtV5Vd27zA" target="_blank" rel="noopener">CW 8'01</a>🖼<br><a href="https://youtu.be/-dW4wmSCFSc" target="_blank" rel="noopener">TKO 8'05"37</a>🖼</td><td>爆弾 <a href="https://youtu.be/rjwoegQzyzw" target="_blank" rel="noopener">CSK 6'32"94</a></td></tr><tr><th scope="row">ライト</th><td><a href="https://youtu.be/wIYq1YnYNGk" target="_blank" rel="noopener">WらBと 6'16"89</a><br><a href="https://youtu.be/WwercYSEkUQ" target="_blank" rel="noopener">フライドチキン 6'18"77</a></td><td>爆弾 <a href="https://youtu.be/wm9fjPCEpHs" target="_blank" rel="noopener">Bananashot Mr. 6'54</a></td></tr><tr><th scope="row">ヘビィ</th><td><a href="https://youtu.be/r0MS5gvlZDU" target="_blank" rel="noopener">謎のプリンXX 8'35"73</a></td><td>爆弾 <a href="https://youtu.be/TgaT96VMd14" target="_blank" rel="noopener">レヴィ 6'40"28</a>、<a href="https://youtu.be/sG3KwOX1R2c" target="_blank" rel="noopener">シロギス 8'19</a></td></tr><tr><th scope="row">弓</th><td><a href="https://youtu.be/OqlUrrFiJVc" target="_blank" rel="noopener">Shil 7'17"77</a><br><a href="https://youtu.be/-xuZluKsSSk" target="_blank" rel="noopener">ルクス 7'45"33</a><br><a href="https://youtu.be/9DOAnkyf9oU" target="_blank" rel="noopener">iroha 7'48"09</a>（区分は未確認）</td><td>火事場 <a href="https://youtu.be/lvGUhVlMPLc" target="_blank" rel="noopener">黒葉（ネコがみ） 5'15"85</a>、<a href="https://youtu.be/E42utTgZRUg" target="_blank" rel="noopener">Raychel 6'59</a></td></tr><tr><th scope="row">武器なし</th><td>—</td><td>爆弾のみ <a href="https://youtu.be/Z-Ya95MgQUc" target="_blank" rel="noopener">Lagitama 5'36"45</a>、<a href="https://youtu.be/iJX7OYlbUdo" target="_blank" rel="noopener">Kotori 7'21"14</a></td></tr></tbody></table></div>
+<ul><li>Kotori の太刀には 7'44"93 もあるが、爆弾あり・1乙ありと記載されている。</li><li>ランスの突進系は、ボタン連打で多段ヒットが増える挙動が不具合ではないかと <a href="https://youtu.be/oxpexJWuEl8" target="_blank" rel="noopener">Afrofreestyle</a>（8'58、不使用と明記）が指摘している。まりもの動画がこれに当たるかは未確認。製品版で変わる可能性がある。</li></ul>
+<h2 id="ta-wiki">武器だけで討伐している走者</h2>
+<p>普段の立ち回りの手本にはこちらが向く。タイトル・説明文での本人申告による。</p>
+<div class="tw"><table><thead><tr><th scope="col">武器</th><th scope="col">走者・タイム</th></tr></thead><tbody><tr><th scope="row">操虫棍</th><td><a href="https://youtu.be/SrHV-QvwinY" target="_blank" rel="noopener">TKO 8'25"10</a>、<a href="https://youtu.be/yISB41gY_xg" target="_blank" rel="noopener">ルクレ 9'06"34</a></td></tr><tr><th scope="row">片手剣</th><td><a href="https://youtu.be/yqch8SVqqaE" target="_blank" rel="noopener">pentan 8'21</a>、<a href="https://youtu.be/57dzM4D2N00" target="_blank" rel="noopener">Khanriahs 9'45"60</a></td></tr><tr><th scope="row">太刀</th><td><a href="https://youtu.be/h1-3KthROjE" target="_blank" rel="noopener">Tarotaro 8'30</a>（武器のみ）、<a href="https://youtu.be/WiAiOqrRPas" target="_blank" rel="noopener">ルドっち 9'39"40</a>、<a href="https://youtu.be/trK5NHUkQi8" target="_blank" rel="noopener">けい 9'48</a>、<a href="https://youtu.be/49Ak61uFZOc" target="_blank" rel="noopener">KEMO 9'57</a></td></tr><tr><th scope="row">双剣</th><td><a href="https://youtu.be/AFq4UblQ8nw" target="_blank" rel="noopener">ghostcortex 9'14</a></td></tr><tr><th scope="row">スラアク</th><td><a href="https://youtu.be/4t4sq3tY24U" target="_blank" rel="noopener">Jdv 9'34</a>🖼</td></tr><tr><th scope="row">チャアク</th><td><a href="https://youtu.be/aQBvgz2KFMs" target="_blank" rel="noopener">AraAsura 11'40"54</a></td></tr></tbody></table></div>
+<p>ルール原文: <a href="https://www.mhrspeedrun.com/mhwilds/ja/tawiki/rules" target="_blank" rel="noopener">MHWilds TA wiki Rules</a>（調査時点で対象は上位クエストとされ、アセンダンスの記録集計は見当たらない）</p>
+<h2 id="ta-tips">走者本人が書いているコツ</h2>
+<ul><li>ライト（WらBと、コメント欄）: 通常弾が軸、チャンスと速射ゲージ回復時に散弾、頭を狙えない時と遠距離は斬裂弾。</li><li>ランス（蜂蜜ゆうた、コメント欄）: 隙のある技にはパワーガード、隙のない攻撃にはジャストガードと溜めカウンター。赤バフを切らさない。</li><li>スラアク（Yūsurin）: 剣の変形追撃が強い。</li><li>ガンランス（へぼガンサーのヴェルニア）: 説明欄に装備・オトモ設定・食事の理由まで書いてある。</li><li>共通: 「逃走（エリア移動）を止められたか」をタイムの分かれ目に挙げる走者が複数いる（くえ、みみた、Roselia、Kotori）。</li></ul>
+<h2 id="ta-note">注意</h2>
+<p>OBTは装備とスキルが限られ、固定ダメージの爆弾が相対的に強かった（Lagitama本人の説明）。武器間の順位は製品版で変わる前提で、動きの手本として使うのがよい。</p>
+<!--/TA-->
+  </section>
+
+  <section class="panel" id="panel-sources" hidden>
+    <h2 id="src-list">出典</h2>
+    <ul>
+      <li>部位の数値: <a href="https://docs.wilds.mhdb.io/" target="_blank" rel="noopener">MHWilds DB API（非公式）</a> <span id="fetched"></span></li>
+      <li>モンスターの動き: Game8 の各モンスター攻略記事を読んで要約（各モンスターの欄にリンク）</li>
+      <li>武器の評価: <a href="https://game8.jp/mhwilds/855018" target="_blank" rel="noopener">Game8 アセンダンス</a>、<a href="https://game8.jp/mhwilds/650096" target="_blank" rel="noopener">Game8 本編</a>、<a href="https://gamewith.jp/mhwilds/595919" target="_blank" rel="noopener">GameWith アセンダンス</a>、<a href="https://japanera.com/games/monster-hunter-wilds/weapons/" target="_blank" rel="noopener">japanera</a></li>
+      <li>テオTA: <a href="https://foxinvictus.github.io/mh-time-attack/" target="_blank" rel="noopener">MH Speedrun Leaderboards（非公式）</a>、各動画、<a href="https://automaton-media.com/articles/newsjp/20261215-485130/" target="_blank" rel="noopener">AUTOMATON</a>、<a href="https://www.mhrspeedrun.com/mhwilds/ja/tawiki/rules" target="_blank" rel="noopener">TA wiki Rules</a></li>
+    </ul>
+    <h2 id="src-limits">分かっていないこと</h2>
+    <ul>
+      <li>アセンダンスのテオ・テスカトルの肉質は、確かな数値が見つかっていません。</li>
+      <li>動画はサムネイルと説明文で確認したもので、全編は見ていません。</li>
+      <li>OBTの評価は2体だけを相手にしたものです。</li>
+    </ul>
+  </section>
+</div>
+<script src="../data/mhwilds-monsters.js?v=20270102a"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, KEY = "mhwilds-memo", D = window.MHWILDS, L = ["打", "斬", "弾"];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var store = {}; try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { $("mnote").textContent = "このブラウザでは保存できませんでした。"; } };
+  var di = +(store._dmg || 0);
+  function best(m) { var s = m.parts.slice().sort(function (a, b) { return b.v[di] - a.v[di]; }), seen = {}, o = []; s.forEach(function (p) { if (!seen[p.n] && o.length < 3) { seen[p.n] = 1; o.push(p.n + " " + p.v[di]); } }); return o.join("・"); }
+  function card(m) {
+    var r = store[m.id] || {}, ps = m.parts.slice().sort(function (a, b) { return b.v[di] - a.v[di]; });
+    var tb = ps.length ? '<h3>部位の数値</h3><div class="tw"><table class="parts"><thead><tr><th>部位</th>' + L.map(function (x, i) { return '<th class="' + (i === di ? "on" : "") + '">' + x + "</th>"; }).join("") + "<th>スタン</th>" + (m.weak.length ? "<th>" + m.weak.map(esc).join("</th><th>") + "</th>" : "") + "<th>耐久</th></tr></thead><tbody>" +
+      ps.map(function (p) { return '<tr><th scope="row">' + esc(p.n) + "</th>" + [0, 1, 2].map(function (i) { return '<td class="num' + (p.v[i] >= 45 ? " hi" : "") + '">' + p.v[i] + "</td>"; }).join("") + '<td class="num">' + (p.v[3] || "—") + "</td>" + m.weak.map(function (w) { return '<td class="num">' + p.e[w] + "</td>"; }).join("") + '<td class="num">' + (p.hp || "—") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "<p class='note'>部位の数値はまだ見つかっていません。</p>";
+    return '<details class="mon" id="m-' + m.id + '"><summary><b>' + esc(m.name) + "</b>" + (m.weak.length ? "<span>弱点 " + m.weak.join("・") + "</span>" : "") + (m.parts.length ? '<span class="best">' + L[di] + "： " + esc(best(m)) + "</span>" : "") + '<span class="ok">' + (r.ok ? "✓ 覚えた" : "") + '</span></summary><div class="in"><div><h3>攻め時</h3><ul>' + m.chance.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul><h3>予兆 → 対処</h3><dl>" +
+      m.moves.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + '</dl><p class="note"><a href="https://game8.jp/mhwilds/' + m.src + '" target="_blank" rel="noopener">くわしい攻略（Game8）</a>' + (m.id === "teo" ? ' ／ <a href="https://youtu.be/vHCw1XEY6ho" target="_blank" rel="noopener">全モーション解説（Moあい）</a>' : "") + "</p></div><div>" + tb +
+      '<h3>自分のメモ</h3><textarea data-memo="' + m.id + '" aria-label="' + esc(m.name) + 'のメモ" placeholder="被弾した技、うまくいった対処など">' + esc(r.memo || "") + '</textarea><label class="ck"><input type="checkbox" data-ok="' + m.id + '"' + (r.ok ? " checked" : "") + "> 動きを覚えた</label></div></div></details>";
+  }
+  function draw() {
+    var q = $("mq").value.trim().toLowerCase().replace(/・/g, ""), f = $("mf").value, open = {};
+    document.querySelectorAll("details.mon[open]").forEach(function (e) { open[e.id] = 1; });
+    var a = D.monsters.filter(function (m) { var r = store[m.id] || {}; if (f === "todo" && r.ok || f === "done" && !r.ok || f === "memo" && !r.memo) return false; return !q || (m.name + JSON.stringify(m.moves) + m.chance.join() + (r.memo || "")).toLowerCase().replace(/・/g, "").indexOf(q) >= 0; });
+    $("mlist").innerHTML = a.map(card).join("") || "<p>当てはまるモンスターはいません。検索語か絞り込みを変えてください。</p>";
+    a.forEach(function (m) { if (open["m-" + m.id]) $("m-" + m.id).open = true; });
+    $("mcount").textContent = a.length + "体 ／ 覚えた " + D.monsters.filter(function (m) { return (store[m.id] || {}).ok; }).length + "体";
+    document.querySelectorAll("#dmg button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.i === di)); });
+  }
+  $("dmg").onclick = function (e) { var b = e.target.closest("button"); if (b) { di = +b.dataset.i; store._dmg = di; save(); draw(); } };
+  $("mq").oninput = draw; $("mf").onchange = draw;
+  $("mlist").addEventListener("input", function (e) { var i = e.target.dataset.memo; if (i) { (store[i] = store[i] || {}).memo = e.target.value; save(); } });
+  $("mlist").addEventListener("change", function (e) { var i = e.target.dataset.ok; if (i) { (store[i] = store[i] || {}).ok = e.target.checked; save(); $("m-" + i).querySelector(".ok").textContent = e.target.checked ? "✓ 覚えた" : ""; $("mcount").textContent = $("mcount").textContent.replace(/覚えた \d+/, "覚えた " + D.monsters.filter(function (m) { return (store[m.id] || {}).ok; }).length); } });
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1)) || "sub", el = $(h), p = h.indexOf("m-") === 0 ? "monsters" : el && el.closest(".panel") ? el.closest(".panel").id.slice(6) : h;
+    if (!$("panel-" + p)) p = "sub";
+    document.querySelectorAll(".panel").forEach(function (x) { x.hidden = x.id !== "panel-" + p; });
+    document.querySelectorAll("#site-nav a[href^='#']").forEach(function (a) { if (a.getAttribute("href") === "#" + p) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView(); } else scrollTo(0, 0);
+  }
+  if (D) { $("fetched").textContent = "（" + D.fetchedAt + " 取得）"; draw(); } else $("mlist").textContent = "データを読み込めませんでした。再読み込みしてください。";
+  addEventListener("hashchange", route); route();
+})();
+</script>
+<script src="/mobile-hub/hub-header.js"></script>
+<script src="/mobile-hub/mini-player.js?v=9bec383213"></script>
+</body>
+</html>
